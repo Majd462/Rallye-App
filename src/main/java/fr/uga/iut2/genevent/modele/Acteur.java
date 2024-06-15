@@ -22,7 +22,7 @@ public class Acteur {
 
     private HashSet<Speciale> speciales;
 
-    private HashSet<Ecurie> ecuries;
+    private Ecurie ecurie;
 
     private EnumPoste poste;
 
@@ -62,8 +62,8 @@ public class Acteur {
         return poste;
     }
 
-    public HashSet<Ecurie> getEcuries() {
-        return new HashSet<>(ecuries);
+    public Ecurie getEcurie() {
+        return ecurie;
     }
 
     private void setIdActeur(int idActeur) {
