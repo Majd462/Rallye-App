@@ -110,7 +110,7 @@ public class FicheTechnique {
             this.cylindree = cylindree;
             return getCylindree() == cylindree;
         } else {
-            throw new CylindreeErreurException(cylindree);
+            throw new CylindreeErreurException();
         }
     }
 
@@ -119,7 +119,7 @@ public class FicheTechnique {
             this.nbChevaux = nbChevaux;
             return getNbChevaux() == nbChevaux;
         } else {
-            throw new NbChevauxErreurException(nbChevaux);
+            throw new NbChevauxErreurException();
         }
 
     }
@@ -143,7 +143,7 @@ public class FicheTechnique {
         if (couple <= 1000 & couple >= 200) {
             return getCouple() == couple;
         } else {
-            throw new CoupleErreurException(couple);
+            throw new CoupleErreurException();
         }
     }
 
