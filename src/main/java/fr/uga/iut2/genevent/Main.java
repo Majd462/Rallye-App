@@ -23,10 +23,10 @@ public class Main {
             System.exit(Main.EXIT_ERR_LOAD);
         }
 
-        Controleur controleur = new Controleur(genevent);
+        Controleur controleur = new Controleur();
         // `Controleur.demarrer` garde le contrôle de l'exécution tant que
         // l'utilisa·teur/trice n'a pas saisi la commande QUITTER.
-        controleur.demarrer();
+        // controleur.demarrer();
 
         try {
             Persisteur.sauverEtat(genevent);

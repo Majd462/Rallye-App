@@ -10,9 +10,10 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("rally.fxml"));
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/fr/uga/iut2/genevent/vue/rally.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1600, 900);
-        scene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/fr/uga/iut2/genevent/vue/styles.css").toExternalForm());
         stage.setTitle("MyRally");
         stage.setScene(scene);
         stage.setMaximized(true);
