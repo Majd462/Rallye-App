@@ -20,6 +20,8 @@ public class HelloApplication extends Application {
         stage.show();
     }
 
+    // TEST
+
     public static void main(String[] args) {
         launch();
     }
