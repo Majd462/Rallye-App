@@ -1,77 +1,41 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.vue.IHM;
-import fr.uga.iut2.genevent.vue.CLI;
-import fr.uga.iut2.genevent.vue.JavaFXGUI;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 
 public class Controleur {
 
-    private final GenEvent genevent;
-    private final IHM ihm;
+    @FXML
+    Button btnAddSpeciale;
 
-    public Controleur(GenEvent genevent) {
-        this.genevent = genevent;
+    @FXML
+    public void onAddSpecialeButton() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("ajoutSpeciale.fxml"));
+        fxmlLoader.setController(this);
+        Stage fenetre = new Stage();
+        fenetre.setTitle("Choix d'une spéciale");
 
-        // choisir la classe CLI ou JavaFXGUI
-//        this.ihm = new CLI(this);
-        this.ihm = new JavaFXGUI(this);
-    }
+        Scene scene = new Scene(fxmlLoader.load());
 
-    public void demarrer() {
-        this.ihm.demarrerInteraction();
+        fenetre.setScene(scene);
+        fenetre.show();
     }
 
     public void saisirUtilisateur() {
-        this.ihm.saisirUtilisateur();
     }
 
-    public void creerUtilisateur(IHM.InfosUtilisateur infos) {
-        boolean nouvelUtilisateur = this.genevent.ajouteUtilisateur(
-                infos.email,
-                infos.nom,
-                infos.prenom
-        );
-        if (nouvelUtilisateur) {
-            this.ihm.informerUtilisateur(
-                    "Nouvel·le utilisa·teur/trice : " + infos.prenom + " " + infos.nom + " <" + infos.email + ">",
-                    true
-            );
-        } else {
-            this.ihm.informerUtilisateur(
-                    "L'utilisa·teur/trice " + infos.email + " est déjà connu·e de GenEvent.",
-                    false
-            );
-        }
+    public void creerUtilisateur(IHM.InfosUtilisateur data) {
     }
 
     public void saisirEvenement() {
-        this.ihm.saisirNouvelEvenement(this.genevent.getEvenements().keySet());
     }
 
     public void creerEvenement(IHM.InfosNouvelEvenement infos) {
-        // création d'un Utilisateur si nécessaire
-        boolean nouvelUtilisateur = this.genevent.ajouteUtilisateur(
-                infos.admin.email,
-                infos.admin.nom,
-                infos.admin.prenom
-        );
-        if (nouvelUtilisateur) {
-            this.ihm.informerUtilisateur("Nouvel·le utilisa·teur/trice : " + infos.admin.prenom + " " + infos.admin.nom + " <" + infos.admin.email + ">",
-                    true
-            );
-        }
-
-        this.genevent.nouvelEvenement(
-                infos.nom,
-                infos.dateDebut,
-                infos.dateFin,
-                infos.admin.email
-        );
-        this.ihm.informerUtilisateur(
-                "Nouvel évènement : " + infos.nom + ", administré par " + infos.admin.email,
-                true
-        );
     }
 }
