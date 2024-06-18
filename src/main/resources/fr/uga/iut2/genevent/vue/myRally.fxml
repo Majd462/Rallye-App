@@ -489,7 +489,7 @@
                                  </font>
                               </Button>
                               <ComboBox fx:id="comboBoxSurface" promptText="Type de Surface" style="-fx-font-size: 18;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                              <Button fx:id="btnAjoutActeurSpeciale" mnemonicParsing="false" text="+ ajouter un acteur" GridPane.columnIndex="2">
+                              <Button fx:id="btnAjouterActeurSpeciale" mnemonicParsing="false" text="+ ajouter un acteur" GridPane.columnIndex="2">
                                  <font>
                                     <Font size="18.0" />
                                  </font>
@@ -764,7 +764,7 @@
                               <ScrollPane fx:id="afficheFicheTechnique" fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" />
                               <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
                                  <content>
-                                    <VBox fx:id="listePiloteVoiture" prefHeight="200.0" prefWidth="100.0" />
+                                    <VBox fx:id="vboxListePiloteVoiture" prefHeight="200.0" prefWidth="100.0" />
                                  </content>
                               </ScrollPane>
                            </children>

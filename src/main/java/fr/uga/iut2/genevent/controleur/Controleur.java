@@ -6,9 +6,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -16,13 +15,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
-    // Déclarations des éléments de la vue
-    @FXML
-    ComboBox<String> comboBoxSurface;
 
-    @FXML
-    Button btnAddSpeciale;
-
+    // Déclarations des éléments de la vue Rallye
     @FXML
     TextField textFieldNomRallye;
 
@@ -32,6 +26,24 @@ public class Controleur implements Initializable {
     @FXML
     TextField textFieldDateFinRallye;
 
+    @FXML
+    Button btnAddSpeciale;
+
+    @FXML
+    VBox listeSpecialeRallye;
+
+    @FXML
+    VBox vboxHistoriqueRallye;
+
+    @FXML
+    Button btnCreerRallye;
+
+    @FXML
+    Button btnEnregistrerRallye;
+
+
+
+    // declarations éléments de la vue Spéciale
     @FXML
     TextField textFieldNomSpeciale;
 
@@ -51,19 +63,208 @@ public class Controleur implements Initializable {
     TextField textFieldLieuArriveSpeciale;
 
     @FXML
-    Button btnAjoutActeurSpeciale;
+    ComboBox<String> comboBoxSurface;
+
+    @FXML
+    Button btnAjouterActeurSpeciale;
 
     @FXML
     Button btnAjoutEcurie;
 
     @FXML
-    Button btnCreerRallye;
+    VBox listeActeurSpeciale;
 
     @FXML
-    Button btnEnregistrerRallye;
+    VBox listeEcurieSpeciale;
+
+    @FXML
+    Button btnEnregistrerSpeciale;
+
+    @FXML
+    Button btnCreerSpeciale;
+
+    @FXML
+    VBox vboxHistoriqueSpeciale;
+
+
+
+    //declarations éléments de la vue Ecurie
+    @FXML
+    TextField texteFieldNomEcurie;
+
+    @FXML
+    Button btnAjouterVoiture;
+
+    @FXML
+    Button btnAjouterActeurEcurie;
+
+    @FXML
+    VBox listeVoitureEcurie;
+
+    @FXML
+    VBox ListeActeurEcurie;
+
+    @FXML
+    Button btnEnregistrerEcurie;
+
+    @FXML
+    Button btnCreerEcurie;
+
+    @FXML
+    VBox vboxHistoriqueEcurie;
+
+
+
+    //Déclaration éléments de la vue Voiture
+    @FXML
+    TextField textFieldNumVoiture;
+
+    @FXML
+    TextField textFieldNomVoiture;
+
+    @FXML
+    Button btnFicheTechnique;
+
+    @FXML
+    Button btnAjouterPiloteCopilote;
+
+    @FXML
+    ScrollPane afficheFicheTechnique;
+
+    @FXML
+    VBox vboxListePiloteVoiture;
+
+    @FXML
+    Button btnEnregistrerVoiture;
+
+    @FXML
+    Button btnCreerVoiture;
+
+    @FXML
+    VBox vboxHistoriqueVoiture;
+
+
+
+    //déclarations des éléments de la vue Acteur
+    @FXML
+    TextField textFieldNumLicenceActeur;
+
+    @FXML
+    TextField TextFieldNomActeur;
+
+    @FXML
+    TextField TextFieldPrenomActeur;
 
     @FXML
     ComboBox<String> comboBoxPosteActeur;
+
+    @FXML
+    TextField TextFieldTelephoneActeur;
+
+    @FXML
+    TextField TextFieldEmailActeur;
+
+    @FXML
+    TextField TextFieldNaissanceActeur;
+
+    @FXML
+    Button btnEnregistrerActeur;
+
+    @FXML
+    Button btnCreerActeur;
+
+    @FXML
+    VBox vboxHistoriqueActeur;
+
+
+
+    //Déclarations éléments de la vue Fiche Technique
+    @FXML
+    TextField textFieldPoids;
+
+    @FXML
+    TextField textFieldNbChevaux;
+
+    @FXML
+    TextField textFieldNbCouple;
+
+    @FXML
+    TextField textFieldNbCylindre;
+
+    @FXML
+    RadioButton btnRadioTurboOui;
+
+    @FXML
+    RadioButton btnRadioTurboNon;
+
+    @FXML
+    TextField TextFieldCylindree;
+
+    @FXML
+    ComboBox<String> comboboxMotricite;
+
+    @FXML
+    ComboBox<String> comboboxRefroidissement;
+
+    @FXML
+    Button btnAnnulerFicheTechnique;
+
+    @FXML
+    Button btnEnregistrerFicheTechnique;
+
+
+
+    //Déclarations des éléments de la vue ajout Spéciale
+    @FXML
+    ComboBox<String> comboboxSelectionnerSpeciale;
+
+    @FXML
+    Button btnAjoutSpeciale;
+
+
+
+    //Déclarations des éléments de la vue ajout Voiture
+    @FXML
+    ComboBox<String> comboboxSelectionnerVoiture;
+
+    @FXML
+    Button btnAjoutVoiture;
+
+    //Déclarations des éléments de la vur ajout Acteur (dans Ecurie)
+    @FXML
+    ComboBox<String> comboBoxSelectionActeurEcurie;
+
+    @FXML
+    Button btnAjoutActeurEcurie;
+
+
+
+    //Déclarations des éléments de la vue ajout Acteur (dans Spéciale)
+    @FXML
+    ComboBox<String> comboboxSelectionnerActeurSpeciale;
+
+    @FXML
+    Button btnAjoutActeurSpeciale;
+
+
+    //Déclarations des éléments de la vue ajoutActeur (dans Voiture)
+    @FXML
+    ComboBox<String> comboboxSelectionnerActeurVoiture;
+
+    @FXML
+    Button btnAjoutActeurVoiture;
+
+
+
+    //Déclarations des éléments de la vue ajoutEcurie
+    @FXML
+    ComboBox<String> comboboxSelectionnerEcurie;
+
+    @FXML
+    Button btnAjoutEcurieSpeciale;
+
+
+
 
     @FXML
     public void onAddSpecialeButton() throws IOException {
