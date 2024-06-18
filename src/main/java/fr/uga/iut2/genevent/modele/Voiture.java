@@ -1,5 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.modele.Exception.AutreElementRelationPresentException;
+
 public class Voiture {
 
     private int idVoiture;
@@ -10,7 +12,7 @@ public class Voiture {
 
     private Ecurie ecurie;
 
-    public Voiture(int idVoiture, int nom, FicheTechnique ficheTechnique) {
+    public Voiture(int idVoiture, int nom, FicheTechnique ficheTechnique) throws AutreElementRelationPresentException {
         setIdVoiture(idVoiture);
         setNom(nom);
         setFicheTechnique(ficheTechnique);
@@ -36,7 +38,39 @@ public class Voiture {
         this.nom = nom;
     }
 
-    public void setFicheTechnique(FicheTechnique ficheTechnique) {
-        this.ficheTechnique = ficheTechnique;
+    public boolean setFicheTechnique(FicheTechnique ficheTechnique) throws AutreElementRelationPresentException {
+        //Si valeur ficheTechnique en parametre est null
+        if (ficheTechnique == null) {
+            this.ficheTechnique = ficheTechnique;
+
+            return getFicheTechnique() == ficheTechnique;
+        }
+
+        //Si ficheTechnique à redéfinir est déja défini, alors lancer exception AutreElementRelationPresentException (Deja present)
+        if (this.ficheTechnique ==ficheTechnique) {
+            throw new AutreElementRelationPresentException(this.getClass(),"ficheTechnique", "voiture");
+        } else {
+            //Sinon, redéfinion attribut ficheTechnique
+            if (this.ficheTechnique != null) {
+                this.ficheTechnique.setVoiture(null);
+            }
+            this.ficheTechnique = ficheTechnique;
+        }
+
+
+
+        boolean resAjout = false;
+        try {
+            resAjout = ficheTechnique.setVoiture(this);
+        } catch (AutreElementRelationPresentException e) {
+            //Si cet objet deja present dans l'autre objet
+            if (e.getObjetPresent().equals(FicheTechnique.class) & e.getRolesCorrespondantPresent().equals("voiture") & e.getRolesActuelsPresent().equals("ficheTechnique")) {
+                System.out.println("Message");
+                //Interruption
+                return false;
+            }
+        }
+
+        return (getFicheTechnique() == ficheTechnique)  & resAjout;
     }
 }
