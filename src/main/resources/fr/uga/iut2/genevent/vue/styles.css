@@ -5,11 +5,7 @@
 .buttonNav {
     -fx-background-color: #f58e06; /* Couleur de fond orange */
     -fx-text-fill: #1e1b52;         /* Couleur du texte */
-    -fx-font-size: 20px;          /* Taille de la police */
-    -fx-border-color: #1e1b52;   /* Couleur de la bordure */
-    -fx-background-radius: 0px;   /* Coins arrondis pour l'arrière-plan */
-    -fx-border-radius: 0px;       /* Coins arrondis */
-    -fx-padding : 20px 60px 20px 60px;
+    -fx-cursor: hand;
     }
 
 .titre {
@@ -52,27 +48,3 @@
     -fx-background-color: #d0d0d0;
     -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.1), 3, 0.0, 0, 1);
 }
-
-
-
-.button:disabled {
-    -fx-background-color: #e0e0e0;
-    -fx-text-fill: #a0a0a0;
-    -fx-cursor: default;
-    -fx-effect: none;
-}
-
-
-
-
-
-
-
-
-
-/* styles.css */
-/* .grid-pane {
-    -fx-background-color: #ffffff;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 5, 0.5, 0, 0);
-}
- */
