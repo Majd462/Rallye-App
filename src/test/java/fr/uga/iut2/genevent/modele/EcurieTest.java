@@ -1,0 +1,158 @@
+package fr.uga.iut2.genevent.modele;
+
+import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Exception.*;
+import org.junit.Test;
+
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+public class EcurieTest {
+    @Test
+    public void testUUIDUniqueness() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+        // On crée une liste de uuids d'ecuries
+        Set<UUID> uuids = new HashSet<>();
+        HashSet<Voiture> voitures = new HashSet<>();
+        HashSet<Acteur> acteurs = new HashSet<>();
+
+        voitures.add(new Voiture("test", new FicheTechnique(
+                EnumMotricite.AWD,
+                1500,
+                50,
+                2.0f,
+                150,
+                4,
+                true,
+                300,
+                null
+        )));
+
+        acteurs.add(new Acteur(
+                "Loeb",
+                "Sebastien",
+                799999999,
+                "seb.loeb@gmail.com",
+                LocalDate.of(1974, 2, 26)
+        ));
+
+        for (int i = 0; i < 10000; i++) {
+            // On crée une boucle de 10 millions d'itérations qui crée un nouvel objet Ecurie et s'assure que l'uid de l'ecurie n'existe pas
+            Ecurie ecurie = new Ecurie(
+                    "test",
+                    voitures,
+                    acteurs
+                    );
+            ecurie.setIdEcurie();
+
+            // Si deux uuid d'ecuries sont identiques alors on renvois une erreur à notre test
+            assertFalse("UUID non unique", uuids.contains(ecurie.getIdEcurie()));
+            uuids.add(ecurie.getIdEcurie());
+        }
+    }
+
+    @Test
+    public void testVoitureMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+        HashSet<Voiture> voitures = new HashSet<>();
+        HashSet<Acteur> acteurs = new HashSet<>();
+
+        voitures.add(new Voiture("test", new FicheTechnique(
+                EnumMotricite.AWD,
+                1500,
+                50,
+                2.0f,
+                150,
+                4,
+                true,
+                300,
+                null
+        )));
+
+        acteurs.add(new Acteur(
+                "Loeb",
+                "Sebastien",
+                799999999,
+                "seb.loeb@gmail.com",
+                LocalDate.of(1974, 2, 26)
+        ));
+
+        Ecurie ecurie = new Ecurie(
+                "test",
+                voitures,
+                acteurs
+        );
+
+
+        Voiture voiture = new Voiture("test", new FicheTechnique(
+                EnumMotricite.AWD,
+                1500,
+                50,
+                2.0f,
+                150,
+                4,
+                true,
+                300,
+                null
+        ));
+
+        // Test ajoutVoiture
+        assertTrue(ecurie.ajoutVoiture(voiture));
+        assertTrue(ecurie.getVoitures().contains(voiture));
+
+        // Test enleveVoiture
+        assertTrue(ecurie.enleveVoiture(voiture));
+        assertFalse(ecurie.getVoitures().contains(voiture));
+    }
+
+    @Test
+    public void testActeurMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+        HashSet<Voiture> voitures = new HashSet<>();
+        HashSet<Acteur> acteurs = new HashSet<>();
+
+        voitures.add(new Voiture("test", new FicheTechnique(
+                EnumMotricite.AWD,
+                1500,
+                50,
+                2.0f,
+                150,
+                4,
+                true,
+                300,
+                null
+        )));
+
+        acteurs.add(new Acteur(
+                "Loeb",
+                "Sebastien",
+                799999999,
+                "seb.loeb@gmail.com",
+                LocalDate.of(1974, 2, 26)
+        ));
+
+        Ecurie ecurie = new Ecurie(
+                "test",
+                voitures,
+                acteurs
+        );
+
+        Acteur acteur = new Acteur(
+                "Loeb",
+                "Sebastien",
+                799999999,
+                "seb.loeb@gmail.com",
+                LocalDate.of(1974, 2, 26)
+        );
+
+        // Test ajoutActeur
+        assertTrue(ecurie.ajoutActeur(acteur));
+        assertTrue(ecurie.getActeurs().contains(acteur));
+
+        // Test enleveActeur
+        assertTrue(ecurie.enleveActeur(acteur));
+        assertFalse(ecurie.getActeurs().contains(acteur));
+    }
+}

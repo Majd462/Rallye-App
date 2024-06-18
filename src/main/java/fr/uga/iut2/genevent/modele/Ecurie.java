@@ -6,10 +6,11 @@ import fr.uga.iut2.genevent.modele.Exception.AucuneVoituresDansEcurie;
 
 import java.util.HashSet;
 import java.util.Objects;
+import java.util.UUID;
 
 public class Ecurie {
 
-    private int idEcurie;
+    private UUID idEcurie;
 
     private String nom;
 
@@ -19,29 +20,24 @@ public class Ecurie {
 
     private HashSet<Voiture> voitures;
 
-    public Ecurie(int idEcurie, String nom, HashSet<Speciale> speciales, HashSet<Voiture> voitures, HashSet<Acteur> acteurs) throws AucuneSpecialesDansEcurie, AucuneVoituresDansEcurie, AucunActeursDansEcurie {
+    public Ecurie(String nom, HashSet<Voiture> voitures, HashSet<Acteur> acteurs) throws AucuneVoituresDansEcurie, AucunActeursDansEcurie {
         setNom(nom);
-        //Gestion speciales
-        if (speciales.isEmpty()) {
-            throw new AucuneSpecialesDansEcurie();
-        }
-        this.speciales = new HashSet<>(speciales);
+        setIdEcurie();
+
         //Gestion voitures
         if (voitures.isEmpty()) {
             throw new AucuneVoituresDansEcurie();
         }
-        this.voitures = new HashSet<>(voitures);
+        this.voitures = voitures;
+
         //Gestion acteurs
         if (acteurs.isEmpty()) {
             throw new AucunActeursDansEcurie();
         }
-        this.acteurs = new HashSet<>(acteurs);
-        setIdEcurie(idEcurie);
-
-
+        this.acteurs = acteurs;
     }
 
-    public int getIdEcurie() {
+    public UUID getIdEcurie() {
         return idEcurie;
     }
 
@@ -64,9 +60,8 @@ public class Ecurie {
     }
 
 
-    private boolean setIdEcurie(int idEcurie) {
-        this.idEcurie = idEcurie;
-        return getIdEcurie() == idEcurie;
+    void setIdEcurie() {
+        this.idEcurie = UUID.randomUUID();
     }
 
     public boolean setNom(String nom) {

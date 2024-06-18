@@ -5,6 +5,7 @@ import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.HashSet;
+import java.util.UUID;
 
 /**
  * Classe représentant un acteur.
@@ -12,7 +13,7 @@ import java.util.HashSet;
 public class Acteur {
 
     // Déclaration des variables primitives
-    private int idActeur;
+    private UUID idActeur;
     private String nom;
     private String prenom;
     private long numTelephone;
@@ -27,15 +28,14 @@ public class Acteur {
     /**
      * Constructeur pour la classe Acteur.
      *
-     * @param idActeur L'identifiant de l'acteur.
      * @param nom Le nom de l'acteur.
      * @param prenom Le prénom de l'acteur.
      * @param numTelephone Le numéro de téléphone de l'acteur.
      * @param adresseMail L'adresse mail de l'acteur.
      * @param dateNaissance La date de naissance de l'acteur.
      */
-    public Acteur(int idActeur, String nom, String prenom, long numTelephone, String adresseMail, LocalDate dateNaissance) {
-        setIdActeur(idActeur);
+    public Acteur(String nom, String prenom, long numTelephone, String adresseMail, LocalDate dateNaissance) {
+        setIdActeur();
         setNom(nom);
         setPrenom(prenom);
         setNumTelephone(numTelephone);
@@ -48,7 +48,7 @@ public class Acteur {
      *
      * @return L'identifiant de l'acteur.
      */
-    public int getIdActeur() {
+    public UUID getIdActeur() {
         return idActeur;
     }
 
@@ -135,11 +135,9 @@ public class Acteur {
 
     /**
      * Définit l'identifiant de l'acteur.
-     *
-     * @param idActeur Le nouvel identifiant de l'acteur.
      */
-    private void setIdActeur(int idActeur) {
-        this.idActeur = idActeur;
+    void setIdActeur() {
+        this.idActeur = UUID.randomUUID();
     }
 
     /**
