@@ -11,13 +11,16 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/fr/uga/iut2/genevent/vue/rally.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1600, 900);
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/fr/uga/iut2/genevent/vue/myRally.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+
         scene.getStylesheets().add(getClass().getResource("/fr/uga/iut2/genevent/vue/styles.css").toExternalForm());
         stage.setTitle("MyRally");
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
+        
     }
 
     // TEST

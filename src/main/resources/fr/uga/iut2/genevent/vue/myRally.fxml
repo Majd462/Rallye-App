@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.Controleur">
+  <tabs>
+    <Tab style="-fx-font-size: 20; -fx-padding: 10px 15px;" styleClass="buttonNav" text="Rallye">
+         <content>
+            <GridPane hgap="10.0" prefHeight="1000.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="25" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="75" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox alignment="TOP_CENTER" style="-fx-border-color: black;">
+                     <children>
+                        <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Historique Rallye" />
+                        <VBox fx:id="vboxHistoriqueRallye" prefWidth="100.0">
+                           <children>
+                              <GridPane alignment="TOP_CENTER" style="-fx-border-color: black;" styleClass="historiqueElement">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Nom du Rallye" GridPane.halignment="CENTER" />
+                                    <Label text="Date de début : JJ/MM/AAAA" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                    <Label text="Date de fin : JJ/MM/AAAA" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                                    <Label text="Nb spéciales : 99" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                     <children>
+                        <Label alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Création Rallye" />
+                        <GridPane alignment="CENTER" vgap="25.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <TextField fx:id="textFieldNomRallye" promptText="Nom du rallye" styleClass="TextField" GridPane.columnIndex="1" />
+                              <TextField fx:id="textFieldDateDebutRallye" promptText="JJ/MM/AAAA" styleClass="TextField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <TextField fx:id="textFieldDateFinRallye" promptText="JJ/MM/AAAA" styleClass="TextField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label styleClass="labelTextField" text="Nom du rallye : " GridPane.halignment="RIGHT" />
+                              <Label styleClass="labelTextField" text="Date de début : " GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
+                              <Label styleClass="labelTextField" text="Date de fin : " GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+                              <Button fx:id="btnAddSpeciale" mnemonicParsing="false" onAction="#onAddSpecialeButton" text="+ ajouter une spéciale" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="340.0" prefWidth="200.0" style="-fx-border-color: Black;" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                 <content>
+                                    <VBox fx:id="listeSpecialeRallye" spacing="10.0">
+                                       <children>
+                                          <GridPane minHeight="75.0" style="-fx-border-color: black;" vgap="2.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                             </columnConstraints>
+                                             <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                             </rowConstraints>
+                                             <children>
+                                                <Label text="Distance : 8 km">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Dénivelé : 150 m" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Heure Début" GridPane.columnIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Surface : terre" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </GridPane>
+                                          <GridPane minHeight="75.0" style="-fx-border-color: BLACK;" vgap="2.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                             </columnConstraints>
+                                             <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                             </rowConstraints>
+                                             <children>
+                                                <Label text="Distance : 9 km">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Dénivelé : 180 m" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Début : 14h30" GridPane.columnIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="surface : Gravier" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </GridPane>
+                                          <GridPane minHeight="75.0" style="-fx-border-color: black;" vgap="2.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                             </columnConstraints>
+                                             <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                             </rowConstraints>
+                                             <children>
+                                                <Label text="Distance : 11 km">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Dénivelé : 50m" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Heure début : 10h15" GridPane.columnIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Surface : asphalte" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </GridPane>
+                                          <GridPane minHeight="75.0" style="-fx-border-color: black;" vgap="2.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                             </columnConstraints>
+                                             <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                             </rowConstraints>
+                                             <children>
+                                                <Label text="Distance : 11 km">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Dénivelé : 50m" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Heure début : 10h15" GridPane.columnIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Surface : asphalte" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </GridPane>
+                                          <GridPane minHeight="75.0" style="-fx-border-color: black;" vgap="2.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                             </columnConstraints>
+                                             <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                             </rowConstraints>
+                                             <children>
+                                                <Label text="Distance : 11 km">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Dénivelé : 50m" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Heure début : 10h15" GridPane.columnIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Surface : asphalte" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </GridPane>
+                                          <GridPane minHeight="75.0" style="-fx-border-color: black;" vgap="2.0">
+                                             <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                             </columnConstraints>
+                                             <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                             </rowConstraints>
+                                             <children>
+                                                <Label text="Distance : 11 km">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Dénivelé : 50m" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Heure début : 10h15" GridPane.columnIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="Surface : asphalte" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </GridPane>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                       </padding>
+                                    </VBox>
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                           <padding>
+                              <Insets top="25.0" />
+                           </padding>
+                        </GridPane>
+                        <HBox alignment="BOTTOM_RIGHT" maxHeight="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="btnEnregistrerRallye" mnemonicParsing="false" text="Enregistrer">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnCreerRallye" mnemonicParsing="false" text="Créer">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets bottom="50.0" left="10.0" right="50.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+         </content>
+    </Tab>
+    <Tab style="-fx-font-size: 18px; -fx-padding: 10px 15px;" styleClass="buttonNav" text="Spéciale">
+         <content>
+            <GridPane hgap="10.0" prefHeight="1000.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="25" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="75" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox alignment="TOP_CENTER" style="-fx-border-color: black;">
+                     <children>
+                        <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Historique Spéciale" />
+                        <VBox fx:id="vboxHistoriqueSpeciale" prefWidth="316.0">
+                           <children>
+                              <GridPane alignment="TOP_CENTER" style="-fx-border-color: black;" styleClass="historiqueElement">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label text="Nom de la spéciale" GridPane.halignment="CENTER" />
+                                    <Label text="Heure de début : JJ/MM/AAAA" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                    <Label text="Distance : 8 km" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+                                    <Label text="Surface : 99" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                    <Label text="Dénivelé : 50 m" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                     <children>
+                        <Label alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Création Spéciale" />
+                        <GridPane vgap="50.0">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <VBox alignment="CENTER_RIGHT" spacing="23.0">
+                                 <children>
+                                    <Label text="Nom : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Heure de début : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                                 <GridPane.margin>
+                                    <Insets />
+                                 </GridPane.margin>
+                              </VBox>
+                              <VBox alignment="CENTER" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1">
+                                 <children>
+                                    <TextField fx:id="textFieldNomSpeciale" promptText="nom de la spéciale">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font></TextField>
+                                    <TextField fx:id="textFieldHeureSpeciale" promptText="format 12h12">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font></TextField>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER_RIGHT" spacing="23.0" GridPane.rowIndex="1">
+                                 <children>
+                                    <Label text="Distance : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Dénivelé : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <children>
+                                    <VBox alignment="CENTER_LEFT" prefWidth="100.0" spacing="10.0">
+                                       <children>
+                                          <TextField fx:id="textFieldDistanceSpeciale">
+                                             <font>
+                                                <Font size="18.0" />
+                                             </font>
+                                          </TextField>
+                                          <TextField fx:id="textFieldDeniveleSpeciale">
+                                             <font>
+                                                <Font size="18.0" />
+                                             </font>
+                                          </TextField>
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER_LEFT" spacing="20.0">
+                                       <children>
+                                          <Label text="km">
+                                             <font>
+                                                <Font size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label text="m">
+                                             <font>
+                                                <Font size="18.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <VBox alignment="CENTER_RIGHT" prefWidth="100.0" spacing="23.0" GridPane.rowIndex="2">
+                                 <children>
+                                    <Label text="Lieu de départ : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Lieu d'arrivé : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <children>
+                                    <TextField fx:id="textFieldLieuDepartSpeciale" promptText="ville ou lieu dit">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font></TextField>
+                                    <TextField fx:id="textFieldLieuArriveSpeciale" promptText="ville ou lieu dit">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font></TextField>
+                                 </children>
+                              </VBox>
+                              <Button fx:id="btnAjoutEcurie" mnemonicParsing="false" text="+ ajouter une écurie qui va participer" GridPane.columnIndex="3" GridPane.halignment="CENTER">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <ComboBox fx:id="comboBoxSurface" promptText="Type de Surface" style="-fx-font-size: 18;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Button fx:id="btnAjoutActeurSpeciale" mnemonicParsing="false" text="+ ajouter un acteur" GridPane.columnIndex="2">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <Label text="Type de Surface : " GridPane.rowIndex="3">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                 <content>
+                                    <VBox fx:id="listeActeurSpeciale" prefHeight="200.0" prefWidth="100.0" />
+                                 </content>
+                                 <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </GridPane.margin>
+                              </ScrollPane>
+                              <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                 <content>
+                                    <VBox fx:id="listeEcurieSpeciale" prefHeight="200.0" prefWidth="100.0" />
+                                 </content>
+                                 <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </GridPane.margin>
+                              </ScrollPane>
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                           </VBox.margin>
+                        </GridPane>
+                        <HBox alignment="BOTTOM_RIGHT" maxHeight="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Button fx:id="btnEnregistrerSpeciale" mnemonicParsing="false" text="Enregistrer">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnCreerSpeciale" mnemonicParsing="false" text="Créer">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets bottom="50.0" left="10.0" right="50.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+         </content>
+    </Tab>
+      <Tab style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="buttonNav" text="Ecurie">
+        <content>
+           <GridPane hgap="10.0" prefHeight="1000.0">
+              <columnConstraints>
+                 <ColumnConstraints hgrow="SOMETIMES" percentWidth="25" />
+                 <ColumnConstraints hgrow="SOMETIMES" percentWidth="75" />
+              </columnConstraints>
+              <rowConstraints>
+                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+              <children>
+                 <VBox alignment="TOP_CENTER" style="-fx-border-color: black;">
+                    <children>
+                       <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Historique Ecurie" />
+                       <VBox fx:id="vboxHistoriqueEcurie" prefWidth="316.0">
+                          <children>
+                             <GridPane alignment="TOP_CENTER" style="-fx-border-color: black;" styleClass="historiqueElement">
+                                <columnConstraints>
+                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+
+                                </rowConstraints>
+                                <children>
+                                   <Label text="Nom de l'écurie" GridPane.halignment="CENTER" />
+                                   <Label text="nb voiture : 99" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                   <Label text="nb acteur : 99" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                </children>
+                                <VBox.margin>
+                                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                </VBox.margin>
+                             </GridPane>
+                          </children>
+                       </VBox>
+                    </children>
+                 </VBox>
+                 <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                    <children>
+                       <Label alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Création Ecurie" />
+                        <GridPane alignment="CENTER" vgap="50.0">
+                          <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
+                                 <children>
+                                    <Label alignment="TOP_LEFT" contentDisplay="TOP" text="Nom : ">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="texteFieldNomEcurie" promptText="Nom de l'écurie">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <Button fx:id="btnAjouterVoiture" alignment="TOP_LEFT" contentDisplay="TOP" mnemonicParsing="false" text="+ ajouter une voiture" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Button>
+                              <Button fx:id="btnAjouterActeurEcurie" mnemonicParsing="false" text="+ ajouter un acteur" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Button>
+                              <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2">
+                                 <content>
+                                    <VBox fx:id="listeVoitureEcurie" prefHeight="200.0" prefWidth="100.0" />
+                                 </content>
+                              </ScrollPane>
+                              <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                                 <content>
+                                    <VBox fx:id="ListeActeurEcurie" prefHeight="200.0" prefWidth="100.0" />
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="50.0" left="25.0" right="25.0" top="50.0" />
+                           </VBox.margin>
+                        </GridPane>
+                       <HBox alignment="BOTTOM_RIGHT" maxHeight="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+                          <children>
+                             <Button fx:id="btnEnregistrerEcurie" mnemonicParsing="false" text="Enregistrer">
+                                <font>
+                                   <Font size="18.0" />
+                                </font>
+                             </Button>
+                             <Button fx:id="btnCreerEcurie" mnemonicParsing="false" text="Créer">
+                                <font>
+                                   <Font size="18.0" />
+                                </font>
+                             </Button>
+                          </children>
+                          <padding>
+                             <Insets bottom="50.0" left="10.0" right="50.0" top="10.0" />
+                          </padding>
+                       </HBox>
+                    </children>
+                 </VBox>
+              </children>
+           </GridPane>
+        </content>
+      </Tab>
+      <Tab style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="buttonNav" text="Voiture">
+        <content>
+           <GridPane hgap="10.0" prefHeight="1000.0">
+              <columnConstraints>
+                 <ColumnConstraints hgrow="SOMETIMES" percentWidth="25" />
+                 <ColumnConstraints hgrow="SOMETIMES" percentWidth="75" />
+              </columnConstraints>
+              <rowConstraints>
+                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+              <children>
+                 <VBox alignment="TOP_CENTER" style="-fx-border-color: black;">
+                    <children>
+                       <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Historique Voiture" />
+                       <VBox fx:id="vboxHistoriqueVoiture" prefWidth="316.0">
+                          <children>
+                             <GridPane alignment="TOP_CENTER" style="-fx-border-color: black;" styleClass="historiqueElement">
+                                <columnConstraints>
+                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+
+                                </rowConstraints>
+                                <children>
+                                   <Label text="nom voiture" GridPane.halignment="CENTER" />
+                                   <Label text="nb chevaux" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                   <Label text="numéro voiture" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                                   <Label text="motricité" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                </children>
+                                <VBox.margin>
+                                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                </VBox.margin>
+                             </GridPane>
+                          </children>
+                       </VBox>
+                    </children>
+                 </VBox>
+                 <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                    <children>
+                       <Label alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Création Voiture" />
+                        <GridPane vgap="50.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <VBox.margin>
+                              <Insets bottom="50.0" left="25.0" right="25.0" top="50.0" />
+                           </VBox.margin>
+                           <children>
+                              <GridPane vgap="5.0" GridPane.columnIndex="1">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                 <children>
+                                    <Label text="Num voiture : " GridPane.halignment="RIGHT">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Nom : " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="textFieldNumVoiture" GridPane.columnIndex="1">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </TextField>
+                                    <TextField fx:id="textFieldNomVoiture" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <font>
+                                          <Font size="18.0" />
+                                       </font>
+                                    </TextField>
+                                 </children>
+                                 <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </GridPane.margin>
+                              </GridPane>
+                              <Button fx:id="btnFicheTechnique" mnemonicParsing="false" text="Spécification fiche technique" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnAjouterPiloteCopilote" mnemonicParsing="false" text="+ ajouter un pilote / copilote" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Button>
+                              <ScrollPane fx:id="afficheFicheTechnique" fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="2" />
+                              <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                                 <content>
+                                    <VBox fx:id="listePiloteVoiture" prefHeight="200.0" prefWidth="100.0" />
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                        </GridPane>
+                       <HBox alignment="BOTTOM_RIGHT" maxHeight="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+                          <children>
+                             <Button fx:id="btnEnregistrerVoiture" mnemonicParsing="false" text="Enregistrer">
+                                <font>
+                                   <Font size="18.0" />
+                                </font>
+                             </Button>
+                             <Button fx:id="btnCreerVoiture" mnemonicParsing="false" text="Créer">
+                                <font>
+                                   <Font size="18.0" />
+                                </font>
+                             </Button>
+                          </children>
+                          <padding>
+                             <Insets bottom="50.0" left="10.0" right="50.0" top="10.0" />
+                          </padding>
+                       </HBox>
+                    </children>
+                 </VBox>
+              </children>
+           </GridPane>
+        </content>
+      </Tab>
+      <Tab style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="buttonNav" text="Acteur">
+        <content>
+           <GridPane hgap="10.0" prefHeight="1000.0">
+              <columnConstraints>
+                 <ColumnConstraints hgrow="SOMETIMES" percentWidth="25" />
+                 <ColumnConstraints hgrow="SOMETIMES" percentWidth="75" />
+              </columnConstraints>
+              <rowConstraints>
+                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+              <children>
+                 <VBox alignment="TOP_CENTER" style="-fx-border-color: black;">
+                    <children>
+                       <Label alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Historique Acteur" />
+                       <VBox fx:id="vboxHistoriqueActeur" prefWidth="316.0">
+                          <children>
+                             <GridPane alignment="TOP_CENTER" style="-fx-border-color: black;" styleClass="historiqueElement">
+                                <columnConstraints>
+                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+
+                                </rowConstraints>
+                                <children>
+                                   <Label text="Nom" GridPane.halignment="CENTER" />
+                                   <Label text="Prénom" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                   <Label text="Poste" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+                                    <Label text="Email" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+                                </children>
+                                <VBox.margin>
+                                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                </VBox.margin>
+                             </GridPane>
+                          </children>
+                       </VBox>
+                    </children>
+                 </VBox>
+                 <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: black;" GridPane.columnIndex="1">
+                    <children>
+                       <Label alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-border-color: black; -fx-border-width: 0px 0px 1px 0px;" styleClass="titre" text="Création Acteur" />
+                       <GridPane alignment="CENTER" vgap="10.0">
+                          <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="120.0" minWidth="10.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                             <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" />
+                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                             <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                             <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                             <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                          <VBox.margin>
+                             <Insets bottom="50.0" left="25.0" right="25.0" top="200.0" />
+                          </VBox.margin>
+                           <children>
+                              <Label text="Num licence : " GridPane.halignment="RIGHT">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <Label text="Nom : " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <Label text="Prénom : " GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <TextField fx:id="textFieldNumLicenceActeur" GridPane.columnIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></TextField>
+                              <TextField fx:id="TextFieldNomActeur" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></TextField>
+                              <TextField fx:id="TextFieldPrenomActeur" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></TextField>
+                              <Label text="Num téléphone : " GridPane.columnIndex="3" GridPane.halignment="RIGHT">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <Label text="Email : " GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <Label text="DDN : " GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></Label>
+                              <TextField fx:id="TextFieldTelephoneActeur" GridPane.columnIndex="4">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></TextField>
+                              <TextField fx:id="TextFieldEmailActeur" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></TextField>
+                              <TextField fx:id="TextFieldNaissanceActeur" promptText="JJ/MM/AAAA" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font></TextField>
+                              <ComboBox fx:id="comboBoxPosteActeur" prefWidth="300.0" promptText="Poste" style="-fx-font-size: 18;" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                                 <GridPane.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </GridPane.margin></ComboBox>
+                           </children>
+                       </GridPane>
+                       <HBox alignment="BOTTOM_RIGHT" maxHeight="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+                          <children>
+                             <Button fx:id="btnEnregistrerActeur" mnemonicParsing="false" text="Enregistrer">
+                                <font>
+                                   <Font size="18.0" />
+                                </font>
+                             </Button>
+                             <Button fx:id="btnCreerActeur" mnemonicParsing="false" text="Créer">
+                                <font>
+                                   <Font size="18.0" />
+                                </font>
+                             </Button>
+                          </children>
+                          <padding>
+                             <Insets bottom="50.0" left="10.0" right="50.0" top="10.0" />
+                          </padding>
+                       </HBox>
+                    </children>
+                 </VBox>
+              </children>
+           </GridPane>
+        </content>
+      </Tab>
+  </tabs>
+</TabPane>
