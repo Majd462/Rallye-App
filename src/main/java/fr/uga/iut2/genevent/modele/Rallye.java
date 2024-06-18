@@ -8,44 +8,71 @@ import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.TreeSet;
+import java.util.UUID;
 
+/**
+ * Classe représentant un Rallye.
+ */
 public class Rallye implements Serializable {
 
-    private int idRallye;
-
+    private UUID idRallye;
     private String nom;
-
     private LocalDate dateDebut;
-
     private LocalDate dateFin;
-
     private HashSet<Speciale> speciales = new HashSet<>();
 
-    public Rallye(int idRallye, String nom, LocalDate dateDebut, LocalDate dateFin, Collection<Speciale> speciales) throws ChronoErrorRallye {
+    /**
+     * Constructeur de la classe Rallye.
+     * @param nom Le nom du rallye.
+     * @param dateDebut La date de début du rallye.
+     * @param dateFin La date de fin du rallye.
+     * @param speciales La collection de spéciales du rallye.
+     * @throws ChronoErrorRallye Si la date de fin est avant la date de début.
+     */
+    public Rallye(String nom, LocalDate dateDebut, LocalDate dateFin, Collection<Speciale> speciales) throws ChronoErrorRallye {
         if (dateFin.isBefore(dateDebut)) {
             throw new ChronoErrorRallye();
         }
-        setIdRallye(idRallye);
+        setIdRallye();
         setNom(nom);
         setDateDebut(dateDebut);
         setDateFin(dateFin);
         this.speciales.addAll(speciales);
     }
 
-    public int getIdRallye() {
+    /**
+     * @return L'ID du rallye.
+     */
+    public UUID getIdRallye() {
         return idRallye;
     }
 
-    private boolean setIdRallye(int idRallye) {
-        this.idRallye = idRallye;
-        /*Code a completer*/
-        return true;
+    /**
+     * Définit l'ID du rallye.
+     */
+    private void setIdRallye() {
+        this.idRallye = UUID.randomUUID();
     }
 
+    /**
+     * @return La collection de spéciales du rallye.
+     */
+    public HashSet<Speciale> getSpeciales() {
+        return speciales;
+    }
+
+    /**
+     * @return Le nom du rallye.
+     */
     public String getNom() {
         return nom;
     }
 
+    /**
+     * Définit le nom du rallye.
+     * @param nom Le nouveau nom du rallye.
+     * @return true si le nom a été défini, false sinon.
+     */
     public boolean setNom(String nom) {
         if (nom !=null && !nom.isEmpty()) {
             this.nom = nom;
@@ -53,26 +80,44 @@ public class Rallye implements Serializable {
         } else {
             return false;
         }
-
     }
 
+    /**
+     * @return La date de début du rallye.
+     */
     public LocalDate getDateDebut() {
         return dateDebut;
     }
 
+    /**
+     * Définit la date de début du rallye.
+     * @param dateDebut La nouvelle date de début du rallye.
+     * @return true.
+     */
     public boolean setDateDebut(LocalDate dateDebut) {
         this.dateDebut = dateDebut;
         return true;
     }
 
+    /**
+     * @return La date de fin du rallye.
+     */
     public LocalDate getDateFin() {
         return dateFin;
     }
 
+    /**
+     * @return La durée du rallye en jours.
+     */
     public int getDuree() {
         return ((int) ChronoUnit.DAYS.between(dateDebut, dateFin));
     }
 
+    /**
+     * Définit la date de fin du rallye.
+     * @param dateFin La nouvelle date de fin du rallye.
+     * @return true si la date de fin a été définie, false sinon.
+     */
     public boolean setDateFin(LocalDate dateFin) {
         this.dateFin = dateFin;
 
@@ -83,13 +128,21 @@ public class Rallye implements Serializable {
         }
     }
 
+    /**
+     * Ajoute une spéciale à la collection de spéciales du rallye.
+     * @param speciale La spéciale à ajouter.
+     * @return true si la spéciale a été ajoutée, false sinon.
+     */
     public boolean ajouteSpeciale(Speciale speciale) {
         return speciales.add(speciale);
     }
 
+    /**
+     * Supprime une spéciale de la collection de spéciales du rallye.
+     * @param speciale La spéciale à supprimer.
+     * @return true si la spéciale a été supprimée, false sinon.
+     */
     public boolean enleveSpeciale(Speciale speciale) {
         return speciales.remove(speciale);
     }
-
-
 }
