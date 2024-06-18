@@ -22,7 +22,6 @@ public class FicheTechniqueTest {
             FicheTechnique fiche = new FicheTechnique(
                     EnumMotricite.AWD,
                     1500,
-                    50,
                     2.0f,
                     150,
                     4,
@@ -42,7 +41,6 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -65,7 +63,6 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -88,43 +85,10 @@ public class FicheTechniqueTest {
     }
 
     @Test
-    public void testSetTailleReservoire() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
-        FicheTechnique fiche = new FicheTechnique(
-                EnumMotricite.AWD,
-                1500,
-                50,
-                2.0f,
-                150,
-                4,
-                true,
-                300,
-                null
-        );
-
-        // Test avec une valeur valide
-        fiche.setTailleReservoire(50);
-        assertEquals(50, fiche.getTailleReservoire());
-
-        // Test avec une valeur inférieure à la limite
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            fiche.setTailleReservoire(29);
-        });
-        assertEquals("Taille du réservoir doit être entre 30 et 100 litres", exception.getMessage());
-
-        // Test avec une valeur supérieure à la limite
-        exception = assertThrows(IllegalArgumentException.class, () -> {
-            fiche.setTailleReservoire(101);
-        });
-        assertEquals("Taille du réservoir doit être entre 30 et 100 litres", exception.getMessage());
-    }
-
-
-    @Test
     public void testSetCylindree() throws CylindreeErreurException, NbChevauxErreurException, NbCylindreException, CoupleErreurException, AutreElementRelationPresentException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -153,7 +117,6 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -187,7 +150,6 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -220,7 +182,6 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -243,7 +204,6 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,

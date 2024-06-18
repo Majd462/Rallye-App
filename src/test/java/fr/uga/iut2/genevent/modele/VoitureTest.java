@@ -34,7 +34,6 @@ public class VoitureTest {
         Voiture voiture = new Voiture("test", new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,

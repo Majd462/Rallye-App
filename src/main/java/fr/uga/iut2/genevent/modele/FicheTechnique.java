@@ -26,7 +26,6 @@ public class FicheTechnique {
      *
      * @param motricite Le type de motricité de la voiture.
      * @param poidsVide Le poids à vide de la voiture.
-     * @param tailleReservoire La taille du réservoir de la voiture.
      * @param cylindree La cylindrée de la voiture.
      * @param nbChevaux Le nombre de chevaux de la voiture.
      * @param nbCylindre Le nombre de cylindres de la voiture.
@@ -39,14 +38,13 @@ public class FicheTechnique {
      * @throws NbChevauxErreurException Si le nombre de chevaux est invalide.
      * @throws NbCylindreException Si le nombre de cylindres est invalide.
      */
-    public FicheTechnique(EnumMotricite motricite, int poidsVide, int tailleReservoire,
+    public FicheTechnique(EnumMotricite motricite, int poidsVide,
                           float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple, Voiture voiture)
             throws CoupleErreurException, CylindreeErreurException, NbChevauxErreurException, NbCylindreException, AutreElementRelationPresentException {
 
         setIdFicheTechnique();
         setMotricite(motricite);
         setPoidsVide(poidsVide);
-        setTailleReservoire(tailleReservoire);
         setCylindree(cylindree);
         setNbChevaux(nbChevaux);
         setNbCylindre(nbCylindre);
@@ -175,18 +173,6 @@ public class FicheTechnique {
         }
     }
 
-    /**
-     * Setter pour la taille du réservoir de la voiture.
-     *
-     * @param tailleReservoire La taille du réservoir de la voiture.
-     * @throws IllegalArgumentException Si la taille du réservoir est invalide.
-     */
-    public void setTailleReservoire(int tailleReservoire) {
-        if (tailleReservoire < 30 || tailleReservoire > 100) {
-            throw new IllegalArgumentException("Taille du réservoir doit être entre 30 et 100 litres");
-        }
-        this.tailleReservoire = tailleReservoire;
-    }
 
     /**
      * Setter pour la cylindrée de la voiture.

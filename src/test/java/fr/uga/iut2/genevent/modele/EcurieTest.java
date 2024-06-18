@@ -23,7 +23,6 @@ public class EcurieTest {
         voitures.add(new Voiture("test", new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -63,7 +62,6 @@ public class EcurieTest {
         voitures.add(new Voiture("test", new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -90,7 +88,6 @@ public class EcurieTest {
         Voiture voiture = new Voiture("test", new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
@@ -116,7 +113,6 @@ public class EcurieTest {
         voitures.add(new Voiture("test", new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,

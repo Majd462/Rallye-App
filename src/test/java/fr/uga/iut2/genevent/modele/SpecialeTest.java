@@ -91,7 +91,6 @@ public class SpecialeTest {
         voitures.add(new Voiture("test", new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
-                50,
                 2.0f,
                 150,
                 4,
