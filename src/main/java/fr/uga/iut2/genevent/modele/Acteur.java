@@ -34,11 +34,12 @@ public class Acteur {
      * @param adresseMail L'adresse mail de l'acteur.
      * @param dateNaissance La date de naissance de l'acteur.
      */
-    public Acteur(String nom, String prenom, long numTelephone, String adresseMail, LocalDate dateNaissance) {
+    public Acteur(String nom, String prenom, long numTelephone, String adresseMail, EnumPoste poste, LocalDate dateNaissance) {
         setIdActeur();
         setNom(nom);
         setPrenom(prenom);
         setNumTelephone(numTelephone);
+        setPoste(poste);
         setAdresseMail(adresseMail);
         setDateNaissance(dateNaissance);
     }

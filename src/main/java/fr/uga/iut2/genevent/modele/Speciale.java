@@ -3,6 +3,8 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
 
 import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.UUID;
 
@@ -13,7 +15,8 @@ public class Speciale {
 
     private UUID idSpeciale;
     private String nom;
-    private Time heureDebut;
+
+    private LocalTime heureDebut;
     private int distance;
     private int denivele;
     private String lieuDepart;
@@ -35,7 +38,7 @@ public class Speciale {
      * @param ecuries Les écuries participant à la spéciale.
      * @param acteurs Les acteurs de la spéciale.
      */
-    public Speciale(String nom, Time heureDebut, int distance, int denivele, String lieuDepart,
+    public Speciale(String nom, LocalTime heureDebut, int distance, int denivele, String lieuDepart,
                     String lieuArrive, EnumTypeSurface typeSurface, HashSet<Ecurie> ecuries, HashSet<Acteur> acteurs) {
         setIdSpeciale();
         setNom(nom);
@@ -45,8 +48,12 @@ public class Speciale {
         setLieuDepart(lieuDepart);
         setLieuArrive(lieuArrive);
         setTypeSurface(typeSurface);
-        this.ecuries = ecuries;
-        this.acteurs = acteurs;
+        for (Ecurie ecurie : ecuries) {
+            addEcurie(ecurie);
+        }
+        for (Acteur acteur : acteurs) {
+            addActeur(acteur);
+        }
     }
 
     //GETTERS
@@ -68,7 +75,7 @@ public class Speciale {
     /**
      * @return L'heure de début de la spéciale.
      */
-    public Time getHeureDebut() {
+    public LocalTime getHeureDebut() {
         return heureDebut;
     }
 
@@ -144,7 +151,7 @@ public class Speciale {
      *
      * @param heureDebut La nouvelle heure de début de la spéciale.
      */
-    public void setHeureDebut(Time heureDebut) {
+    public void setHeureDebut(LocalTime heureDebut) {
         this.heureDebut = heureDebut;
     }
 
