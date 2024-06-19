@@ -1,17 +1,33 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.Acteur;
+import fr.uga.iut2.genevent.modele.Ecurie;
+import fr.uga.iut2.genevent.modele.Speciale;
+import fr.uga.iut2.genevent.modele.Voiture;
+import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
+import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
+import fr.uga.iut2.genevent.util.languages.Fr;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.HPos;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
@@ -150,22 +166,22 @@ public class Controleur implements Initializable {
     TextField textFieldNumLicenceActeur;
 
     @FXML
-    TextField TextFieldNomActeur;
+    TextField textFieldNomActeur;
 
     @FXML
-    TextField TextFieldPrenomActeur;
+    TextField textFieldPrenomActeur;
 
     @FXML
     ComboBox<String> comboBoxPosteActeur;
 
     @FXML
-    TextField TextFieldTelephoneActeur;
+    TextField textFieldTelephoneActeur;
 
     @FXML
-    TextField TextFieldEmailActeur;
+    TextField textFieldEmailActeur;
 
     @FXML
-    TextField TextFieldNaissanceActeur;
+    TextField textFieldNaissanceActeur;
 
     @FXML
     Button btnEnregistrerActeur;
@@ -175,6 +191,9 @@ public class Controleur implements Initializable {
 
     @FXML
     VBox vboxHistoriqueActeur;
+
+    @FXML
+    Label labelLicenceActeur;
 
 
 
@@ -265,13 +284,57 @@ public class Controleur implements Initializable {
 
 
 
+    ArrayList<Acteur> acteursCrees = new ArrayList<>();
+    ArrayList<Voiture> voituresCrees = new ArrayList<>();
+    ArrayList<Ecurie> ecuriesCrees = new ArrayList<>();
+    ArrayList<Speciale> specialesCrees = new ArrayList<>();
+
 
     @FXML
     public void onAddSpecialeButton() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutSpeciale.fxml"));
         fxmlLoader.setController(this);
         Stage fenetre = new Stage();
-        fenetre.setTitle("Choix d'une spéciale");
+        fenetre.setTitle(Fr.CHOIX_SPECIALE.getText());
+
+        Scene scene = new Scene(fxmlLoader.load());
+
+        fenetre.setScene(scene);
+        fenetre.show();
+    }
+
+    @FXML
+    public void onAddEcurieSpecialeButton() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutEcurieSpeciale.fxml"));
+        fxmlLoader.setController(this);
+        Stage fenetre = new Stage();
+        fenetre.setTitle("Choix d'une écurie");
+
+        Scene scene = new Scene(fxmlLoader.load());
+
+        fenetre.setScene(scene);
+        fenetre.show();
+    }
+
+    @FXML
+    public void onAddActeurSpecialeButton() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutActeurSpeciale.fxml"));
+        fxmlLoader.setController(this);
+        Stage fenetre = new Stage();
+        fenetre.setTitle("Choix d'un acteur");
+
+        Scene scene = new Scene(fxmlLoader.load());
+
+        fenetre.setScene(scene);
+        fenetre.show();
+    }
+
+    @FXML
+    public void onAddVoitureEcurieButton() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutVoitureEcurie.fxml"));
+        fxmlLoader.setController(this);
+        Stage fenetre = new Stage();
+        fenetre.setTitle("Choix d'une Voiture pour l'écurie");
 
         Scene scene = new Scene(fxmlLoader.load());
 
@@ -284,6 +347,32 @@ public class Controleur implements Initializable {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutActeurEcurie.fxml"));
         fxmlLoader.setController(this);
         Stage fenetre = new Stage();
+        fenetre.setTitle(Fr.CHOIX_ACTEUR.getText());
+
+        Scene scene = new Scene(fxmlLoader.load());
+
+        fenetre.setScene(scene);
+        fenetre.show();
+    }
+
+    @FXML
+    public void onFicheTechniqueButton() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ficheTechniqueVoiture.fxml"));
+        fxmlLoader.setController(this);
+        Stage fenetre = new Stage();
+        fenetre.setTitle("Fiche technique");
+
+        Scene scene = new Scene(fxmlLoader.load());
+
+        fenetre.setScene(scene);
+        fenetre.show();
+    }
+
+    @FXML
+    public void onAddPiloteVoitureButton() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutActeurVoiture.fxml"));
+        fxmlLoader.setController(this);
+        Stage fenetre = new Stage();
         fenetre.setTitle("Choix d'un acteur");
 
         Scene scene = new Scene(fxmlLoader.load());
@@ -292,14 +381,145 @@ public class Controleur implements Initializable {
         fenetre.show();
     }
 
+
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {
         comboBoxSurface.getItems().removeAll(comboBoxSurface.getItems());
-        comboBoxSurface.getItems().addAll("Asphalte", "Terre", "Sable", "Neige", "Sable", "Gravier");
+
+        // Initialisation des différentes types de surface dans la comboBoxSurface
+        comboBoxSurface.getItems().addAll(
+                EnumTypeSurface.Asphalte.getText(),
+                EnumTypeSurface.Terre.getText(),
+                EnumTypeSurface.Sable.getText(),
+                EnumTypeSurface.Neige.getText(),
+                EnumTypeSurface.Glace.getText(),
+                EnumTypeSurface.Gravier.getText()
+        );
+
 
         comboBoxPosteActeur.getItems().removeAll(comboBoxSurface.getItems());
-        comboBoxPosteActeur.getItems().addAll("Pilote", "Copilote", "Mécanicien", "Commissaire de course", "Sécurité", "Personnel soignant");
+
+        // Initialisation des différents postes dans la comboBoxPosteActeur
+        comboBoxPosteActeur.getItems().addAll(
+                EnumPoste.Pilote.getText(),
+                EnumPoste.Copilote.getText(),
+                EnumPoste.Mecanicien.getText(),
+                EnumPoste.Commissaire_de_Course.getText(),
+                EnumPoste.Securite.getText(),
+                EnumPoste.Personnel_Soignant.getText()
+        );
     }
+
+    private LocalDate parseDate(String dateText) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        try {
+            return LocalDate.parse(dateText, formatter);
+        } catch (DateTimeParseException e) {
+            return null; // Return null if the date format is invalid
+        }
+    }
+
+    @FXML
+    public void verifPosteActeur() throws IOException {
+        if (comboBoxPosteActeur.getValue().compareToIgnoreCase("pilote") == 0 | comboBoxPosteActeur.getValue().compareToIgnoreCase("copilote") == 0 ) {
+            textFieldNumLicenceActeur.setDisable(false);
+            labelLicenceActeur.setDisable(false);
+        }else {
+            textFieldNumLicenceActeur.setDisable(true);
+            labelLicenceActeur.setDisable(true);
+        }
+    }
+
+    private static String capitalizeFirstLetter(String input) {
+        // Transformer la première lettre en majuscule et le reste en minuscules
+        String firstLetter = input.substring(0, 1).toUpperCase();
+        String restOfString = input.substring(1).toLowerCase();
+
+        // Retourner la chaîne transformée
+        return firstLetter + restOfString;
+    }
+
+    @FXML
+    public void onCreerActeurButtonn() throws IOException {
+
+        String nom = capitalizeFirstLetter(textFieldNomActeur.getText()) ;
+        String prenom = capitalizeFirstLetter(textFieldPrenomActeur.getText()) ;
+        String numtelText = textFieldTelephoneActeur.getText();
+        int numetel = Integer.parseInt(numtelText);
+        String mail = textFieldEmailActeur.getText().toLowerCase();
+        LocalDate dateDeNaissance = parseDate(textFieldNaissanceActeur.getText());
+        String poste = comboBoxPosteActeur.getValue();
+
+        GridPane historiqueElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        historiqueElement.getColumnConstraints().addAll(col1, col2);
+
+
+        historiqueElement.setAlignment(Pos.TOP_CENTER);
+        historiqueElement.setStyle("-fx-border-color: black;");
+        historiqueElement.getStyleClass().add("historiqueElement");
+        historiqueElement.setPadding(new Insets(5));
+
+
+
+        Label labelNom = new Label(nom);
+        labelNom.setAlignment(Pos.CENTER);
+        labelNom.setPadding(new Insets(5));
+
+
+        Label labelPrenom = new Label(prenom);
+        labelPrenom.setAlignment(Pos.CENTER);
+        labelPrenom.setPadding(new Insets(5));
+
+        Label labelPoste = new Label(poste);
+        labelPoste.setAlignment(Pos.CENTER);
+        labelPoste.setPadding(new Insets(5));
+
+
+        Label labelEmail = new Label(mail);
+        labelEmail.setAlignment(Pos.CENTER);
+        labelEmail.setPadding(new Insets(5));
+
+
+        historiqueElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+        historiqueElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+        historiqueElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+        historiqueElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+
+
+        historiqueElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+        historiqueElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+        historiqueElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+        historiqueElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+
+
+        historiqueElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+        historiqueElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
+        historiqueElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
+        historiqueElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
+
+        vboxHistoriqueActeur.getChildren().add(historiqueElement);
+
+        textFieldNumLicenceActeur.setText("");
+        textFieldPrenomActeur.setText("");
+        textFieldNomActeur.setText("");
+        textFieldTelephoneActeur.setText("");
+        textFieldEmailActeur.setText("");
+        textFieldNaissanceActeur.setText("");
+        comboBoxPosteActeur.setPromptText("Poste");
+        comboBoxPosteActeur.setValue(null);
+
+    }
+
+
+
+
 
     public void saisirUtilisateur() {
     }
@@ -311,5 +531,13 @@ public class Controleur implements Initializable {
     }
 
     public void creerEvenement(IHM.InfosNouvelEvenement infos) {
+    }
+
+
+    //PARTIE CONCERNANT LA CREATION DE VOITURE
+    @FXML
+    public void creationVoiture() {
+        String voitureNom = textFieldNomVoiture.getText();
+        
     }
 }

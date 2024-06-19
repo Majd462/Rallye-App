@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent;
 
+import fr.uga.iut2.genevent.util.languages.Fr;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -16,14 +17,12 @@ public class HelloApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load());
 
         scene.getStylesheets().add(getClass().getResource("/fr/uga/iut2/genevent/vue/styles.css").toExternalForm());
-        stage.setTitle("MyRally");
+        stage.setTitle(Fr.NOM_APPLI.getText());
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
         
     }
-
-    // TEST
 
     public static void main(String[] args) {
         launch();
