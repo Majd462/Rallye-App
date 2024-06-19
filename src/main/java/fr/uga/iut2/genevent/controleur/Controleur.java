@@ -1,5 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
+import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
+import fr.uga.iut2.genevent.util.languages.Fr;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -271,7 +274,7 @@ public class Controleur implements Initializable {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutSpeciale.fxml"));
         fxmlLoader.setController(this);
         Stage fenetre = new Stage();
-        fenetre.setTitle("Choix d'une spéciale");
+        fenetre.setTitle(Fr.CHOIX_SPECIALE.getText());
 
         Scene scene = new Scene(fxmlLoader.load());
 
@@ -284,7 +287,7 @@ public class Controleur implements Initializable {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutActeurEcurie.fxml"));
         fxmlLoader.setController(this);
         Stage fenetre = new Stage();
-        fenetre.setTitle("Choix d'un acteur");
+        fenetre.setTitle(Fr.CHOIX_ACTEUR.getText());
 
         Scene scene = new Scene(fxmlLoader.load());
 
@@ -295,10 +298,29 @@ public class Controleur implements Initializable {
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {
         comboBoxSurface.getItems().removeAll(comboBoxSurface.getItems());
-        comboBoxSurface.getItems().addAll("Asphalte", "Terre", "Sable", "Neige", "Sable", "Gravier");
+
+        // Initialisation des différentes types de surface dans la comboBoxSurface
+        comboBoxSurface.getItems().addAll(
+                EnumTypeSurface.Asphalte.getText(),
+                EnumTypeSurface.Terre.getText(),
+                EnumTypeSurface.Sable.getText(),
+                EnumTypeSurface.Neige.getText(),
+                EnumTypeSurface.Glace.getText(),
+                EnumTypeSurface.Gravier.getText()
+        );
+
 
         comboBoxPosteActeur.getItems().removeAll(comboBoxSurface.getItems());
-        comboBoxPosteActeur.getItems().addAll("Pilote", "Copilote", "Mécanicien", "Commissaire de course", "Sécurité", "Personnel soignant");
+
+        // Initialisation des différents postes dans la comboBoxPosteActeur
+        comboBoxPosteActeur.getItems().addAll(
+                EnumPoste.Pilote.getText(),
+                EnumPoste.Copilote.getText(),
+                EnumPoste.Mecanicien.getText(),
+                EnumPoste.Commissaire_de_Course.getText(),
+                EnumPoste.Securite.getText(),
+                EnumPoste.Personnel_Soignant.getText()
+        );
     }
 
     public void saisirUtilisateur() {
@@ -311,5 +333,13 @@ public class Controleur implements Initializable {
     }
 
     public void creerEvenement(IHM.InfosNouvelEvenement infos) {
+    }
+
+
+    //PARTIE CONCERNANT LA CREATION DE VOITURE
+    @FXML
+    public void creationVoiture() {
+        String voitureNom = textFieldNomVoiture.getText();
+        
     }
 }
