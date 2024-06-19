@@ -2,7 +2,6 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Exception.*;
-import fr.uga.iut2.genevent.modele.FicheTechnique;
 import org.junit.Test;
 
 import java.util.HashSet;
@@ -14,7 +13,7 @@ import static org.junit.Assert.*;
 public class FicheTechniqueTest {
 
     @Test
-    public void testUUIDUniqueness() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testUUIDUniqueness() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         // On crée une liste de uuids de ficheTechnique
         Set<UUID> uuids = new HashSet<>();
         for (int i = 0; i < 10000; i++) {
@@ -26,8 +25,7 @@ public class FicheTechniqueTest {
                     150,
                     4,
                     true,
-                    300,
-                    null
+                    300
             );
             // Si deux uuid de ficheTechnique sont identiques alors on renvois une erreur à notre test
             assertFalse("UUID non unique", uuids.contains(fiche.getIdFicheTechnique()));
@@ -37,7 +35,7 @@ public class FicheTechniqueTest {
 
 
     @Test
-    public void testSetMotricite() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetMotricite() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -45,8 +43,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
         fiche.setMotricite(EnumMotricite.AWD);
         assertEquals(EnumMotricite.AWD, fiche.getMotricite());
@@ -59,7 +56,7 @@ public class FicheTechniqueTest {
     }
 
     @Test
-    public void testSetPoidsVide() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetPoidsVide() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -67,8 +64,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
 
         // Test avec un poids positif
@@ -85,7 +81,7 @@ public class FicheTechniqueTest {
     }
 
     @Test
-    public void testSetCylindree() throws CylindreeErreurException, NbChevauxErreurException, NbCylindreException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetCylindree() throws CylindreeErreurException, NbChevauxErreurException, NbCylindreException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -93,8 +89,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
 
         // Test avec une valeur valide
@@ -113,7 +108,7 @@ public class FicheTechniqueTest {
     }
 
     @Test
-    public void testSetNbChevaux() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetNbChevaux() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -121,8 +116,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
 
         // Test avec une valeur valide
@@ -146,7 +140,7 @@ public class FicheTechniqueTest {
 
 
     @Test
-    public void testSetNbCylindre() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetNbCylindre() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -154,8 +148,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
 
         // Test avec une valeur valide
@@ -178,7 +171,7 @@ public class FicheTechniqueTest {
     }
 
     @Test
-    public void testSetTurbo() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetTurbo() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -186,8 +179,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
 
         // Test avec la valeur true
@@ -200,7 +192,7 @@ public class FicheTechniqueTest {
     }
 
     @Test
-    public void testSetCouple() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, AutreElementRelationPresentException {
+    public void testSetCouple() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
@@ -208,8 +200,7 @@ public class FicheTechniqueTest {
                 150,
                 4,
                 true,
-                300,
-                null
+                300
         );
 
         // Test avec une valeur valide
@@ -231,4 +222,5 @@ public class FicheTechniqueTest {
         });
     }
 }
+
 

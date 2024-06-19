@@ -196,6 +196,11 @@ public class Acteur {
         this.dateNaissance = dateNaissance;
     }
 
+
+    public void setEcurie(Ecurie ecurie) {
+        this.ecurie = ecurie;
+    }
+
     /**
      * Définit le poste de l'acteur.
      *

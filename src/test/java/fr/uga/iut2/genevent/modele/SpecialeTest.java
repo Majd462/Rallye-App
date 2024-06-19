@@ -73,7 +73,7 @@ public class SpecialeTest {
     }
 
     @Test
-    public void testEcurieMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+    public void testEcurieMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         String nom = "Speciale 1";
         Time heureDebut = new Time(System.currentTimeMillis());
         int distance = 500;
@@ -88,16 +88,15 @@ public class SpecialeTest {
 
         HashSet<Voiture> voitures = new HashSet<>();
 
-        voitures.add(new Voiture("test", new FicheTechnique(
+        voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
                 2.0f,
                 150,
                 4,
                 true,
-                300,
-                null
-        )));
+                300
+        ));
 
         acteurs.add(new Acteur(
                 "Loeb",

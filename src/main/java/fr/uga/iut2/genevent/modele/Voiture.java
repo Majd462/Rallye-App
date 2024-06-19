@@ -1,7 +1,11 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.modele.Exception.AutreElementRelationPresentException;
+import fr.uga.iut2.genevent.modele.Exception.*;
+import fr.uga.iut2.genevent.modele.Enum.*;
+
+import java.util.Objects;
 import java.util.UUID;
+
 
 /**
  * Classe Voiture représentant une voiture dans le modèle.
@@ -10,19 +14,19 @@ import java.util.UUID;
 public class Voiture {
     private UUID idVoiture;
     private String nom;
+
     private FicheTechnique ficheTechnique;
     private Ecurie ecurie;
 
     /**
      * Constructeur de la classe Voiture.
      * @param nom Le nom de la voiture.
-     * @param ficheTechnique La fiche technique de la voiture.
-     * @throws AutreElementRelationPresentException Si une autre relation est déjà présente.
      */
-    public Voiture(String nom, FicheTechnique ficheTechnique) throws AutreElementRelationPresentException {
+    public Voiture(String nom, EnumMotricite motricite, int poidsVide,
+                   float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple ) throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         setIdVoiture();
         setNom(nom);
-        setFicheTechnique(ficheTechnique);
+        setFicheTechnique(motricite, poidsVide,  cylindree, nbChevaux, nbCylindre, turbo, couple);
     }
 
     /**
@@ -33,6 +37,7 @@ public class Voiture {
         return idVoiture;
     }
 
+
     /**
      * Retourne le nom de la voiture.
      * @return Le nom de la voiture.
@@ -41,13 +46,21 @@ public class Voiture {
         return nom;
     }
 
+
     /**
      * Retourne la fiche technique de la voiture.
      * @return La fiche technique de la voiture.
      */
+
+    public Ecurie getEcurie() {
+        return ecurie;
+    }
+
+
     public FicheTechnique getFicheTechnique() {
         return ficheTechnique;
     }
+
 
     /**
      * Définit l'identifiant de la voiture.
@@ -56,51 +69,60 @@ public class Voiture {
         this.idVoiture = UUID.randomUUID();
     }
 
+
+
+    //SETTERS
+
     /**
      * Définit le nom de la voiture.
      * @param nom Le nouveau nom de la voiture.
      */
-    public void setNom(String nom) {
-        this.nom = nom;
+    public boolean setNom(String nom) {
+        if (nom == null || nom.isEmpty()) {
+            return false;
+        } else {
+            this.nom = nom;
+            return nom.equals(getNom());
+        }
     }
 
-    /**
-     * Définit la fiche technique de la voiture.
-     * @param ficheTechnique La nouvelle fiche technique de la voiture.
-     * @throws AutreElementRelationPresentException Si une autre relation est déjà présente.
-     * @return Un booléen indiquant si l'opération a réussi.
-     */
-    public boolean setFicheTechnique(FicheTechnique ficheTechnique) throws AutreElementRelationPresentException {
-        //Si valeur ficheTechnique en parametre est null
-        if (ficheTechnique == null) {
-            return false;
+    public boolean setEcurie(Ecurie nouvelleEcurie)  {
+        // Garde une référence à l'ancienne écurie
+        Ecurie ancienneEcurie = this.ecurie;
+
+        // Vérification pour éviter une boucle infinie
+        if (ancienneEcurie == nouvelleEcurie) {
+            return true;
         }
 
-        //Si ficheTechnique à redéfinir est déja défini, alors lancer exception AutreElementRelationPresentException (Deja present)
-        if (this.ficheTechnique == ficheTechnique) {
-            throw new AutreElementRelationPresentException(this.getClass(),"ficheTechnique", "voiture");
-        } else {
-            //Sinon, redéfinion attribut ficheTechnique
-            if (this.ficheTechnique != null) {
-                this.ficheTechnique.setVoiture(null);
-            }
-            this.ficheTechnique = ficheTechnique;
+        // Met à jour l'écurie de la voiture
+        this.ecurie = nouvelleEcurie;
+
+        // Si la voiture avait une ancienne écurie, elle doit l'enlever
+        if (ancienneEcurie != null) {
+            // On enlève la voiture de l'ancienne écurie sans violer les contraintes
+            ancienneEcurie.enleveVoiture(this);
         }
 
-
-
-        boolean resAjout = false;
-        try {
-            resAjout = ficheTechnique.setVoiture(this);
-        } catch (AutreElementRelationPresentException e) {
-            //Si cet objet deja present dans l'autre objet
-            if (e.getObjetPresent().equals(FicheTechnique.class) && e.getRolesCorrespondantPresent().equals("voiture") && e.getRolesActuelsPresent().equals("ficheTechnique")) {
-                System.out.println("Message");
-                //Interruption
-                return false;
-            }
+        // Si la nouvelle écurie n'est pas null, on y ajoute cette voiture
+        if (nouvelleEcurie != null && !nouvelleEcurie.getVoitures().contains(this)) {
+            nouvelleEcurie.ajoutVoiture(this);
         }
 
-        return (getFicheTechnique() == ficheTechnique) && resAjout;
+        return true;
+    }
+
+        /**
+         * Définit la fiche technique de la voiture.
+         * @return Un booléen indiquant si l'opération a réussi.
+         */
+    private void setFicheTechnique(EnumMotricite motricite, int poidsVide,
+                                    float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
+            throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+
+        ficheTechnique = new FicheTechnique(motricite, poidsVide, cylindree,
+                nbChevaux, nbCylindre, turbo, couple);
+
+
     }
 }

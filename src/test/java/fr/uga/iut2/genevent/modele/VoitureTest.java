@@ -13,14 +13,19 @@ import static org.junit.Assert.*;
 public class VoitureTest {
 
     @Test
-    public void testUUIDUniqueness() throws AutreElementRelationPresentException, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+    public void testUUIDUniqueness() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         // On crée une liste de uuids de Voiture
         Set<UUID> uuids = new HashSet<>();
         for (int i = 0; i < 10000; i++) {
             // On crée une boucle de 10 millions d'itérations qui crée un nouvel objet Voiture et s'assure que l'uid de la nouvelle voiture n'existe pas
-            Voiture voiture = new Voiture(
-                    "test",
-                    null
+            Voiture voiture = new Voiture("test",
+                    EnumMotricite.AWD,
+                    1500,
+                    2.0f,
+                    150,
+                    4,
+                    true,
+                    300
             );
             // Si deux uuid de Voiture sont identiques alors on renvois une erreur à notre test
             assertFalse("UUID non unique", uuids.contains(voiture.getIdVoiture()));
@@ -29,18 +34,17 @@ public class VoitureTest {
     }
 
     @Test
-    public void testSetNom() throws AutreElementRelationPresentException, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+    public void testSetNom() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         // Création d'une nouvelle instance de Voiture
-        Voiture voiture = new Voiture("test", new FicheTechnique(
+        Voiture voiture = new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
                 2.0f,
                 150,
                 4,
                 true,
-                300,
-                null
-        ));
+                300
+        );
 
         // Définition d'un nouveau nom pour la voiture
         String nouveauNom = "Ferrari";

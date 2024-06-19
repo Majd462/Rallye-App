@@ -14,22 +14,22 @@ import static org.junit.Assert.assertTrue;
 
 public class EcurieTest {
     @Test
-    public void testUUIDUniqueness() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+    public void testUUIDUniqueness() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException,
+            NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         // On crée une liste de uuids d'ecuries
         Set<UUID> uuids = new HashSet<>();
         HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
 
-        voitures.add(new Voiture("test", new FicheTechnique(
+        voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
                 2.0f,
                 150,
                 4,
                 true,
-                300,
-                null
-        )));
+                300
+        ));
 
         acteurs.add(new Acteur(
                 "Loeb",
@@ -55,20 +55,19 @@ public class EcurieTest {
     }
 
     @Test
-    public void testVoitureMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+    public void testVoitureMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
 
-        voitures.add(new Voiture("test", new FicheTechnique(
+        voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
                 2.0f,
                 150,
                 4,
                 true,
-                300,
-                null
-        )));
+                300
+        ));
 
         acteurs.add(new Acteur(
                 "Loeb",
@@ -85,16 +84,15 @@ public class EcurieTest {
         );
 
 
-        Voiture voiture = new Voiture("test", new FicheTechnique(
+        Voiture voiture = new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
                 2.0f,
                 150,
                 4,
                 true,
-                300,
-                null
-        ));
+                300
+        );
 
         // Test ajoutVoiture
         assertTrue(ecurie.ajoutVoiture(voiture));
@@ -106,20 +104,20 @@ public class EcurieTest {
     }
 
     @Test
-    public void testActeurMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, AutreElementRelationPresentException, NbCylindreException, CylindreeErreurException, CoupleErreurException {
+    public void testActeurMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException,
+            NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
 
-        voitures.add(new Voiture("test", new FicheTechnique(
+        voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
                 2.0f,
                 150,
                 4,
                 true,
-                300,
-                null
-        )));
+                300
+        ));
 
         acteurs.add(new Acteur(
                 "Loeb",
@@ -152,3 +150,4 @@ public class EcurieTest {
         assertFalse(ecurie.getActeurs().contains(acteur));
     }
 }
+

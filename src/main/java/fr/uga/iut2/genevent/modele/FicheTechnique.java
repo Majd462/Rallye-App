@@ -11,36 +11,58 @@ import java.util.UUID;
 public class FicheTechnique {
     private EnumMotricite motricite;
     private int poidsVide;
-    private int tailleReservoire;
+
     private float cylindree;
     private int nbChevaux;
     private int nbCylindre;
     private boolean turbo;
     private int couple;
-    private Voiture voiture;
+
+
+    public static final float CYLINDREE_MIN = 1.0f;
+
+    public static final float CYLINDREE_MAX = 8.0f;
+
+    public static final float POIDS_VIDE_MIN = 300;
+
+    public static final float POIDS_VIDE_MAX = 5000;
 
     private UUID idFicheTechnique;
 
-    /**
-     * Constructeur de la classe FicheTechnique.
-     *
-     * @param motricite Le type de motricité de la voiture.
-     * @param poidsVide Le poids à vide de la voiture.
-     * @param cylindree La cylindrée de la voiture.
-     * @param nbChevaux Le nombre de chevaux de la voiture.
-     * @param nbCylindre Le nombre de cylindres de la voiture.
-     * @param turbo Si la voiture a un turbo ou non.
-     * @param couple Le couple de la voiture.
-     * @param voiture La voiture associée à cette fiche technique.
-     *
-     * @throws CoupleErreurException Si le couple est invalide.
-     * @throws CylindreeErreurException Si la cylindrée est invalide.
-     * @throws NbChevauxErreurException Si le nombre de chevaux est invalide.
-     * @throws NbCylindreException Si le nombre de cylindres est invalide.
-     */
+
+    public static final float NB_CHEVAUX_MIN = 50;
+
+    public static final float NB_CHEVAUX_MAX = 1999;
+
+    public static final float NB_CYLINDRE_MIN = 3;
+
+    public static final float NB_CYLINDRE_MAX = 12;
+
+    public static final float COUPLE_MIN = 200;
+
+    public static final float COUPLE_MAX = 1000;
+
+
+
+        /**
+         * Constructeur de la classe FicheTechnique.
+         *
+         * @param motricite Le type de motricité de la voiture.
+         * @param poidsVide Le poids à vide de la voiture.
+         * @param cylindree La cylindrée de la voiture.
+         * @param nbChevaux Le nombre de chevaux de la voiture.
+         * @param nbCylindre Le nombre de cylindres de la voiture.
+         * @param turbo Si la voiture a un turbo ou non.
+         * @param couple Le couple de la voiture.
+         *
+         * @throws CoupleErreurException Si le couple est invalide.
+         * @throws CylindreeErreurException Si la cylindrée est invalide.
+         * @throws NbChevauxErreurException Si le nombre de chevaux est invalide.
+         * @throws NbCylindreException Si le nombre de cylindres est invalide.
+         */
     public FicheTechnique(EnumMotricite motricite, int poidsVide,
-                          float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple, Voiture voiture)
-            throws CoupleErreurException, CylindreeErreurException, NbChevauxErreurException, NbCylindreException, AutreElementRelationPresentException {
+                          float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
+            throws CoupleErreurException, CylindreeErreurException, NbChevauxErreurException, NbCylindreException, PoidsVideException {
 
         setIdFicheTechnique();
         setMotricite(motricite);
@@ -50,7 +72,6 @@ public class FicheTechnique {
         setNbCylindre(nbCylindre);
         setTurbo(turbo);
         setCouple(couple);
-        setVoiture(voiture);
     }
 
     /**
@@ -80,14 +101,6 @@ public class FicheTechnique {
         return poidsVide;
     }
 
-    /**
-     * Getter pour la taille du réservoir de la voiture.
-     *
-     * @return La taille du réservoir de la voiture.
-     */
-    public int getTailleReservoire() {
-        return tailleReservoire;
-    }
 
     /**
      * Getter pour la cylindrée de la voiture.
@@ -134,21 +147,15 @@ public class FicheTechnique {
         return turbo;
     }
 
-    /**
-     * Getter pour la voiture associée à cette fiche technique.
-     *
-     * @return La voiture associée à cette fiche technique.
-     */
-    public Voiture getVoiture() {
-        return voiture;
-    }
 
     /**
      * Setter pour l'identifiant de la fiche technique. Cela génère un nombre aléatoire et unique à la fiche technique
      */
-    private void setIdFicheTechnique() {
+    private void setIdFicheTechnique()  {
         this.idFicheTechnique = UUID.randomUUID();
     }
+
+
 
     /**
      * Setter pour le type de motricité de la voiture.
@@ -159,32 +166,36 @@ public class FicheTechnique {
         this.motricite = motricite;
     }
 
+
+
+
     /**
      * Setter pour le poids à vide de la voiture.
      *
      * @param poidsVide Le poids à vide de la voiture.
      */
-    public void setPoidsVide(int poidsVide) {
-        if(poidsVide < 0) {
-            this.poidsVide = 0;
-        }
-        else {
+    public boolean setPoidsVide(int poidsVide) throws PoidsVideException {
+        if (poidsVide>= POIDS_VIDE_MIN | poidsVide <= POIDS_VIDE_MAX) {
             this.poidsVide = poidsVide;
+            return true;
+        } else {
+            throw new PoidsVideException();
         }
     }
 
-
-    /**
-     * Setter pour la cylindrée de la voiture.
-     *
-     * @param cylindree La cylindrée de la voiture.
-     * @throws CylindreeErreurException Si la cylindrée est invalide.
-     */
-    public void setCylindree(float cylindree) throws CylindreeErreurException {
-        if (cylindree < 1.0 || cylindree > 8) {
+        /**
+         * Setter pour la cylindrée de la voiture.
+         *
+         * @param cylindree La cylindrée de la voiture.
+         * @throws CylindreeErreurException Si la cylindrée est invalide.
+         */
+    public boolean setCylindree(float cylindree) throws CylindreeErreurException {
+        if (cylindree >= CYLINDREE_MIN | cylindree <= CYLINDREE_MAX) {
+            this.cylindree = cylindree;
+            return true;
+        } else {
             throw new CylindreeErreurException();
         }
-        this.cylindree = cylindree;
     }
 
     /**
@@ -193,11 +204,14 @@ public class FicheTechnique {
      * @param nbChevaux Le nombre de chevaux de la voiture.
      * @throws NbChevauxErreurException Si le nombre de chevaux est invalide.
      */
-    public void setNbChevaux(int nbChevaux) throws NbChevauxErreurException {
-        if (nbChevaux < 50 || nbChevaux > 1999) {
+
+    public boolean setNbChevaux(int nbChevaux) throws NbChevauxErreurException {
+        if (nbChevaux >= NB_CHEVAUX_MIN & nbChevaux <= NB_CHEVAUX_MAX) {
+            this.nbChevaux = nbChevaux;
+            return true;
+        } else {
             throw new NbChevauxErreurException();
         }
-        this.nbChevaux = nbChevaux;
     }
 
     /**
@@ -206,11 +220,14 @@ public class FicheTechnique {
      * @param nbCylindre Le nombre de cylindres de la voiture.
      * @throws NbCylindreException Si le nombre de cylindres est invalide.
      */
-    public void setNbCylindre(int nbCylindre) throws NbCylindreException {
-        if (nbCylindre < 3 || nbCylindre > 12) {
+
+    public boolean setNbCylindre(int nbCylindre) throws NbCylindreException {
+        if (nbCylindre >= NB_CYLINDRE_MIN & nbCylindre <= NB_CYLINDRE_MAX) {
+            this.nbCylindre = nbCylindre;
+            return true;
+        } else {
             throw new NbCylindreException(nbCylindre);
         }
-        this.nbCylindre = nbCylindre;
     }
 
     /**
@@ -228,48 +245,14 @@ public class FicheTechnique {
      * @param couple Le couple de la voiture.
      * @throws CoupleErreurException Si le couple est invalide.
      */
-    public void setCouple(int couple) throws CoupleErreurException {
-        if (couple < 200 || couple > 1000) {
+
+    public boolean setCouple(int couple) throws CoupleErreurException {
+        this.couple = couple;
+        if (couple <= COUPLE_MAX & couple >= COUPLE_MIN) {
+            return getCouple() == couple;
+        } else {
             throw new CoupleErreurException();
         }
-        this.couple = couple;
     }
 
-    /**
-     * setter de voiture.
-     *
-     * @param voiture l'objet Voiture à définir.
-     */
-    public boolean setVoiture(Voiture voiture) throws AutreElementRelationPresentException {
-        if (voiture == null) {
-            this.voiture = voiture;
-            return getVoiture() == voiture;
-        }
-
-        //Si voiture à redéfinir est déja défini, alors lancer exception AutreElementRelationPresentException (Deja present)
-        if (this.voiture ==voiture) {
-            throw new AutreElementRelationPresentException(this.getClass(),"voiture", "ficheTechnique");
-        } else {
-            //Sinon, redéfinion attribut voiture
-            if (this.voiture != null) {
-                this.voiture.setFicheTechnique(null);
-            }
-            this.voiture = voiture;
-        }
-
-        //Redéfinition attribut de l'objet correspondant.
-        boolean resAjout = false;
-        try {
-            resAjout = voiture.setFicheTechnique(this);
-        } catch (AutreElementRelationPresentException e) {
-            //Si cet objet deja present dans l'autre objet
-            if (e.getObjetPresent().equals(Voiture.class) & e.getRolesCorrespondantPresent().equals("voiture") & e.getRolesActuelsPresent().equals("ficheTechnique")) {
-                System.out.println("Message");
-                //Interruption
-                return false;
-            }
-        }
-
-        return (getVoiture() == voiture)  & resAjout;
-    }
 }

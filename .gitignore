@@ -242,6 +242,10 @@ fabric.properties
 # BlueJ files
 *.ctxt
 
+#Ignorer ce fichier
+/src/main/java/fr/uga/iut2/genevent/modele/Test.java
+
+
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
@@ -279,7 +283,8 @@ replay_pid*
 .LSOverride
 
 # Icon must end with two \r
-Icon
+Icon
+
 
 # Thumbnails
 ._*
