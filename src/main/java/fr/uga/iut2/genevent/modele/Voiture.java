@@ -3,6 +3,7 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 
+import java.util.ArrayList;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -18,15 +19,69 @@ public class Voiture {
     private FicheTechnique ficheTechnique;
     private Ecurie ecurie;
 
+    private int numVoiture;
+
+    private ArrayList<Acteur> acteurs;
+
     /**
      * Constructeur de la classe Voiture.
      * @param nom Le nom de la voiture.
      */
-    public Voiture(String nom, EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
+    public Voiture(String nom, int numVoiture, EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
                    float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple ) throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         setIdVoiture();
         setNom(nom);
+        setNumVoiture(numVoiture);
         setFicheTechnique(motricite, poidsVide, refroidissement, cylindree, nbChevaux, nbCylindre, turbo, couple);
+        acteurs = new ArrayList<>();
+    }
+
+    /**
+     * Permet d'ajouter un acteur à la liste d'acteur
+     * @param acteur
+     */
+    public void addActeur(Acteur acteur) {
+        this.acteurs.add(acteur);
+    }
+
+    /**
+     * Permet de supprimer un acteur de la liste d'acteurs
+     * @param acteur
+     */
+    public void removeActeur(Acteur acteur) {
+        this.acteurs.remove(acteur);
+    }
+
+    /**
+     * Permet d'enregistrer une liste d'acteurs de la voiture (pilote et copilote)
+     * @param acteurs
+     */
+    public void setActeurs(ArrayList<Acteur> acteurs) {
+        this.acteurs = acteurs;
+    }
+
+    /**
+     * Permet de retourner la liste des acteurs de la voiture (pilote et copilote)
+     * @return
+     */
+    public ArrayList<Acteur> getActeurs() {
+        return acteurs;
+    }
+
+    /**
+     * Permet de renseigner le numéro de la voiture
+     * @param numVoiture
+     */
+    public void setNumVoiture(int numVoiture) {
+        this.numVoiture = numVoiture;
+    }
+
+    /**
+     * Permet d'obtenir le num de la voiture
+     * @return
+     */
+    public int getNumVoiture() {
+        return numVoiture;
     }
 
     /**

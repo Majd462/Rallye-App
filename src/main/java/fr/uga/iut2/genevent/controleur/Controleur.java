@@ -1,19 +1,18 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.Acteur;
-import fr.uga.iut2.genevent.modele.Ecurie;
+import fr.uga.iut2.genevent.modele.*;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 
-import fr.uga.iut2.genevent.modele.Speciale;
-import fr.uga.iut2.genevent.modele.Voiture;
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
+import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.util.languages.Fr;
 import fr.uga.iut2.genevent.vue.IHM;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -34,6 +33,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.UUID;
 import java.util.regex.Matcher;
@@ -65,7 +65,6 @@ public class Controleur implements Initializable {
 
     @FXML
     Button btnEnregistrerRallye;
-
 
 
     // declarations éléments de la vue Spéciale
@@ -112,7 +111,6 @@ public class Controleur implements Initializable {
     VBox vboxHistoriqueSpeciale;
 
 
-
     //declarations éléments de la vue Ecurie
     @FXML
     TextField texteFieldNomEcurie;
@@ -137,7 +135,6 @@ public class Controleur implements Initializable {
 
     @FXML
     VBox vboxHistoriqueEcurie;
-
 
 
     //Déclaration éléments de la vue Voiture
@@ -167,7 +164,6 @@ public class Controleur implements Initializable {
 
     @FXML
     VBox vboxHistoriqueVoiture;
-
 
 
     //déclarations des éléments de la vue Acteur
@@ -205,7 +201,6 @@ public class Controleur implements Initializable {
     Label labelLicenceActeur;
 
 
-
     //Déclarations éléments de la vue Fiche Technique
     @FXML
     TextField textFieldPoids;
@@ -241,14 +236,12 @@ public class Controleur implements Initializable {
     Button btnEnregistrerFicheTechnique;
 
 
-
     //Déclarations des éléments de la vue ajout Spéciale
     @FXML
     ComboBox<String> comboboxSelectionnerSpeciale;
 
     @FXML
     Button btnAjoutSpeciale;
-
 
 
     //Déclarations des éléments de la vue ajout Voiture
@@ -264,7 +257,6 @@ public class Controleur implements Initializable {
 
     @FXML
     Button btnAjoutActeurEcurie;
-
 
 
     //Déclarations des éléments de la vue ajout Acteur (dans Spéciale)
@@ -283,14 +275,12 @@ public class Controleur implements Initializable {
     Button btnAjoutActeurVoiture;
 
 
-
     //Déclarations des éléments de la vue ajoutEcurie
     @FXML
     ComboBox<String> comboboxSelectionnerEcurie;
 
     @FXML
     Button btnAjoutEcurieSpeciale;
-
 
 
     ArrayList<Acteur> acteursCrees = new ArrayList<>();
@@ -375,6 +365,23 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        comboboxMotricite.getItems().removeAll(comboboxMotricite.getItems());
+
+        // Initialisation des différents postes dans la comboboxMotricite
+        comboboxMotricite.getItems().addAll(
+                EnumMotricite.AWD.getText(),
+                EnumMotricite.RWD.getText(),
+                EnumMotricite.FWD.getText()
+        );
+
+        comboboxRefroidissement.getItems().removeAll(comboboxRefroidissement.getItems());
+
+        // Initialisation des différents postes dans la comboboxMotricite
+        comboboxRefroidissement.getItems().addAll(
+                EnumRefroidissement.Air.getText(),
+                EnumRefroidissement.Liquide.getText()
+        );
     }
 
     @FXML
@@ -391,7 +398,7 @@ public class Controleur implements Initializable {
 
         for (int i = 0; i < acteursCrees.size(); i++) {
             if (acteursCrees.get(i).getPoste() == EnumPoste.Pilote | acteursCrees.get(i).getPoste() == EnumPoste.Copilote) {
-                comboboxSelectionnerActeurVoiture.getItems().addAll( acteursCrees.get(i).getNom() + " " + acteursCrees.get(i).getPrenom() + " id : " + acteursCrees.get(i).getIdActeur());
+                comboboxSelectionnerActeurVoiture.getItems().addAll(acteursCrees.get(i).getNom() + " " + acteursCrees.get(i).getPrenom() + " id : " + acteursCrees.get(i).getIdActeur());
             }
         }
     }
@@ -441,8 +448,8 @@ public class Controleur implements Initializable {
                 EnumPoste.Securite.getText(),
                 EnumPoste.Personnel_Soignant.getText()
         );
-
     }
+
 
     private LocalDate parseDate(String dateText) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -455,10 +462,10 @@ public class Controleur implements Initializable {
 
     @FXML
     public void verifPosteActeur() throws IOException {
-        if (comboBoxPosteActeur.getValue() != null && ( comboBoxPosteActeur.getValue().compareToIgnoreCase("pilote") == 0 | comboBoxPosteActeur.getValue().compareToIgnoreCase("copilote") == 0 )) {
+        if (comboBoxPosteActeur.getValue() != null && (comboBoxPosteActeur.getValue().compareToIgnoreCase("pilote") == 0 | comboBoxPosteActeur.getValue().compareToIgnoreCase("copilote") == 0)) {
             textFieldNumLicenceActeur.setDisable(false);
             labelLicenceActeur.setDisable(false);
-        }else {
+        } else {
             textFieldNumLicenceActeur.setDisable(true);
             labelLicenceActeur.setDisable(true);
         }
@@ -476,8 +483,8 @@ public class Controleur implements Initializable {
     @FXML
     public void onCreerActeurButtonn() throws IOException {
 
-        String nom = capitalizeFirstLetter(textFieldNomActeur.getText()) ;
-        String prenom = capitalizeFirstLetter(textFieldPrenomActeur.getText()) ;
+        String nom = capitalizeFirstLetter(textFieldNomActeur.getText());
+        String prenom = capitalizeFirstLetter(textFieldPrenomActeur.getText());
         String numtelText = textFieldTelephoneActeur.getText();
         long numetel = Integer.parseInt(numtelText);
         String mail = textFieldEmailActeur.getText().toLowerCase();
@@ -499,7 +506,6 @@ public class Controleur implements Initializable {
         historiqueElement.setStyle("-fx-border-color: black;");
         historiqueElement.getStyleClass().add("historiqueElement");
         historiqueElement.setPadding(new Insets(5));
-
 
 
         Label labelNom = new Label(nom);
@@ -555,9 +561,9 @@ public class Controleur implements Initializable {
         acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance));
     }
 
-    public void onAjoutActeurVoiture() throws IOException{
+    @FXML
+    public void onAjoutActeurVoiture() throws IOException {
         String valeurCombobox = comboboxSelectionnerActeurVoiture.getValue();
-
         UUID idPilote = extractUUID(valeurCombobox);
 
         GridPane acteurElement = new GridPane();
@@ -570,7 +576,6 @@ public class Controleur implements Initializable {
 
         acteurElement.getColumnConstraints().addAll(col1, col2);
 
-
         acteurElement.setAlignment(Pos.TOP_CENTER);
         acteurElement.setStyle("-fx-border-color: black;");
         acteurElement.getStyleClass().add("historiqueElement");
@@ -578,64 +583,246 @@ public class Controleur implements Initializable {
 
         Acteur acteurAAjouter = null;
 
-        for (int i = 0; i < acteursCrees.size(); i++) {
-            if (acteursCrees.get(i).getIdActeur().compareTo(idPilote) == 0) {
-                acteurAAjouter = acteursCrees.get(i);
-                i = acteursCrees.size();
+        for (Acteur acteur : acteursCrees) {
+            if (acteur.getIdActeur().compareTo(idPilote) == 0) {
+                acteurAAjouter = acteur;
+                break;
             }
         }
 
-        Label labelNom = new Label(acteurAAjouter.getNom());
-        labelNom.setAlignment(Pos.CENTER);
-        labelNom.setPadding(new Insets(5));
+        if (acteurAAjouter != null) {
+            acteursVoiture.add(acteurAAjouter); // Ajouter l'acteur à la liste des acteurs de la voiture
 
+            Label labelNom = new Label(acteurAAjouter.getNom());
+            labelNom.setAlignment(Pos.CENTER);
+            labelNom.setPadding(new Insets(5));
 
-        Label labelPrenom = new Label(acteurAAjouter.getPrenom());
-        labelPrenom.setAlignment(Pos.CENTER);
-        labelPrenom.setPadding(new Insets(5));
+            Label labelPrenom = new Label(acteurAAjouter.getPrenom());
+            labelPrenom.setAlignment(Pos.CENTER);
+            labelPrenom.setPadding(new Insets(5));
 
-        Label labelPoste = new Label("Pilote");
-        labelPoste.setAlignment(Pos.CENTER);
-        labelPoste.setPadding(new Insets(5));
+            Label labelPoste = new Label("Pilote");
+            labelPoste.setAlignment(Pos.CENTER);
+            labelPoste.setPadding(new Insets(5));
 
+            Label labelEmail = new Label(acteurAAjouter.getAdresseMail());
+            labelEmail.setAlignment(Pos.CENTER);
+            labelEmail.setPadding(new Insets(5));
 
-        Label labelEmail = new Label(acteurAAjouter.getAdresseMail());
-        labelEmail.setAlignment(Pos.CENTER);
-        labelEmail.setPadding(new Insets(5));
+            acteurElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
 
-        acteurElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
-        acteurElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
-        acteurElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
-        acteurElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
 
+            acteurElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+            acteurElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
+            acteurElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
+            acteurElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
 
-        acteurElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
-        acteurElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
-        acteurElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
-        acteurElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
-
-
-        acteurElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
-        acteurElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
-        acteurElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
-        acteurElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
-
-        vboxListePiloteVoiture.getChildren().add(acteurElement);
+            vboxListePiloteVoiture.getChildren().add(acteurElement);
+        }
 
         Stage stage = (Stage) btnAjoutActeurVoiture.getScene().getWindow();
-
         stage.close();
     }
 
 
-    public void onCreerVoitureButton() throws IOException{
-        int numvoiture = Integer.parseInt(textFieldNumVoiture.getText());
-        String nomVoiture = textFieldNomVoiture.getText();
-
+    // PARTIE FICHE TECNIQUE
+    @FXML
+    public void setBtnAnnulerFicheTechnique(ActionEvent event) {
+        Stage stage = (Stage) btnAnnulerFicheTechnique.getScene().getWindow();
+        stage.close();
     }
 
 
+    @FXML
+    public void creerFicheTechnique(ActionEvent event) throws NbChevauxErreurException, NbCylindreException, PoidsVideException, CylindreeErreurException, CoupleErreurException {
+        // Récupération des valeurs des champs
+        String poidsVideText = textFieldPoids.getText();
+        String nbChevauxText = textFieldNbChevaux.getText();
+        String coupleText = textFieldNbCouple.getText();
+        String nombreCylindreText = textFieldNbCylindre.getText();
+        String cylindreText = TextFieldCylindree.getText();
 
+        // Récupération des valeurs numériques
+        boolean turbo = btnRadioTurboOui.isSelected();
+        int poidsVideVoiture = Integer.parseInt(poidsVideText);
+        int nbChevaux = Integer.parseInt(nbChevauxText);
+        int couple = Integer.parseInt(coupleText);
+        int nombreCylindre = Integer.parseInt(nombreCylindreText);
+        float cylindree = Float.parseFloat(cylindreText);
+
+        // Récupération de la motricité
+        String itemMotricite = comboboxMotricite.getSelectionModel().getSelectedItem();
+        EnumMotricite motricite = EnumMotricite.fromText(itemMotricite);
+
+        // Récupération du type de refroidissement
+        String itemRefroidissement = comboboxRefroidissement.getSelectionModel().getSelectedItem();
+        EnumRefroidissement refroidissement = EnumRefroidissement.fromText(itemRefroidissement);
+
+        // Création de la fiche technique
+        ficheTechnique = new FicheTechnique(motricite, poidsVideVoiture, refroidissement, cylindree, nbChevaux, nombreCylindre, turbo, couple);
+
+        // Création du conteneur graphique pour la fiche technique
+        GridPane ficheTechniqueElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        ficheTechniqueElement.getColumnConstraints().addAll(col1, col2);
+
+        ficheTechniqueElement.setAlignment(Pos.TOP_CENTER);
+        ficheTechniqueElement.setStyle("-fx-border-color: black;");
+        ficheTechniqueElement.setPadding(new Insets(5));
+
+        // Ajout des labels avec les données de la fiche technique
+        Label labelPoidsVide = new Label("Poids à vide: " + poidsVideVoiture + " kg");
+        labelPoidsVide.setAlignment(Pos.CENTER);
+        labelPoidsVide.setPadding(new Insets(5));
+
+        Label labelNbChevaux = new Label("Nombre de chevaux: " + nbChevaux + " ch");
+        labelNbChevaux.setAlignment(Pos.CENTER);
+        labelNbChevaux.setPadding(new Insets(5));
+
+        Label labelCouple = new Label("Couple: " + couple + " nm");
+        labelCouple.setAlignment(Pos.CENTER);
+        labelCouple.setPadding(new Insets(5));
+
+        Label labelNbCylindres = new Label("Nombre de cylindres: " + nombreCylindre);
+        labelNbCylindres.setAlignment(Pos.CENTER);
+        labelNbCylindres.setPadding(new Insets(5));
+
+        Label labelCylindree = new Label("Cylindrée: " + cylindree + " litre(s)");
+        labelCylindree.setAlignment(Pos.CENTER);
+        labelCylindree.setPadding(new Insets(5));
+
+        Label labelTurbo = new Label("Turbo: " + (turbo ? "Oui" : "Non"));
+        labelTurbo.setAlignment(Pos.CENTER);
+        labelTurbo.setPadding(new Insets(5));
+
+        Label labelMotricite = new Label("Motricité: " + motricite.getText());
+        labelMotricite.setAlignment(Pos.CENTER);
+        labelMotricite.setPadding(new Insets(5));
+
+        Label labelRefroidissement = new Label("Refroidissement: " + refroidissement.getText());
+        labelRefroidissement.setAlignment(Pos.CENTER);
+        labelRefroidissement.setPadding(new Insets(5));
+
+        // Ajout des labels au GridPane
+        ficheTechniqueElement.add(labelPoidsVide, 0, 0); // Colonne 0, Ligne 0
+        ficheTechniqueElement.add(labelNbChevaux, 1, 0); // Colonne 1, Ligne 0
+        ficheTechniqueElement.add(labelCouple, 0, 1); // Colonne 0, Ligne 1
+        ficheTechniqueElement.add(labelNbCylindres, 1, 1); // Colonne 1, Ligne 1
+        ficheTechniqueElement.add(labelCylindree, 0, 2); // Colonne 0, Ligne 2
+        ficheTechniqueElement.add(labelTurbo, 1, 2); // Colonne 1, Ligne 2
+        ficheTechniqueElement.add(labelMotricite, 0, 3); // Colonne 0, Ligne 3
+        ficheTechniqueElement.add(labelRefroidissement, 1, 3); // Colonne 1, Ligne 3
+
+        // Ajouter le GridPane au ScrollPane
+        afficheFicheTechnique.setContent(ficheTechniqueElement);
+
+        // Fermer la fenêtre actuelle
+        Stage stage = (Stage) btnEnregistrerFicheTechnique.getScene().getWindow();
+        stage.close();
+    }
+
+
+    private FicheTechnique ficheTechnique;
+    private List<Acteur> acteursVoiture = new ArrayList<>(); // Pour stocker les acteurs sélectionnés
+
+
+    public void onCreerVoitureButton() throws IOException, NbChevauxErreurException, NbCylindreException, PoidsVideException, CylindreeErreurException, CoupleErreurException {
+        int numvoiture = Integer.parseInt(textFieldNumVoiture.getText());
+        String nomVoiture = textFieldNomVoiture.getText();
+
+        if (ficheTechnique == null) {
+            throw new IOException("La fiche technique n'a pas été créée.");
+        }
+
+        Voiture voiture = new Voiture(
+                nomVoiture,
+                numvoiture,
+                ficheTechnique.getMotricite(),
+                ficheTechnique.getPoidsVide(),
+                ficheTechnique.getRefroidissement(),
+                ficheTechnique.getCylindree(),
+                ficheTechnique.getNbChevaux(),
+                ficheTechnique.getNbCylindre(),
+                ficheTechnique.isTurbo(),
+                ficheTechnique.getCouple()
+        );
+
+        for (Acteur acteur : acteursVoiture) {
+            voiture.addActeur(acteur);
+        }
+
+        // Ajouter la voiture à la liste des voitures créées
+        voituresCrees.add(voiture);
+
+        // Mettre à jour l'interface utilisateur
+        GridPane voitureElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        voitureElement.getColumnConstraints().addAll(col1, col2);
+
+        voitureElement.setAlignment(Pos.TOP_CENTER);
+        voitureElement.setStyle("-fx-border-color: black;");
+        voitureElement.setPadding(new Insets(5));
+
+        Label labelNom = new Label("Nom: " + nomVoiture);
+        labelNom.setAlignment(Pos.CENTER);
+        labelNom.setPadding(new Insets(5));
+
+        Label labelNum = new Label("Numéro: " + numvoiture);
+        labelNum.setAlignment(Pos.CENTER);
+        labelNum.setPadding(new Insets(5));
+
+        // Rechercher les acteurs avec les postes Pilote et Copilote
+        Acteur pilote = acteursVoiture.stream().filter(a -> a.getPoste().equals(EnumPoste.Pilote)).findFirst().orElse(null);
+        Acteur copilote = acteursVoiture.stream().filter(a -> a.getPoste().equals(EnumPoste.Copilote)).findFirst().orElse(null);
+
+        Label labelPilote = new Label("Pilote: " + (pilote != null ? pilote.getNom() + " " + pilote.getPrenom() : "N/A"));
+        labelPilote.setAlignment(Pos.CENTER);
+        labelPilote.setPadding(new Insets(5));
+
+        Label labelCopilote = new Label("Copilote: " + (copilote != null ? copilote.getNom() + " " + copilote.getPrenom() : "N/A"));
+        labelCopilote.setAlignment(Pos.CENTER);
+        labelCopilote.setPadding(new Insets(5));
+
+        // Ajout des labels au GridPane
+        voitureElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+        voitureElement.add(labelNum, 1, 0); // Colonne 1, Ligne 0
+        voitureElement.add(labelPilote, 0, 1); // Colonne 0, Ligne 1
+        voitureElement.add(labelCopilote, 1, 1); // Colonne 1, Ligne 1
+
+        // Ajouter le GridPane au conteneur principal (par exemple un VBox ou un ScrollPane)
+        vboxHistoriqueVoiture.getChildren().add(voitureElement);
+
+        // Réinitialiser les champs de texte et les sélections après l'ajout de la voiture
+        textFieldNumVoiture.setText("");
+        textFieldNomVoiture.setText("");
+        ficheTechnique = null; // Réinitialiser la fiche technique
+        acteursVoiture.clear(); // Réinitialiser la liste des acteurs pour la prochaine voiture
+
+        // Supprimer les éléments du GridPane associés à la fiche technique
+        afficheFicheTechnique.setContent(null);
+
+        // Supprimer les affichages des acteurs ajoutés
+        vboxListePiloteVoiture.getChildren().clear();
+    }
 
 
 
@@ -653,32 +840,6 @@ public class Controleur implements Initializable {
     }
 
 
-    // PARTIE FICHE TECNIQUE
-    @FXML
-    public void creerFicheTechnique() {
-        String poidsVideText = textFieldPoids.getText();
-        String nbChevauxText = textFieldNbChevaux.getText();
-        String coupleText = textFieldNbCouple.getText();
-        String nombreCylindreText = textFieldNbCylindre.getText();
-        String cylindreText = TextFieldCylindree.getText();
 
 
-        // Si le btnRadioTurbo n'est pas selectionner alors il n'y a pas de turbo
-        boolean turbo = (btnRadioTurboOui.isSelected()) ? true : false;
-        int poidsVideVoiture = Integer.parseInt(poidsVideText);
-        int nbChevaux = Integer.parseInt(nbChevauxText);
-        int couple = Integer.parseInt(coupleText);
-        int nombreCylindre = Integer.parseInt(nombreCylindreText);
-        float cylindree = Float.parseFloat(cylindreText);
-
-        // Récupération de la motricité
-        String itemMotricite = comboboxMotricite.getSelectionModel().getSelectedItem();
-        // Permet de selectionner dans l'enumeration le bon element
-        EnumMotricite motricite = EnumMotricite.fromText(itemMotricite);
-
-        // Récupération du type de refroidissement
-        String itemRefroidissement = comboboxRefroidissement.getSelectionModel().getSelectedItem();
-        // Permet de selectionner dans l'enumeration le bon element
-        EnumRefroidissement refroidissement = EnumRefroidissement.fromText(itemRefroidissement);
-    }
 }
