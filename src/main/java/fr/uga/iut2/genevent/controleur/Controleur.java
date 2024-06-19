@@ -2,8 +2,12 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Acteur;
 import fr.uga.iut2.genevent.modele.Ecurie;
+
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
+
+import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
+
 import fr.uga.iut2.genevent.modele.Speciale;
 import fr.uga.iut2.genevent.modele.Voiture;
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
@@ -31,6 +35,9 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
+import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Controleur implements Initializable {
 
@@ -381,6 +388,30 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        for (int i = 0; i < acteursCrees.size(); i++) {
+            if (acteursCrees.get(i).getPoste() == EnumPoste.Pilote | acteursCrees.get(i).getPoste() == EnumPoste.Copilote) {
+                comboboxSelectionnerActeurVoiture.getItems().addAll( acteursCrees.get(i).getNom() + " " + acteursCrees.get(i).getPrenom() + " id : " + acteursCrees.get(i).getIdActeur());
+            }
+        }
+    }
+
+    public static UUID extractUUID(String input) {
+        // Définir le motif regex pour rechercher "id : " suivi d'un UUID
+        Pattern pattern = Pattern.compile("\\b(id\\s*:\\s*)([a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12})\\b", Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(input);
+
+        // Rechercher le motif dans la chaîne d'entrée
+        if (matcher.find()) {
+            // Récupérer le groupe capturé (UUID)
+            String uuidStr = matcher.group(2); // Le groupe 2 correspond à l'UUID capturé
+
+            // Convertir la chaîne UUID en objet UUID
+            UUID uuid = UUID.fromString(uuidStr);
+            return uuid;
+        } else {
+            return null; // Retourner null si aucun UUID n'est trouvé
+        }
     }
 
 
@@ -424,7 +455,7 @@ public class Controleur implements Initializable {
 
     @FXML
     public void verifPosteActeur() throws IOException {
-        if (comboBoxPosteActeur.getValue().compareToIgnoreCase("pilote") == 0 | comboBoxPosteActeur.getValue().compareToIgnoreCase("copilote") == 0 ) {
+        if (comboBoxPosteActeur.getValue() != null && ( comboBoxPosteActeur.getValue().compareToIgnoreCase("pilote") == 0 | comboBoxPosteActeur.getValue().compareToIgnoreCase("copilote") == 0 )) {
             textFieldNumLicenceActeur.setDisable(false);
             labelLicenceActeur.setDisable(false);
         }else {
@@ -448,7 +479,7 @@ public class Controleur implements Initializable {
         String nom = capitalizeFirstLetter(textFieldNomActeur.getText()) ;
         String prenom = capitalizeFirstLetter(textFieldPrenomActeur.getText()) ;
         String numtelText = textFieldTelephoneActeur.getText();
-        int numetel = Integer.parseInt(numtelText);
+        long numetel = Integer.parseInt(numtelText);
         String mail = textFieldEmailActeur.getText().toLowerCase();
         LocalDate dateDeNaissance = parseDate(textFieldNaissanceActeur.getText());
         String poste = comboBoxPosteActeur.getValue();
@@ -518,7 +549,92 @@ public class Controleur implements Initializable {
         comboBoxPosteActeur.setPromptText("Poste");
         comboBoxPosteActeur.setValue(null);
 
+
+        EnumPoste posteEnum = EnumPoste.fromText(poste);
+
+        acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance));
     }
+
+    public void onAjoutActeurVoiture() throws IOException{
+        String valeurCombobox = comboboxSelectionnerActeurVoiture.getValue();
+
+        UUID idPilote = extractUUID(valeurCombobox);
+
+        GridPane acteurElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        acteurElement.getColumnConstraints().addAll(col1, col2);
+
+
+        acteurElement.setAlignment(Pos.TOP_CENTER);
+        acteurElement.setStyle("-fx-border-color: black;");
+        acteurElement.getStyleClass().add("historiqueElement");
+        acteurElement.setPadding(new Insets(5));
+
+        Acteur acteurAAjouter = null;
+
+        for (int i = 0; i < acteursCrees.size(); i++) {
+            if (acteursCrees.get(i).getIdActeur().compareTo(idPilote) == 0) {
+                acteurAAjouter = acteursCrees.get(i);
+                i = acteursCrees.size();
+            }
+        }
+
+        Label labelNom = new Label(acteurAAjouter.getNom());
+        labelNom.setAlignment(Pos.CENTER);
+        labelNom.setPadding(new Insets(5));
+
+
+        Label labelPrenom = new Label(acteurAAjouter.getPrenom());
+        labelPrenom.setAlignment(Pos.CENTER);
+        labelPrenom.setPadding(new Insets(5));
+
+        Label labelPoste = new Label("Pilote");
+        labelPoste.setAlignment(Pos.CENTER);
+        labelPoste.setPadding(new Insets(5));
+
+
+        Label labelEmail = new Label(acteurAAjouter.getAdresseMail());
+        labelEmail.setAlignment(Pos.CENTER);
+        labelEmail.setPadding(new Insets(5));
+
+        acteurElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+        acteurElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+        acteurElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+        acteurElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+
+
+        acteurElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+        acteurElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+        acteurElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+        acteurElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+
+
+        acteurElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+        acteurElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
+        acteurElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
+        acteurElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
+
+        vboxListePiloteVoiture.getChildren().add(acteurElement);
+
+        Stage stage = (Stage) btnAjoutActeurVoiture.getScene().getWindow();
+
+        stage.close();
+    }
+
+
+    public void onCreerVoitureButton() throws IOException{
+        int numvoiture = Integer.parseInt(textFieldNumVoiture.getText());
+        String nomVoiture = textFieldNomVoiture.getText();
+
+    }
+
+
 
 
 

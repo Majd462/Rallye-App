@@ -19,4 +19,13 @@ public enum EnumPoste {
     public String getText() {
         return this.text;
     }
+
+    public static EnumPoste fromText(String text) {
+        for (EnumPoste poste : EnumPoste.values()) {
+            if (poste.getText().equals(text)) {
+                return poste;
+            }
+        }
+        throw new IllegalArgumentException("Aucun EnumPoste avec le texte " + text + " trouvé");
+    }
 }
