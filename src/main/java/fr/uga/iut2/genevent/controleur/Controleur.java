@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Acteur;
 import fr.uga.iut2.genevent.modele.Ecurie;
+import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Speciale;
 import fr.uga.iut2.genevent.modele.Voiture;
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
@@ -408,6 +409,7 @@ public class Controleur implements Initializable {
                 EnumPoste.Securite.getText(),
                 EnumPoste.Personnel_Soignant.getText()
         );
+
     }
 
     private LocalDate parseDate(String dateText) {
@@ -534,10 +536,30 @@ public class Controleur implements Initializable {
     }
 
 
-    //PARTIE CONCERNANT LA CREATION DE VOITURE
+    // PARTIE FICHE TECNIQUE
     @FXML
-    public void creationVoiture() {
-        String voitureNom = textFieldNomVoiture.getText();
-        
+    public void creerFicheTechnique() {
+        String poidsVideText = textFieldPoids.getText();
+        String nbChevauxText = textFieldNbChevaux.getText();
+        String coupleText = textFieldNbCouple.getText();
+        String nombreCylindreText = textFieldNbCylindre.getText();
+        String cylindreText = TextFieldCylindree.getText();
+
+
+        // Si le btnRadioTurbo n'est pas selectionner alors il n'y a pas de turbo
+        boolean turbo = (btnRadioTurboOui.isSelected()) ? true : false;
+        int poidsVideVoiture = Integer.parseInt(poidsVideText);
+        int nbChevaux = Integer.parseInt(nbChevauxText);
+        int couple = Integer.parseInt(coupleText);
+        int nombreCylindre = Integer.parseInt(nombreCylindreText);
+        float cylindree = Float.parseFloat(cylindreText);
+
+        // Récupération de la motricité
+        String selectedItem = comboboxMotricite.getSelectionModel().getSelectedItem();
+        // Permet de selectionner dans l'enumeration le bon element
+        EnumMotricite motricite = EnumMotricite.fromText(selectedItem);
+
+        // Récupération du type de refroidissement
+
     }
 }
