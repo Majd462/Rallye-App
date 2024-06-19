@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import org.junit.Test;
 
@@ -21,6 +22,7 @@ public class FicheTechniqueTest {
             FicheTechnique fiche = new FicheTechnique(
                     EnumMotricite.AWD,
                     1500,
+                    EnumRefroidissement.Air,
                     2.0f,
                     150,
                     4,
@@ -39,6 +41,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -60,6 +63,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -85,6 +89,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -112,6 +117,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -144,6 +150,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -175,6 +182,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -196,6 +204,7 @@ public class FicheTechniqueTest {
         FicheTechnique fiche = new FicheTechnique(
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,

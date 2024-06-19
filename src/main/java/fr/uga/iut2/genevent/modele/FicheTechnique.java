@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Exception.*;
 
 import java.util.UUID;
@@ -9,9 +10,12 @@ import java.util.UUID;
  * Classe représentant une fiche technique de voiture.
  */
 public class FicheTechnique {
+
+    private UUID idFicheTechnique;
     private EnumMotricite motricite;
     private int poidsVide;
 
+    private EnumRefroidissement refroidissement;
     private float cylindree;
     private int nbChevaux;
     private int nbCylindre;
@@ -27,7 +31,6 @@ public class FicheTechnique {
 
     public static final float POIDS_VIDE_MAX = 5000;
 
-    private UUID idFicheTechnique;
 
 
     public static final float NB_CHEVAUX_MIN = 50;
@@ -60,13 +63,14 @@ public class FicheTechnique {
          * @throws NbChevauxErreurException Si le nombre de chevaux est invalide.
          * @throws NbCylindreException Si le nombre de cylindres est invalide.
          */
-    public FicheTechnique(EnumMotricite motricite, int poidsVide,
+    public FicheTechnique(EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
                           float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
             throws CoupleErreurException, CylindreeErreurException, NbChevauxErreurException, NbCylindreException, PoidsVideException {
 
         setIdFicheTechnique();
         setMotricite(motricite);
         setPoidsVide(poidsVide);
+        setRefroidissement(refroidissement);
         setCylindree(cylindree);
         setNbChevaux(nbChevaux);
         setNbCylindre(nbCylindre);
@@ -101,6 +105,14 @@ public class FicheTechnique {
         return poidsVide;
     }
 
+    /**
+     * Getter pour le type de refroidissement de la voiture.
+     *
+     * @return le type de refroidissement de la voiture.
+     */
+    public EnumRefroidissement getRefroidissement() {
+        return refroidissement;
+    }
 
     /**
      * Getter pour la cylindrée de la voiture.
@@ -183,7 +195,16 @@ public class FicheTechnique {
         }
     }
 
-        /**
+    /**
+     * Setter pour le type de refroidissement de la voiture.
+     *
+     * @param refroidissement le type de refroidissement de la voiture.
+     */
+    public void setRefroidissement(EnumRefroidissement refroidissement) {
+        this.refroidissement = refroidissement;
+    }
+
+    /**
          * Setter pour la cylindrée de la voiture.
          *
          * @param cylindree La cylindrée de la voiture.
