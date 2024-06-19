@@ -27,7 +27,12 @@ public enum Fr {
     MECANICIEN("Mécanicien"),
     COMMISSAIRE_DE_COURSE("Commissaire de Course"),
     SECURITE("Sécurité"),
-    PERSONNEL_SOIGNANT("Personnel Soignant");
+    PERSONNEL_SOIGNANT("Personnel Soignant"),
+
+    // TEXTE POUR LES MOTRICITE
+    AWD("AWD"),
+    RWD("RWD"),
+    FWD("FWD");
 
     private final String text;
 
