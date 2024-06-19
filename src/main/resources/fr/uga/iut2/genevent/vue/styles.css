@@ -21,6 +21,10 @@
     -fx-font-size: 18px;
 }
 
+.historiqueElement {
+    -fx-border-color: black;
+}
+
 .historiqueElement:hover {
     -fx-cursor: hand;
 }
