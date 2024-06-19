@@ -1,12 +1,15 @@
 package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import org.junit.Test;
 
 import java.sql.Time;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -21,7 +24,7 @@ public class SpecialeTest {
         Set<UUID> uuids = new HashSet<>();
 
             String nom = "Speciale 1";
-            Time heureDebut = new Time(System.currentTimeMillis());
+            LocalTime heureDebut = LocalTime.of(8, 30);
             int distance = 500;
             int denivele = 2000;
             String lieuDepart = "Paris";
@@ -45,7 +48,7 @@ public class SpecialeTest {
     @Test
     public void testActeurMethods() {
         String nom = "Speciale 1";
-        Time heureDebut = new Time(System.currentTimeMillis());
+        LocalTime heureDebut = LocalTime.of(8, 30);
         int distance = 500;
         int denivele = 2000;
         String lieuDepart = "Paris";
@@ -60,6 +63,7 @@ public class SpecialeTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -75,7 +79,7 @@ public class SpecialeTest {
     @Test
     public void testEcurieMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         String nom = "Speciale 1";
-        Time heureDebut = new Time(System.currentTimeMillis());
+        LocalTime heureDebut = LocalTime.of(8, 30);
         int distance = 500;
         int denivele = 2000;
         String lieuDepart = "Paris";
@@ -91,6 +95,7 @@ public class SpecialeTest {
         voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -103,6 +108,7 @@ public class SpecialeTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 

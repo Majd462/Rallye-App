@@ -22,11 +22,11 @@ public class Voiture {
      * Constructeur de la classe Voiture.
      * @param nom Le nom de la voiture.
      */
-    public Voiture(String nom, EnumMotricite motricite, int poidsVide,
+    public Voiture(String nom, EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
                    float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple ) throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         setIdVoiture();
         setNom(nom);
-        setFicheTechnique(motricite, poidsVide,  cylindree, nbChevaux, nbCylindre, turbo, couple);
+        setFicheTechnique(motricite, poidsVide, refroidissement, cylindree, nbChevaux, nbCylindre, turbo, couple);
     }
 
     /**
@@ -116,11 +116,11 @@ public class Voiture {
          * Définit la fiche technique de la voiture.
          * @return Un booléen indiquant si l'opération a réussi.
          */
-    private void setFicheTechnique(EnumMotricite motricite, int poidsVide,
+    private void setFicheTechnique(EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
                                     float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
             throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
 
-        ficheTechnique = new FicheTechnique(motricite, poidsVide, cylindree,
+        ficheTechnique = new FicheTechnique(motricite, poidsVide, refroidissement, cylindree,
                 nbChevaux, nbCylindre, turbo, couple);
 
 

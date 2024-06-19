@@ -32,7 +32,11 @@ public enum Fr {
     // TEXTE POUR LES MOTRICITE
     AWD("AWD"),
     RWD("RWD"),
-    FWD("FWD");
+    FWD("FWD"),
+
+    // TEXTE POUR LES REFROIDISSEMENT
+    AIR("Air"),
+    LIQUIDE("Liquide");
 
     private final String text;
 

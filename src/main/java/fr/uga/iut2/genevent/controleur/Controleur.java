@@ -3,6 +3,7 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Acteur;
 import fr.uga.iut2.genevent.modele.Ecurie;
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Speciale;
 import fr.uga.iut2.genevent.modele.Voiture;
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
@@ -555,11 +556,13 @@ public class Controleur implements Initializable {
         float cylindree = Float.parseFloat(cylindreText);
 
         // Récupération de la motricité
-        String selectedItem = comboboxMotricite.getSelectionModel().getSelectedItem();
+        String itemMotricite = comboboxMotricite.getSelectionModel().getSelectedItem();
         // Permet de selectionner dans l'enumeration le bon element
-        EnumMotricite motricite = EnumMotricite.fromText(selectedItem);
+        EnumMotricite motricite = EnumMotricite.fromText(itemMotricite);
 
         // Récupération du type de refroidissement
-
+        String itemRefroidissement = comboboxRefroidissement.getSelectionModel().getSelectedItem();
+        // Permet de selectionner dans l'enumeration le bon element
+        EnumRefroidissement refroidissement = EnumRefroidissement.fromText(itemRefroidissement);
     }
 }

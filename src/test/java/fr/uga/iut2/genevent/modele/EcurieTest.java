@@ -1,6 +1,8 @@
 package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import org.junit.Test;
 
@@ -24,6 +26,7 @@ public class EcurieTest {
         voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -36,6 +39,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 
@@ -62,6 +66,7 @@ public class EcurieTest {
         voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -74,6 +79,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 
@@ -87,6 +93,7 @@ public class EcurieTest {
         Voiture voiture = new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -112,6 +119,7 @@ public class EcurieTest {
         voitures.add(new Voiture("test",
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -124,6 +132,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 
@@ -138,6 +147,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         );
 
