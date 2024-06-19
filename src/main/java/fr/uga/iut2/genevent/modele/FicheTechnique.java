@@ -12,8 +12,6 @@ public class FicheTechnique {
 
     private int poidsVide;
 
-    private int tailleReservoire;
-
     private float cylindree;
 
     private int nbChevaux;
@@ -24,23 +22,42 @@ public class FicheTechnique {
 
     private int couple;
 
-    private Voiture voiture;
+    public static final float CYLINDREE_MIN = 1.0f;
+
+    public static final float CYLINDREE_MAX = 8.0f;
+
+    public static final float POIDS_VIDE_MIN = 300;
+
+    public static final float POIDS_VIDE_MAX = 5000;
 
 
-    public FicheTechnique(int idFicheTechnique, EnumMotricite motricite, int poidsVide, int tailleReservoire,
-                          float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple, Voiture voiture)
-            throws CoupleErreurException, CylindreeErreurException, NbChevauxErreurException, NbCylindreException {
+    public static final float NB_CHEVAUX_MIN = 50;
 
-        setIdFicheTechnique(idFicheTechnique);
+    public static final float NB_CHEVAUX_MAX = 1999;
+
+    public static final float NB_CYLINDRE_MIN = 3;
+
+    public static final float NB_CYLINDRE_MAX = 12;
+
+    public static final float COUPLE_MIN = 200;
+
+    public static final float COUPLE_MAX = 1000;
+
+
+
+
+    public FicheTechnique(EnumMotricite motricite, int poidsVide,
+                          float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
+            throws CoupleErreurException, CylindreeErreurException, NbChevauxErreurException, NbCylindreException, PoidsVideException {
+
+        setIdFicheTechnique(1);
         setMotricite(motricite);
         setPoidsVide(poidsVide);
-        setTailleReservoire(tailleReservoire);
         setCylindree(cylindree);
         setNbChevaux(nbChevaux);
         setNbCylindre(nbCylindre);
         setTurbo(turbo);
         setCouple(couple);
-        setVoiture(voiture);
     }
 
     public int getIdFicheTechnique() {
@@ -54,10 +71,6 @@ public class FicheTechnique {
 
     public int getPoidsVide() {
         return poidsVide;
-    }
-
-    public int getTailleReservoire() {
-        return tailleReservoire;
     }
 
     public float getCylindree() {
@@ -80,44 +93,39 @@ public class FicheTechnique {
         return turbo;
     }
 
-    public Voiture getVoiture() {
-        return voiture;
-    }
 
     private boolean setIdFicheTechnique(int idFicheTechnique) {
         this.idFicheTechnique = idFicheTechnique;
-        return getIdFicheTechnique() == poidsVide;
+        return true;
     }
 
     public boolean setMotricite(EnumMotricite motricite) {
         this.motricite = motricite;
-        return getMotricite() ==motricite;
+        return true;
     }
 
-    public boolean setPoidsVide(int poidsVide) {
-        this.poidsVide = poidsVide;
-        return getPoidsVide() == poidsVide;
-    }
-
-    public boolean setTailleReservoire(int tailleReservoire) {
-        this.tailleReservoire = tailleReservoire;
-        return getTailleReservoire() == tailleReservoire;
-
+    public boolean setPoidsVide(int poidsVide) throws PoidsVideException {
+        if (poidsVide>= POIDS_VIDE_MIN | poidsVide <= POIDS_VIDE_MAX) {
+            this.cylindree = cylindree;
+            return true;
+        } else {
+            throw new PoidsVideException();
+        }
     }
 
     public boolean setCylindree(float cylindree) throws CylindreeErreurException {
-        if (cylindree <1.0 | cylindree >8) {
+        if (cylindree >= CYLINDREE_MIN | cylindree <= CYLINDREE_MAX) {
             this.cylindree = cylindree;
-            return getCylindree() == cylindree;
+            return true;
         } else {
             throw new CylindreeErreurException();
         }
     }
 
     public boolean setNbChevaux(int nbChevaux) throws NbChevauxErreurException {
-        if (nbChevaux >=50 & nbChevaux <= 1999) {
+        if (nbChevaux >= NB_CHEVAUX_MIN & nbChevaux <= NB_CHEVAUX_MAX) {
             this.nbChevaux = nbChevaux;
-            return getNbChevaux() == nbChevaux;
+            return true;
         } else {
             throw new NbChevauxErreurException();
         }
@@ -125,9 +133,9 @@ public class FicheTechnique {
     }
 
     public boolean setNbCylindre(int nbCylindre) throws NbCylindreException {
-        if (nbCylindre >= 3 & nbCylindre <= 12) {
+        if (nbCylindre >= NB_CYLINDRE_MIN & nbCylindre <= NB_CYLINDRE_MAX) {
             this.nbCylindre = nbCylindre;
-            return getNbCylindre() == cylindree;
+            return true;
         } else {
             throw new NbCylindreException(nbCylindre);
         }
@@ -135,21 +143,16 @@ public class FicheTechnique {
 
     public boolean setTurbo(boolean turbo) {
         this.turbo = turbo;
-        return isTurbo() == turbo;
+        return true;
     }
 
     public boolean setCouple(int couple) throws CoupleErreurException {
         this.couple = couple;
-        if (couple <= 1000 & couple >= 200) {
+        if (couple <= COUPLE_MAX & couple >= COUPLE_MIN) {
             return getCouple() == couple;
         } else {
             throw new CoupleErreurException();
         }
     }
 
-    public boolean setVoiture(Voiture voiture) {
-        this.voiture = voiture;
-
-        return getVoiture() == voiture;
-    }
 }

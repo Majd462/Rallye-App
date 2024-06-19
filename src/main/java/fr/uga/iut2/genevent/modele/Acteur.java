@@ -90,6 +90,10 @@ public class Acteur {
         this.dateNaissance = dateNaissance;
     }
 
+    public void setEcurie(Ecurie ecurie) {
+        this.ecurie = ecurie;
+    }
+
     public void setPoste(EnumPoste poste) {
         this.poste = poste;
     }
