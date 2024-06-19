@@ -776,7 +776,7 @@
                                    <Font size="18.0" />
                                 </font>
                              </Button>
-                             <Button fx:id="btnCreerVoiture" mnemonicParsing="false" text="Créer">
+                             <Button fx:id="btnCreerVoiture" mnemonicParsing="false" text="Créer" onAction="#creationVoiture">
                                 <font>
                                    <Font size="18.0" />
                                 </font>
