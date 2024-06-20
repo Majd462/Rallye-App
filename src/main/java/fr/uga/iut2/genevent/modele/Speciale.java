@@ -25,6 +25,9 @@ public class Speciale {
     private HashSet<Ecurie> ecuries = new HashSet<>();
     private HashSet<Acteur> acteurs = new HashSet<>();
 
+    private boolean isUpdating = false;
+
+
     /**
      * Constructeur de la classe Speciale.
      *
@@ -217,7 +220,22 @@ public class Speciale {
      * @return true si l'écurie a été ajoutée, false sinon.
      */
     public boolean addEcurie(Ecurie ecurie) {
-        return ecuries.add(ecurie);
+        if (ecurie == null || ecuries.contains(ecurie)) {
+            return false;
+        }
+
+        if (!isUpdating) {
+            isUpdating = true;
+
+            // Ajout réciproque
+            ecuries.add(ecurie);
+            if (!ecurie.getSpeciales().contains(this)) {
+                ecurie.ajoutSpeciale(this); // Mise à jour réciproque
+            }
+
+            isUpdating = false;
+        }
+        return true;
     }
 
     /**
@@ -237,6 +255,25 @@ public class Speciale {
      * @return true si l'écurie a été supprimée, false sinon.
      */
     public boolean enleveEcurie(Ecurie ecurie) {
-        return ecuries.remove(ecurie);
+        if (ecurie == null || !ecuries.contains(ecurie)) {
+            return false;
+        }
+
+        if (!isUpdating) {
+            if (ecuries.size() <= 1) {
+                throw new IllegalStateException("Speciale doit avoir au moins une Ecurie");
+            }
+
+            isUpdating = true;
+
+            ecuries.remove(ecurie);
+            if (ecurie.getSpeciales().contains(this)) {
+                ecurie.enleveSpeciale(this); // Mise à jour réciproque
+            }
+
+            isUpdating = false;
+
+        }
+        return true;
     }
 }
