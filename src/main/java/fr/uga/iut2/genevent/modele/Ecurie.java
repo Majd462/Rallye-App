@@ -142,6 +142,47 @@ public class Ecurie {
         return acteurs.remove(acteur);
     }
 
+    public boolean ajoutSpeciale(Speciale speciale) {
+        if (speciale == null || speciales.contains(speciale)) {
+            return false;
+        }
+
+        if (!isUpdating) {
+            isUpdating = true;
+
+            // Ajout réciproque
+            speciales.add(speciale);
+            if (!speciale.getEcuries().contains(this)) {
+                speciale.addEcurie(this); // Mise à jour réciproque
+            }
+
+            isUpdating = false;
+        }
+        return true;
+    }
+
+    public boolean enleveSpeciale(Speciale speciale) {
+        if (speciale == null || !speciales.contains(speciale)) {
+            return false;
+        }
+
+        if (!isUpdating) {
+            if (speciales.size() <= 1) {
+                throw new IllegalStateException("Ecurie doit avoir au moins une Speciale");
+            }
+
+            isUpdating = true;
+
+            speciales.remove(speciale);
+            if (speciale.getEcuries().contains(this)) {
+                speciale.enleveEcurie(this); // Mise à jour réciproque
+            }
+
+            isUpdating = false;
+        }
+        return true;
+    }
+
 
 
 

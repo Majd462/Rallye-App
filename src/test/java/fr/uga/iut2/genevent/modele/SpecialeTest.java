@@ -11,8 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 public class SpecialeTest {
     @Test
@@ -89,8 +88,21 @@ public class SpecialeTest {
         Speciale speciale = new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs);
 
         HashSet<Voiture> voitures = new HashSet<>();
+        HashSet<Voiture> voitures2 = new HashSet<>();
 
         voitures.add(new Voiture("test",
+                1,
+                EnumMotricite.AWD,
+                1500,
+                EnumRefroidissement.Air,
+                2.0f,
+                150,
+                4,
+                true,
+                300
+        ));
+
+        voitures2.add(new Voiture("test2",
                 1,
                 EnumMotricite.AWD,
                 1500,
@@ -115,7 +127,7 @@ public class SpecialeTest {
 
         speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
 
-
+        Speciale speciale2 = new Speciale("TestSpeciale2", heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs);
 
 
 
@@ -130,7 +142,25 @@ public class SpecialeTest {
         assertTrue(speciale.getEcuries().contains(ecurie));
 
         // Test enleveEcurie
+
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
+            assertTrue(speciale.enleveEcurie(ecurie));
+        });
+
+        assertTrue(speciale.getEcuries().contains(ecurie));
+
+        Ecurie ecurie1 = new Ecurie("Ecurie2", voitures2, acteurs);
+        System.out.println(ecurie1);
+        speciale.addEcurie(ecurie1);
+
+        //Ajout d'une speciale à Ecurie pour maintenir la conforminté de la cardinalité
+        speciale2.addEcurie(ecurie);
+
         assertTrue(speciale.enleveEcurie(ecurie));
         assertFalse(speciale.getEcuries().contains(ecurie));
+
+
     }
+
+
 }

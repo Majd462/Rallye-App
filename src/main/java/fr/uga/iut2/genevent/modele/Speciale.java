@@ -2,8 +2,6 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
 
-import java.sql.Time;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.UUID;
@@ -24,6 +22,9 @@ public class Speciale {
     private EnumTypeSurface typeSurface;
     private HashSet<Ecurie> ecuries = new HashSet<>();
     private HashSet<Acteur> acteurs = new HashSet<>();
+
+    private boolean isUpdating = false;
+
 
     /**
      * Constructeur de la classe Speciale.
@@ -208,8 +209,8 @@ public class Speciale {
      * @param acteur L'acteur à ajouter.
      * @return true si l'acteur a été ajouté, false sinon.
      */
-    public void addActeur(Acteur acteur) {
-        acteurs.add(acteur);
+    public boolean addActeur(Acteur acteur) {
+        return acteurs.add(acteur);
     }
 
     /**
@@ -218,8 +219,23 @@ public class Speciale {
      * @param ecurie L'écurie à ajouter.
      * @return true si l'écurie a été ajoutée, false sinon.
      */
-    public void addEcurie(Ecurie ecurie) {
-        ecuries.add(ecurie);
+    public boolean addEcurie(Ecurie ecurie) {
+        if (ecurie == null || ecuries.contains(ecurie)) {
+            return false;
+        }
+
+        if (!isUpdating) {
+            isUpdating = true;
+
+            // Ajout réciproque
+            ecuries.add(ecurie);
+            if (!ecurie.getSpeciales().contains(this)) {
+                ecurie.ajoutSpeciale(this); // Mise à jour réciproque
+            }
+
+            isUpdating = false;
+        }
+        return true;
     }
 
     /**
@@ -228,7 +244,7 @@ public class Speciale {
      * @param acteur L'acteur à supprimer.
      * @return true si l'acteur a été supprimé, false sinon.
      */
-    public boolean enleveActeur(Acteur acteur) {
+    public boolean enleveActeur (Acteur acteur){
         return acteurs.remove(acteur);
     }
 
@@ -238,7 +254,26 @@ public class Speciale {
      * @param ecurie L'écurie à supprimer.
      * @return true si l'écurie a été supprimée, false sinon.
      */
-    public boolean enleveEcurie(Ecurie ecurie) {
-        return ecuries.remove(ecurie);
+    public boolean enleveEcurie (Ecurie ecurie){
+        if (ecurie == null || !ecuries.contains(ecurie)) {
+            return false;
+        }
+
+        if (!isUpdating) {
+            if (ecuries.size() <= 1) {
+                throw new IllegalStateException("Speciale doit avoir au moins une Ecurie");
+            }
+
+            isUpdating = true;
+
+            ecuries.remove(ecurie);
+            if (ecurie.getSpeciales().contains(this)) {
+                ecurie.enleveSpeciale(this); // Mise à jour réciproque
+            }
+
+            isUpdating = false;
+
+        }
+        return true;
     }
 }
