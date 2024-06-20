@@ -2,6 +2,8 @@ package fr.uga.iut2.genevent.modele.Enum;
 
 import fr.uga.iut2.genevent.util.languages.Fr;
 
+import java.io.IOException;
+
 public enum EnumTypeSurface {
     Asphalte(Fr.ASPHALTE.getText()),
     Terre(Fr.TERRE.getText()),
@@ -18,5 +20,14 @@ public enum EnumTypeSurface {
 
     public String getText() {
         return this.text;
+    }
+
+    public static EnumTypeSurface parseTypeSurface(String typeSurfaceStr) throws IOException {
+        for (EnumTypeSurface type : EnumTypeSurface.values()) {
+            if (type.getText().equals(typeSurfaceStr)) {
+                return type;
+            }
+        }
+        throw new IOException("Le type de surface est invalide.");
     }
 }

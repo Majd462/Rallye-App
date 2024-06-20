@@ -34,11 +34,14 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import static fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface.parseTypeSurface;
 
 public class Controleur implements Initializable {
 
@@ -291,6 +294,7 @@ public class Controleur implements Initializable {
     ArrayList<Ecurie> ecuriesCrees = new ArrayList<>();
     ArrayList<Speciale> specialesCrees = new ArrayList<>();
 
+
     @FXML
     public void onAddSpecialeButton() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/ajoutSpeciale.fxml"));
@@ -302,6 +306,258 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        // Initialiser la combobox avec les acteurs appropriés
+        for (int i = 0; i < specialesCrees.size(); i++) {
+            comboboxSelectionnerSpeciale.getItems().addAll(specialesCrees.get(i).getNom() + " " + " id : " + acteursCrees.get(i).getIdActeur());
+        }
+
+    }
+
+
+    private HashSet<Speciale> specialesRallye = new HashSet<>();
+
+    public void onAjoutSpecialeRallye() {
+        String valeurCombobox = comboboxSelectionnerSpeciale.getValue();
+        if (valeurCombobox == null) {
+            System.err.println("Erreur : aucune spéciale sélectionnée.");
+            return;
+        }
+
+        UUID idSpeciale = extractUUID(valeurCombobox);
+        System.out.println("UUID extrait : " + idSpeciale);
+
+        GridPane specialeElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+        specialeElement.getColumnConstraints().addAll(col1, col2);
+
+        specialeElement.setAlignment(Pos.TOP_CENTER);
+        specialeElement.setStyle("-fx-border-color: black;");
+        specialeElement.getStyleClass().add("historiqueElement");
+        specialeElement.setPadding(new Insets(5));
+
+        Speciale specialeAAjouter = null;
+
+        // Rechercher la spéciale correspondante dans la liste des spéciales créées
+        for (Speciale speciale : specialesCrees) {
+            System.out.println("Vérification de la spéciale: " + speciale.getIdSpeciale());
+            if (speciale.getIdSpeciale().compareTo(idSpeciale) == 0) {
+                specialeAAjouter = speciale;
+                break;
+            }
+        }
+
+        if (specialeAAjouter != null) {
+            specialesRallye.add(specialeAAjouter); // Ajouter la spéciale à la liste des spéciales du rallye
+
+            Label labelNom = new Label(specialeAAjouter.getNom());
+            labelNom.setAlignment(Pos.CENTER);
+            labelNom.setPadding(new Insets(5));
+
+            Label labelHeureDebut = new Label("Heure de début: " + specialeAAjouter.getHeureDebut().toString());
+            labelHeureDebut.setAlignment(Pos.CENTER);
+            labelHeureDebut.setPadding(new Insets(5));
+
+            Label labelDistance = new Label("Distance: " + specialeAAjouter.getDistance() + " km");
+            labelDistance.setAlignment(Pos.CENTER);
+            labelDistance.setPadding(new Insets(5));
+
+            Label labelDenivele = new Label("Dénivelé: " + specialeAAjouter.getDenivele() + " m");
+            labelDenivele.setAlignment(Pos.CENTER);
+            labelDenivele.setPadding(new Insets(5));
+
+            Label labelLieuDepart = new Label("Lieu de départ: " + specialeAAjouter.getLieuDepart());
+            labelLieuDepart.setAlignment(Pos.CENTER);
+            labelLieuDepart.setPadding(new Insets(5));
+
+            Label labelLieuArrive = new Label("Lieu d'arrivée: " + specialeAAjouter.getLieuArrive());
+            labelLieuArrive.setAlignment(Pos.CENTER);
+            labelLieuArrive.setPadding(new Insets(5));
+
+            Label labelTypeSurface = new Label("Type de surface: " + specialeAAjouter.getTypeSurface().getText());
+            labelTypeSurface.setAlignment(Pos.CENTER);
+            labelTypeSurface.setPadding(new Insets(5));
+
+            specialeElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            specialeElement.setHalignment(labelHeureDebut, HPos.CENTER);
+            specialeElement.setHalignment(labelDistance, HPos.CENTER);
+            specialeElement.setHalignment(labelDenivele, HPos.CENTER);
+            specialeElement.setHalignment(labelLieuDepart, HPos.CENTER);
+            specialeElement.setHalignment(labelLieuArrive, HPos.CENTER);
+            specialeElement.setHalignment(labelTypeSurface, HPos.CENTER);
+
+            specialeElement.setValignment(labelNom, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            specialeElement.setValignment(labelHeureDebut, VPos.CENTER);
+            specialeElement.setValignment(labelDistance, VPos.CENTER);
+            specialeElement.setValignment(labelDenivele, VPos.CENTER);
+            specialeElement.setValignment(labelLieuDepart, VPos.CENTER);
+            specialeElement.setValignment(labelLieuArrive, VPos.CENTER);
+            specialeElement.setValignment(labelTypeSurface, VPos.CENTER);
+
+            specialeElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+            specialeElement.add(labelHeureDebut, 1, 0); // Colonne 1, Ligne 0
+            specialeElement.add(labelDistance, 0, 1); // Colonne 0, Ligne 1
+            specialeElement.add(labelDenivele, 1, 1); // Colonne 1, Ligne 1
+            specialeElement.add(labelLieuDepart, 0, 2); // Colonne 0, Ligne 2
+            specialeElement.add(labelLieuArrive, 1, 2); // Colonne 1, Ligne 2
+            specialeElement.add(labelTypeSurface, 0, 3); // Colonne 0, Ligne 3
+
+            listeSpecialeRallye.getChildren().add(specialeElement);
+        } else {
+            System.err.println("Erreur : spéciale non trouvée.");
+        }
+
+        // Fermer la fenêtre de sélection de spéciale
+        Stage stage = (Stage) btnAjoutSpeciale.getScene().getWindow();
+        stage.close();
+    }
+
+
+
+
+
+    private List<Acteur> acteursSpeciales = new ArrayList<>();
+    public void onCreerSpecialeButton() throws IOException {
+        String nomSpeciale = textFieldNomSpeciale.getText();
+        String heureDebut = textFieldHeureSpeciale.getText();
+        String distance = textFieldDistanceSpeciale.getText();
+        String denivele = textFieldDeniveleSpeciale.getText();
+        String lieuDepart = textFieldLieuDepartSpeciale.getText();
+        String lieuArrive = textFieldLieuArriveSpeciale.getText();
+        String typeSurfaceStr = comboBoxSurface.getValue();
+
+        if (nomSpeciale == null || nomSpeciale.trim().isEmpty()) {
+            throw new IOException("Le nom de la spéciale ne doit pas être vide.");
+        }
+
+        if (heureDebut == null || heureDebut.trim().isEmpty()) {
+            throw new IOException("L'heure de début ne doit pas être vide.");
+        }
+
+        if (distance == null || distance.trim().isEmpty()) {
+            throw new IOException("La distance ne doit pas être vide.");
+        }
+
+        if (denivele == null || denivele.trim().isEmpty()) {
+            throw new IOException("Le dénivelé ne doit pas être vide.");
+        }
+
+        if (lieuDepart == null || lieuDepart.trim().isEmpty()) {
+            throw new IOException("Le lieu de départ ne doit pas être vide.");
+        }
+
+        if (lieuArrive == null || lieuArrive.trim().isEmpty()) {
+            throw new IOException("Le lieu d'arrivée ne doit pas être vide.");
+        }
+
+        if (typeSurfaceStr == null || typeSurfaceStr.trim().isEmpty()) {
+            throw new IOException("Le type de surface ne doit pas être vide.");
+        }
+
+        // Utiliser la méthode parseTypeSurface pour convertir le type de surface
+        EnumTypeSurface typeSurface = parseTypeSurface(typeSurfaceStr);
+
+
+        // Création de l'écurie spéciale avec les détails et les acteurs
+        Speciale speciale = new Speciale(
+                nomSpeciale,
+                LocalTime.parse(heureDebut),
+                Integer.parseInt(distance),
+                Integer.parseInt(denivele),
+                lieuDepart,
+                lieuArrive,
+                typeSurface,
+                ecuriesSpeciales,
+                new HashSet<>(acteursSpeciales)
+        );
+
+        // Ajouter l'écurie spéciale à la liste des écuries spéciales créées
+        specialesCrees.add(speciale);
+
+        // Mettre à jour l'interface utilisateur
+        GridPane specialeElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        specialeElement.getColumnConstraints().addAll(col1, col2);
+
+        specialeElement.setAlignment(Pos.TOP_CENTER);
+        specialeElement.setStyle("-fx-border-color: black;");
+        specialeElement.setPadding(new Insets(5));
+
+        Label labelNomSpeciale = new Label("Nom: " + nomSpeciale);
+        labelNomSpeciale.setAlignment(Pos.CENTER);
+        labelNomSpeciale.setPadding(new Insets(5));
+
+        Label labelHeureDebut = new Label("Heure de début: " + heureDebut);
+        labelHeureDebut.setAlignment(Pos.CENTER);
+        labelHeureDebut.setPadding(new Insets(5));
+
+        Label labelDistance = new Label("Distance: " + distance + " km");
+        labelDistance.setAlignment(Pos.CENTER);
+        labelDistance.setPadding(new Insets(5));
+
+        Label labelDenivele = new Label("Dénivelé: " + denivele + " m");
+        labelDenivele.setAlignment(Pos.CENTER);
+        labelDenivele.setPadding(new Insets(5));
+
+        Label labelLieuDepart = new Label("Lieu de départ: " + lieuDepart);
+        labelLieuDepart.setAlignment(Pos.CENTER);
+        labelLieuDepart.setPadding(new Insets(5));
+
+        Label labelLieuArrive = new Label("Lieu d'arrivée: " + lieuArrive);
+        labelLieuArrive.setAlignment(Pos.CENTER);
+        labelLieuArrive.setPadding(new Insets(5));
+
+        Label labelTypeSurface = new Label("Type de surface: " + typeSurface.getText());
+        labelTypeSurface.setAlignment(Pos.CENTER);
+        labelTypeSurface.setPadding(new Insets(5));
+
+        // Créer une chaîne de caractères pour les acteurs
+        StringBuilder acteursString = new StringBuilder();
+        for (Acteur acteur : acteursSpeciales) {
+            acteursString.append(acteur.getNom()).append(" ").append(acteur.getPrenom()).append(" (").append(acteur.getPoste()).append(")\n");
+        }
+
+        Label labelActeurs = new Label("Acteurs:\n" + acteursString.toString());
+        labelActeurs.setAlignment(Pos.CENTER);
+        labelActeurs.setPadding(new Insets(5));
+
+        // Ajout des labels au GridPane
+        specialeElement.add(labelNomSpeciale, 0, 0); // Colonne 0, Ligne 0
+        specialeElement.add(labelHeureDebut, 1, 0); // Colonne 1, Ligne 0
+        specialeElement.add(labelDistance, 0, 1); // Colonne 0, Ligne 1
+        specialeElement.add(labelDenivele, 1, 1); // Colonne 1, Ligne 1
+        specialeElement.add(labelLieuDepart, 0, 2); // Colonne 0, Ligne 2
+        specialeElement.add(labelLieuArrive, 1, 2); // Colonne 1, Ligne 2
+        specialeElement.add(labelTypeSurface, 0, 3); // Colonne 0, Ligne 3
+        specialeElement.add(labelActeurs, 1, 3); // Colonne 1, Ligne 3
+
+        // Ajouter le GridPane au conteneur principal (par exemple un VBox ou un ScrollPane)
+        vboxHistoriqueSpeciale.getChildren().add(specialeElement);
+
+        // Réinitialiser les champs de texte et les sélections après l'ajout de l'écurie spéciale
+        textFieldNomSpeciale.setText("");
+        textFieldHeureSpeciale.setText("");
+        textFieldDistanceSpeciale.setText("");
+        textFieldDeniveleSpeciale.setText("");
+        textFieldLieuDepartSpeciale.setText("");
+        textFieldLieuArriveSpeciale.setText("");
+        comboBoxSurface.setValue(null);
+        acteursSpeciales.clear(); // Réinitialiser la liste des acteurs pour la prochaine écurie spéciale
+
+        // Supprimer les affichages des acteurs ajoutés
+        listeEcurieSpeciale.getChildren().clear();
+        listeActeurSpeciale.getChildren().clear();
     }
 
     @FXML
@@ -316,7 +572,80 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        for (Ecurie ecurie : ecuriesCrees) {
+            comboboxSelectionnerEcurie.getItems().add(ecurie.getNom() + " " + ecurie.getNom() + " id : " + ecurie.getIdEcurie());
+        }
     }
+
+    private HashSet<Ecurie> ecuriesSpeciales = new HashSet<>();
+    public void onAjoutEcurieSpeciale() {
+        String valeurCombobox = comboboxSelectionnerEcurie.getValue();
+        UUID idEcurie = extractUUID(valeurCombobox);
+
+        GridPane ecurieElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+        ecurieElement.getColumnConstraints().addAll(col1, col2);
+
+        ecurieElement.setAlignment(Pos.TOP_CENTER);
+        ecurieElement.setStyle("-fx-border-color: black;");
+        ecurieElement.getStyleClass().add("historiqueElement");
+        ecurieElement.setPadding(new Insets(5));
+
+        Ecurie ecurieAAjouter = null;
+
+        // Rechercher l'écurie correspondante dans la liste des écuries créées
+        for (Ecurie ecurie : ecuriesCrees) {
+            if (ecurie.getIdEcurie().equals(idEcurie)) {
+                ecurieAAjouter = ecurie;
+                break;
+            }
+        }
+
+        if (ecurieAAjouter != null) {
+            ecuriesSpeciales.add(ecurieAAjouter); // Ajouter l'écurie à la liste des écuries spéciales
+
+            Label labelNom = new Label(ecurieAAjouter.getNom());
+            labelNom.setAlignment(Pos.CENTER);
+            labelNom.setPadding(new Insets(5));
+
+            // Créer une chaîne de caractères pour afficher la liste des voitures de l'écurie
+            StringBuilder voituresString = new StringBuilder("Voitures : ");
+            List<Voiture> voitures = new ArrayList<>(ecurieAAjouter.getVoitures());
+            for (int i = 0; i < voitures.size(); i++) {
+                Voiture voiture = voitures.get(i);
+                voituresString.append(voiture.getNom());
+                if (i < voitures.size() - 1) {
+                    voituresString.append(", ");
+                }
+            }
+
+            Label labelVoitures = new Label(voituresString.toString());
+            labelVoitures.setAlignment(Pos.CENTER);
+            labelVoitures.setPadding(new Insets(5));
+
+            ecurieElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            ecurieElement.setHalignment(labelVoitures, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+
+            ecurieElement.setValignment(labelNom, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            ecurieElement.setValignment(labelVoitures, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+
+            ecurieElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+            ecurieElement.add(labelVoitures, 1, 0); // Colonne 1, Ligne 0
+
+            listeEcurieSpeciale.getChildren().add(ecurieElement);
+        }
+
+        // Fermer la fenêtre de sélection d'écurie spéciale
+        Stage stage = (Stage) btnAjoutEcurieSpeciale.getScene().getWindow();
+        stage.close();
+    }
+
 
     @FXML
     public void onAddActeurSpecialeButton() throws IOException {
@@ -330,7 +659,83 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        // Initialiser la combobox avec les acteurs appropriés
+        for (int i = 0; i < acteursCrees.size(); i++) {
+            comboboxSelectionnerActeurSpeciale.getItems().addAll(acteursCrees.get(i).getNom() + " " + acteursCrees.get(i).getPrenom() + " id : " + acteursCrees.get(i).getIdActeur());
+        }
     }
+
+    public void onAjoutActeurSpeciale() {
+        String valeurCombobox = comboboxSelectionnerActeurSpeciale.getValue();
+        UUID idActeur = extractUUID(valeurCombobox);
+
+        GridPane acteurElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        acteurElement.getColumnConstraints().addAll(col1, col2);
+
+        acteurElement.setAlignment(Pos.TOP_CENTER);
+        acteurElement.setStyle("-fx-border-color: black;");
+        acteurElement.getStyleClass().add("historiqueElement");
+        acteurElement.setPadding(new Insets(5));
+
+        Acteur acteurAAjouter = null;
+
+        for (Acteur acteur : acteursCrees) {
+            if (acteur.getIdActeur().compareTo(idActeur) == 0) {
+                acteurAAjouter = acteur;
+                break;
+            }
+        }
+
+        if (acteurAAjouter != null) {
+            acteursSpeciales.add(acteurAAjouter); // Ajouter l'acteur à la liste des acteurs spéciaux
+
+            Label labelNom = new Label(acteurAAjouter.getNom());
+            labelNom.setAlignment(Pos.CENTER);
+            labelNom.setPadding(new Insets(5));
+
+            Label labelPrenom = new Label(acteurAAjouter.getPrenom());
+            labelPrenom.setAlignment(Pos.CENTER);
+            labelPrenom.setPadding(new Insets(5));
+
+            Label labelPoste = new Label("Spécial");
+            labelPoste.setAlignment(Pos.CENTER);
+            labelPoste.setPadding(new Insets(5));
+
+            Label labelEmail = new Label(acteurAAjouter.getAdresseMail());
+            labelEmail.setAlignment(Pos.CENTER);
+            labelEmail.setPadding(new Insets(5));
+
+            acteurElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+
+            acteurElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+
+            acteurElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+            acteurElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
+            acteurElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
+            acteurElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
+
+            listeActeurSpeciale.getChildren().add(acteurElement);
+        }
+
+        Stage stage = (Stage) btnAjoutActeurSpeciale.getScene().getWindow();
+        stage.close();
+    }
+
+
 
     @FXML
     public void onAddVoitureEcurieButton() throws IOException {
@@ -863,7 +1268,9 @@ public class Controleur implements Initializable {
             }else {
                 acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance));
             }
-            hboxCreerButton.getChildren().remove(0);
+            if (hboxCreerButton.getChildren().size() == 3){
+                hboxCreerButton.getChildren().remove(0);
+            }
         }
     }
 

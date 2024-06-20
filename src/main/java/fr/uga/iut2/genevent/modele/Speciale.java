@@ -48,6 +48,8 @@ public class Speciale {
         setLieuDepart(lieuDepart);
         setLieuArrive(lieuArrive);
         setTypeSurface(typeSurface);
+        this.ecuries = new HashSet<>();
+        this.acteurs = new HashSet<>();
         for (Ecurie ecurie : ecuries) {
             addEcurie(ecurie);
         }
@@ -206,8 +208,8 @@ public class Speciale {
      * @param acteur L'acteur à ajouter.
      * @return true si l'acteur a été ajouté, false sinon.
      */
-    public boolean addActeur(Acteur acteur) {
-        return acteurs.add(acteur);
+    public void addActeur(Acteur acteur) {
+        acteurs.add(acteur);
     }
 
     /**
@@ -216,8 +218,8 @@ public class Speciale {
      * @param ecurie L'écurie à ajouter.
      * @return true si l'écurie a été ajoutée, false sinon.
      */
-    public boolean addEcurie(Ecurie ecurie) {
-        return ecuries.add(ecurie);
+    public void addEcurie(Ecurie ecurie) {
+        ecuries.add(ecurie);
     }
 
     /**
