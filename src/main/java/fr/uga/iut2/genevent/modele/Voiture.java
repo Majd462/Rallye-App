@@ -3,8 +3,8 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 
-import java.util.ArrayList;
-import java.util.Objects;
+import java.util.HashSet;
+
 import java.util.UUID;
 
 
@@ -21,7 +21,9 @@ public class Voiture {
 
     private int numVoiture;
 
-    private ArrayList<Acteur> acteurs;
+    private HashSet<Acteur> acteurs =new HashSet<>();
+    private boolean isUpdating = false; // Flag pour suivre les mises à jour
+
 
     /**
      * Constructeur de la classe Voiture.
@@ -33,30 +35,16 @@ public class Voiture {
         setNom(nom);
         setNumVoiture(numVoiture);
         setFicheTechnique(motricite, poidsVide, refroidissement, cylindree, nbChevaux, nbCylindre, turbo, couple);
-        acteurs = new ArrayList<>();
     }
 
-    /**
-     * Permet d'ajouter un acteur à la liste d'acteur
-     * @param acteur
-     */
-    public void addActeur(Acteur acteur) {
-        this.acteurs.add(acteur);
-    }
 
-    /**
-     * Permet de supprimer un acteur de la liste d'acteurs
-     * @param acteur
-     */
-    public void removeActeur(Acteur acteur) {
-        this.acteurs.remove(acteur);
-    }
+
 
     /**
      * Permet d'enregistrer une liste d'acteurs de la voiture (pilote et copilote)
      * @param acteurs
      */
-    public void setActeurs(ArrayList<Acteur> acteurs) {
+    public void setActeurs(HashSet<Acteur> acteurs) {
         this.acteurs = acteurs;
     }
 
@@ -64,7 +52,7 @@ public class Voiture {
      * Permet de retourner la liste des acteurs de la voiture (pilote et copilote)
      * @return
      */
-    public ArrayList<Acteur> getActeurs() {
+    public HashSet<Acteur> getActeurs() {
         return acteurs;
     }
 
@@ -80,9 +68,7 @@ public class Voiture {
      * Permet d'obtenir le num de la voiture
      * @return
      */
-    public int getNumVoiture() {
-        return numVoiture;
-    }
+
 
     /**
      * Retourne l'identifiant de la voiture.
@@ -111,10 +97,21 @@ public class Voiture {
         return ecurie;
     }
 
+    public int getNumVoiture() {
+        return numVoiture;
+    }
 
     public FicheTechnique getFicheTechnique() {
         return ficheTechnique;
     }
+
+
+
+    public boolean isUpdating() {
+        return isUpdating;
+    }
+
+    //SETTERS
 
 
     /**
@@ -125,8 +122,6 @@ public class Voiture {
     }
 
 
-
-    //SETTERS
 
     /**
      * Définit le nom de la voiture.
@@ -141,29 +136,29 @@ public class Voiture {
         }
     }
 
-    public boolean setEcurie(Ecurie nouvelleEcurie)  {
-        // Garde une référence à l'ancienne écurie
-        Ecurie ancienneEcurie = this.ecurie;
-
-        // Vérification pour éviter une boucle infinie
-        if (ancienneEcurie == nouvelleEcurie) {
-            return true;
+    public boolean setEcurie(Ecurie newEcurie)  {
+        if (this.ecurie == newEcurie) {
+            return false; // Pas de changement si la nouvelle écurie est la même que l'ancienne
         }
 
-        // Met à jour l'écurie de la voiture
-        this.ecurie = nouvelleEcurie;
+        // Marque cette voiture comme étant en cours de mise à jour
+        this.isUpdating = true;
+        try {
+            Ecurie oldEcurie = this.ecurie;
+            this.ecurie = newEcurie;
 
-        // Si la voiture avait une ancienne écurie, elle doit l'enlever
-        if (ancienneEcurie != null) {
-            // On enlève la voiture de l'ancienne écurie sans violer les contraintes
-            ancienneEcurie.enleveVoiture(this);
+            // Mettre à jour l'ancienne écurie, si elle existe, pour retirer cette voiture
+            if (oldEcurie != null) {
+                oldEcurie.enleveVoiture(this);
+            }
+
+            // Mettre à jour la nouvelle écurie pour ajouter cette voiture
+            if (newEcurie != null) {
+                newEcurie.ajoutVoiture(this);
+            }
+        } finally {
+            this.isUpdating = false; // Terminer la mise à jour
         }
-
-        // Si la nouvelle écurie n'est pas null, on y ajoute cette voiture
-        if (nouvelleEcurie != null && !nouvelleEcurie.getVoitures().contains(this)) {
-            nouvelleEcurie.ajoutVoiture(this);
-        }
-
         return true;
     }
 
@@ -175,9 +170,28 @@ public class Voiture {
                                     float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
             throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
 
-        ficheTechnique = new FicheTechnique(motricite, poidsVide, refroidissement, cylindree,
+        ficheTechnique = new FicheTechnique(motricite, poidsVide,refroidissement, cylindree,
                 nbChevaux, nbCylindre, turbo, couple);
 
 
     }
+
+    /**
+     * Permet d'ajouter un acteur à la liste d'acteur
+     * @param acteur
+     */
+
+    public void addActeur(Acteur acteur) {
+        this.acteurs.add(acteur);
+    }
+
+    /**
+     * Permet de supprimer un acteur de la liste d'acteurs
+     * @param acteur
+     */
+    public void removeActeur(Acteur acteur) {
+        this.acteurs.remove(acteur);
+    }
+
+
 }

@@ -1,13 +1,10 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
-import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
-import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
-import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
+
 import fr.uga.iut2.genevent.modele.Exception.*;
+import fr.uga.iut2.genevent.modele.Enum.*;
 import org.junit.Test;
 
-import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
@@ -77,7 +74,7 @@ public class SpecialeTest {
     }
 
     @Test
-    public void testEcurieMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+    public void testEcurieMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         String nom = "Speciale 1";
         LocalTime heureDebut = LocalTime.of(8, 30);
         int distance = 500;
@@ -85,6 +82,7 @@ public class SpecialeTest {
         String lieuDepart = "Paris";
         String lieuArrive = "Lyon";
         EnumTypeSurface typeSurface = EnumTypeSurface.Asphalte;
+        HashSet<Speciale> speciales = new HashSet<>();
         HashSet<Ecurie> ecuries = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
 
@@ -93,6 +91,7 @@ public class SpecialeTest {
         HashSet<Voiture> voitures = new HashSet<>();
 
         voitures.add(new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
                 EnumRefroidissement.Air,
@@ -109,8 +108,16 @@ public class SpecialeTest {
                 799999999,
                 "seb.loeb@gmail.com",
                 EnumPoste.Pilote,
+
                 LocalDate.of(1974, 2, 26)
         ));
+
+
+        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
+
+
+
+
 
         Ecurie ecurie = new Ecurie(
                 "test",

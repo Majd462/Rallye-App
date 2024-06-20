@@ -1,11 +1,11 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
+import fr.uga.iut2.genevent.modele.Enum.*;
 import fr.uga.iut2.genevent.modele.Exception.ChronoErrorRallye;
 import org.junit.Test;
 
-import java.sql.Time;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 
 import static org.junit.Assert.*;
@@ -82,7 +82,7 @@ public class RallyeTest {
         Rallye rallye = new Rallye(nomRallye, dateDebut, dateFin, speciales);
 
         String nomSpeciale = "Speciale 1";
-        Time heureDebut = new Time(System.currentTimeMillis());
+        LocalTime heureDebut = LocalTime.of(5,10,0);
         int distance = 500;
         int denivele = 2000;
         String lieuDepart = "Paris";
@@ -113,7 +113,7 @@ public class RallyeTest {
 
 
         String nomSpeciale = "Speciale 1";
-        Time heureDebut = new Time(System.currentTimeMillis());
+        LocalTime heureDebut = LocalTime.of(5,10,0);
         int distance = 500;
         int denivele = 2000;
         String lieuDepart = "Paris";
