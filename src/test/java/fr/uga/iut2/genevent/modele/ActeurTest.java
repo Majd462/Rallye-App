@@ -1,7 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.modele.Acteur;
-import fr.uga.iut2.genevent.modele.Exception.ChronoErrorRallye;
+import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 import org.junit.Test;
 
 import java.time.LocalDate;
@@ -20,6 +19,7 @@ public class ActeurTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -37,6 +37,7 @@ public class ActeurTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -50,6 +51,7 @@ public class ActeurTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -68,6 +70,7 @@ public class ActeurTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -81,6 +84,7 @@ public class ActeurTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -106,6 +110,7 @@ public class ActeurTest {
                     "Sebastien",
                     799999999,
                     "seb.loeb@gmail.com",
+                    EnumPoste.Copilote,
                     LocalDate.of(1974, 2, 26)
             );
             acteur.setIdActeur();
@@ -123,6 +128,7 @@ public class ActeurTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -158,8 +164,9 @@ public class ActeurTest {
         Acteur utilisateur = new Acteur(
                 "Loeb",
                 "Sebastien",
-                799999999,
+                123456789,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 

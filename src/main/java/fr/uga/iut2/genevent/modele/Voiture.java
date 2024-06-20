@@ -3,7 +3,8 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 
-import java.util.Objects;
+
+import java.util.HashSet;
 import java.util.UUID;
 
 
@@ -18,15 +19,23 @@ public class Voiture {
     private FicheTechnique ficheTechnique;
     private Ecurie ecurie;
 
+    private int numVoiture;
+
+    private boolean isUpdating = false; // Flag pour suivre les mises à jour
+
+    private HashSet<Acteur> acteurs;
+
     /**
      * Constructeur de la classe Voiture.
      * @param nom Le nom de la voiture.
      */
-    public Voiture(String nom, EnumMotricite motricite, int poidsVide,
-                   float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple ) throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+    public Voiture(String nom,int numVoiture, EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
+                   float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple )
+            throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         setIdVoiture();
         setNom(nom);
-        setFicheTechnique(motricite, poidsVide,  cylindree, nbChevaux, nbCylindre, turbo, couple);
+        setFicheTechnique(motricite, poidsVide, refroidissement, cylindree, nbChevaux, nbCylindre, turbo, couple);
+        acteurs = new HashSet<>();
     }
 
     /**
@@ -56,10 +65,21 @@ public class Voiture {
         return ecurie;
     }
 
+    public int getNumVoiture() {
+        return numVoiture;
+    }
 
     public FicheTechnique getFicheTechnique() {
         return ficheTechnique;
     }
+
+
+
+    public boolean isUpdating() {
+        return isUpdating;
+    }
+
+    //SETTERS
 
 
     /**
@@ -70,8 +90,6 @@ public class Voiture {
     }
 
 
-
-    //SETTERS
 
     /**
      * Définit le nom de la voiture.
@@ -86,29 +104,29 @@ public class Voiture {
         }
     }
 
-    public boolean setEcurie(Ecurie nouvelleEcurie)  {
-        // Garde une référence à l'ancienne écurie
-        Ecurie ancienneEcurie = this.ecurie;
-
-        // Vérification pour éviter une boucle infinie
-        if (ancienneEcurie == nouvelleEcurie) {
-            return true;
+    public boolean setEcurie(Ecurie newEcurie)  {
+        if (this.ecurie == newEcurie) {
+            return false; // Pas de changement si la nouvelle écurie est la même que l'ancienne
         }
 
-        // Met à jour l'écurie de la voiture
-        this.ecurie = nouvelleEcurie;
+        // Marque cette voiture comme étant en cours de mise à jour
+        this.isUpdating = true;
+        try {
+            Ecurie oldEcurie = this.ecurie;
+            this.ecurie = newEcurie;
 
-        // Si la voiture avait une ancienne écurie, elle doit l'enlever
-        if (ancienneEcurie != null) {
-            // On enlève la voiture de l'ancienne écurie sans violer les contraintes
-            ancienneEcurie.enleveVoiture(this);
+            // Mettre à jour l'ancienne écurie, si elle existe, pour retirer cette voiture
+            if (oldEcurie != null) {
+                oldEcurie.enleveVoiture(this);
+            }
+
+            // Mettre à jour la nouvelle écurie pour ajouter cette voiture
+            if (newEcurie != null) {
+                newEcurie.ajoutVoiture(this);
+            }
+        } finally {
+            this.isUpdating = false; // Terminer la mise à jour
         }
-
-        // Si la nouvelle écurie n'est pas null, on y ajoute cette voiture
-        if (nouvelleEcurie != null && !nouvelleEcurie.getVoitures().contains(this)) {
-            nouvelleEcurie.ajoutVoiture(this);
-        }
-
         return true;
     }
 
@@ -116,13 +134,35 @@ public class Voiture {
          * Définit la fiche technique de la voiture.
          * @return Un booléen indiquant si l'opération a réussi.
          */
-    private void setFicheTechnique(EnumMotricite motricite, int poidsVide,
+    private void setFicheTechnique(EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
                                     float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple)
             throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
 
-        ficheTechnique = new FicheTechnique(motricite, poidsVide, cylindree,
+        ficheTechnique = new FicheTechnique(motricite, poidsVide,refroidissement, cylindree,
                 nbChevaux, nbCylindre, turbo, couple);
 
 
+    }
+
+    /**
+     * Permet d'ajouter un acteur à la liste d'acteur
+     * @param acteur
+     */
+
+    public void addActeur(Acteur acteur) {
+        this.acteurs.add(acteur);
+    }
+
+    /**
+     * Permet de supprimer un acteur de la liste d'acteurs
+     * @param acteur
+     */
+    public void removeActeur(Acteur acteur) {
+        this.acteurs.remove(acteur);
+    }
+
+
+    public HashSet<Acteur> getActeurs() {
+        return new HashSet<>(acteurs);
     }
 }

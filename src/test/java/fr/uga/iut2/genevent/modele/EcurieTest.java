@@ -1,10 +1,11 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.*;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import org.junit.Test;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -15,15 +16,27 @@ import static org.junit.Assert.assertTrue;
 public class EcurieTest {
     @Test
     public void testUUIDUniqueness() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException,
-            NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+            NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         // On crée une liste de uuids d'ecuries
         Set<UUID> uuids = new HashSet<>();
         HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
+        String nom = "Speciale 1";
+        LocalTime heureDebut = LocalTime.of(10,12,50);
+        int distance = 500;
+        int denivele = 2000;
+        String lieuDepart = "Paris";
+        String lieuArrive = "Lyon";
+        EnumTypeSurface typeSurface = EnumTypeSurface.Asphalte;
+        HashSet<Ecurie> ecuries = new HashSet<>();
+        HashSet<Speciale> speciales = new HashSet<>();
+
 
         voitures.add(new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -36,8 +49,12 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         ));
+
+        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
+
 
         for (int i = 0; i < 10000; i++) {
             // On crée une boucle de 10 millions d'itérations qui crée un nouvel objet Ecurie et s'assure que l'uid de l'ecurie n'existe pas
@@ -55,13 +72,25 @@ public class EcurieTest {
     }
 
     @Test
-    public void testVoitureMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+    public void testVoitureMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
+        String nom = "Speciale 1";
+        LocalTime heureDebut = LocalTime.of(10,12,50);
+        int distance = 500;
+        int denivele = 2000;
+        String lieuDepart = "Paris";
+        String lieuArrive = "Lyon";
+        EnumTypeSurface typeSurface = EnumTypeSurface.Asphalte;
+        HashSet<Ecurie> ecuries = new HashSet<>();
+        HashSet<Speciale> speciales = new HashSet<>();
+
 
         voitures.add(new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -74,8 +103,12 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         ));
+
+        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
+
 
         Ecurie ecurie = new Ecurie(
                 "test",
@@ -85,8 +118,10 @@ public class EcurieTest {
 
 
         Voiture voiture = new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -105,13 +140,25 @@ public class EcurieTest {
 
     @Test
     public void testActeurMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException,
-            NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+            NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
+        String nom = "Speciale 1";
+        LocalTime heureDebut = LocalTime.of(10,12,50);
+        int distance = 500;
+        int denivele = 2000;
+        String lieuDepart = "Paris";
+        String lieuArrive = "Lyon";
+        EnumTypeSurface typeSurface = EnumTypeSurface.Asphalte;
+        HashSet<Ecurie> ecuries = new HashSet<>();
+        HashSet<Speciale> speciales = new HashSet<>();
+
 
         voitures.add(new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,
@@ -124,8 +171,12 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         ));
+
+        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
+
 
         Ecurie ecurie = new Ecurie(
                 "test",
@@ -138,6 +189,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
                 LocalDate.of(1974, 2, 26)
         );
 
