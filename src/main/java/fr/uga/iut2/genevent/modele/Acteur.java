@@ -18,6 +18,7 @@ public class Acteur {
     private String prenom;
     private long numTelephone;
     private String adresseMail;
+    private Long numLicence; //dans le cas ou l'acteur est un pilote ou un copilote
 
     // Déclaration d'objet
     private LocalDate dateNaissance;
@@ -26,7 +27,28 @@ public class Acteur {
     private EnumPoste poste;
 
     /**
-     * Constructeur pour la classe Acteur.
+     * Constructeur pour la classe Acteur (dans le cas ou c'est un pilote/copilote).
+     *
+     * @param nom Le nom de l'acteur.
+     * @param prenom Le prénom de l'acteur.
+     * @param numTelephone Le numéro de téléphone de l'acteur.
+     * @param adresseMail L'adresse mail de l'acteur.
+     * @param dateNaissance La date de naissance de l'acteur.
+     * @param numLicence Le numéro de licence du pilote/copilote
+     */
+    public Acteur(String nom, String prenom, long numTelephone, String adresseMail, EnumPoste poste, LocalDate dateNaissance, long numLicence) {
+        setIdActeur();
+        setNom(nom);
+        setPrenom(prenom);
+        setNumTelephone(numTelephone);
+        setPoste(poste);
+        setAdresseMail(adresseMail);
+        setDateNaissance(dateNaissance);
+        setNumLicence(poste, numLicence);
+    }
+
+    /**
+     * Constructeur pour la classe Acteur (dans le cas ou c'est un pilote/copilote).
      *
      * @param nom Le nom de l'acteur.
      * @param prenom Le prénom de l'acteur.
@@ -105,6 +127,20 @@ public class Acteur {
      */
     public LocalDate getDateNaissance() {
         return dateNaissance;
+    }
+
+    /**
+     * Récupère  le numéro de licence d'un acteur dans le cas ou c'est un pilote/copilote
+     * 
+     * @return
+     */
+
+    public Long getNumLicence() {
+        if (poste == EnumPoste.Pilote  | poste  == EnumPoste.Copilote  ) {
+            return numLicence;
+        }else {
+            return null;
+        }
     }
 
     /**
@@ -209,6 +245,20 @@ public class Acteur {
      */
     public void setPoste(EnumPoste poste) {
         this.poste = poste;
+    }
+
+    /**
+     * Définit le numéro de licence du pilote ou copilote, met null si se n'est ni un pilote ou un copilote etant donné qu'il n'ont pas de licence
+     *
+     * @param numLicence
+     * @param poste
+     */
+    public void setNumLicence(EnumPoste poste, Long numLicence) {
+        if (poste == EnumPoste.Pilote | poste == EnumPoste.Copilote) {
+            this.numLicence = numLicence;
+        }else {
+            this.numLicence = null;
+        }
     }
 
     /**
