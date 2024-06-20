@@ -54,6 +54,13 @@ public class Ecurie {
     }
 
 
+    public void addActeur(Acteur acteur) {
+        acteurs.add(acteur);
+    }
+
+    public void addVoiture(Voiture voiture) {
+        voitures.add(voiture);
+    }
 
     public HashSet<Speciale> getSpeciales() {
         return new HashSet<>(speciales);

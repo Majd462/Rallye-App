@@ -19,6 +19,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -35,10 +36,7 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ResourceBundle;
-import java.util.UUID;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -346,7 +344,113 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        // Ajout des voitures à la combobox
+        for (Voiture voiture : voituresCrees) {
+            comboboxSelectionnerVoiture.getItems().add(voiture.getNom() + " " + voiture.getNumVoiture() + " id : " + voiture.getIdVoiture());
+        }
     }
+
+    private List<Voiture> voituresEcurie = new ArrayList<>();
+
+    @FXML
+    public void onAjoutVoiture() {
+        String valeurCombobox = comboboxSelectionnerVoiture.getValue();
+        UUID idVoiture = extractUUID(valeurCombobox);
+
+        // Rechercher la voiture dans la liste des voitures créées
+        Voiture voitureAAjouter = null;
+        for (Voiture voiture : voituresCrees) {
+            if (voiture.getIdVoiture().equals(idVoiture)) {
+                voitureAAjouter = voiture;
+                break;
+            }
+        }
+
+        if (voitureAAjouter != null) {
+            // Vérifier si la voiture est déjà dans voituresEcurie
+            boolean voitureDejaAjoutee = false;
+            for (Voiture v : voituresEcurie) {
+                if (v.getIdVoiture().equals(idVoiture)) {
+                    voitureDejaAjoutee = true;
+                    break;
+                }
+            }
+
+            if (!voitureDejaAjoutee) {
+                // Ajouter la voiture à voituresEcurie
+                voituresEcurie.add(voitureAAjouter);
+            }
+
+            // Créer et configurer l'élément visuel (GridPane)
+            GridPane voitureElement = new GridPane();
+
+            // Ajouter des contraintes de colonnes
+            ColumnConstraints col1 = new ColumnConstraints();
+            col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+            ColumnConstraints col2 = new ColumnConstraints();
+            col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+            voitureElement.getColumnConstraints().addAll(col1, col2);
+
+            voitureElement.setAlignment(Pos.TOP_CENTER);
+            voitureElement.setStyle("-fx-border-color: black;");
+            voitureElement.getStyleClass().add("historiqueElement");
+            voitureElement.setPadding(new Insets(5));
+
+            // Créer les labels pour les informations de la voiture et du pilote
+            Label labelNomVoiture = new Label(voitureAAjouter.getNom());
+            labelNomVoiture.setAlignment(Pos.CENTER);
+            labelNomVoiture.setPadding(new Insets(5));
+
+            Label labelNumVoiture = new Label("Numéro : " + voitureAAjouter.getNumVoiture());
+            labelNumVoiture.setAlignment(Pos.CENTER);
+            labelNumVoiture.setPadding(new Insets(5));
+
+            Label labelChevaux = new Label("NbChevaux : " + voitureAAjouter.getFicheTechnique().getNbChevaux());
+            labelChevaux.setAlignment(Pos.CENTER);
+            labelChevaux.setPadding(new Insets(5));
+
+            // Rechercher le pilote parmi les acteurs de la voiture
+            Acteur pilote = null;
+            for (Acteur acteur : voitureAAjouter.getActeurs()) {
+                if (acteur.getPoste() == EnumPoste.Pilote) {
+                    pilote = acteur;
+                    break;
+                }
+            }
+
+            Label labelPilote = new Label("Non assigné");
+            if (pilote != null) {
+                labelPilote = new Label("Pilote : " + pilote.getNom() + " " + pilote.getPrenom());
+            }
+            labelPilote.setAlignment(Pos.CENTER);
+            labelPilote.setPadding(new Insets(5));
+
+            voitureElement.setHalignment(labelNomVoiture, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            voitureElement.setHalignment(labelNumVoiture, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            voitureElement.setHalignment(labelChevaux, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            voitureElement.setHalignment(labelPilote, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+
+            voitureElement.setValignment(labelNomVoiture, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            voitureElement.setValignment(labelNumVoiture, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            voitureElement.setValignment(labelChevaux, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            voitureElement.setValignment(labelPilote, VPos.CENTER); // Centrer verticalement le Label dans la cellule
+
+            voitureElement.add(labelNomVoiture, 0, 0); // Colonne 0, Ligne 0
+            voitureElement.add(labelNumVoiture, 1, 0); // Colonne 1, Ligne 0
+            voitureElement.add(labelChevaux, 0, 1); // Colonne 0, Ligne 1
+            voitureElement.add(labelPilote, 1, 1); // Colonne 1, Ligne 1
+
+            // Ajouter le GridPane à votre interface utilisateur
+            listeVoitureEcurie.getChildren().add(voitureElement);
+
+            // Fermer la fenêtre de sélection de voiture
+            Stage stage = (Stage) btnAjoutVoiture.getScene().getWindow();
+            stage.close();
+        }
+    }
+
+
 
     @FXML
     public void onAddActeurEcurieButton() throws IOException {
@@ -367,7 +471,7 @@ public class Controleur implements Initializable {
         }
     }
 
-
+    private List<Acteur> acteursEcurie = new ArrayList<>();
     @FXML
     public void onAjoutActeurEcurie() {
         String valeurCombobox = comboBoxSelectionActeurEcurie.getValue();
@@ -398,7 +502,7 @@ public class Controleur implements Initializable {
         }
 
         if (acteurAAjouter != null) {
-            acteursCrees.add(acteurAAjouter); // Ajouter l'acteur à la liste des acteurs de l'écurie
+            acteursEcurie.add(acteurAAjouter); // Ajouter l'acteur à la liste des acteurs de l'écurie
 
             Label labelNom = new Label(acteurAAjouter.getNom());
             labelNom.setAlignment(Pos.CENTER);
@@ -437,6 +541,80 @@ public class Controleur implements Initializable {
         Stage stage = (Stage) btnAjoutActeurEcurie.getScene().getWindow();
         stage.close();
     }
+
+
+    @FXML
+    public void onCreerEcurieButton() throws IOException, AucunActeursDansEcurie, AucuneVoituresDansEcurie {
+        String nomEcurie = texteFieldNomEcurie.getText();
+
+        if (nomEcurie == null || nomEcurie.trim().isEmpty()) {
+            throw new IOException("Le nom de l'écurie ne doit pas être vide.");
+        }
+
+        // Création de l'écurie avec les acteurs et voitures
+        Ecurie ecurie = new Ecurie(nomEcurie, new HashSet<>(voituresEcurie), new HashSet<>(acteursEcurie));
+
+
+        // Ajouter l'écurie à la liste des écuries créées
+        ecuriesCrees.add(ecurie);
+
+        // Mettre à jour l'interface utilisateur
+        GridPane ecurieElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        ecurieElement.getColumnConstraints().addAll(col1, col2);
+
+        ecurieElement.setAlignment(Pos.TOP_CENTER);
+        ecurieElement.setStyle("-fx-border-color: black;");
+        ecurieElement.setPadding(new Insets(5));
+
+        Label labelNomEcurie = new Label("Nom: " + nomEcurie);
+        labelNomEcurie.setAlignment(Pos.CENTER);
+        labelNomEcurie.setPadding(new Insets(5));
+
+        // Créer une chaîne de caractères pour les acteurs
+        StringBuilder acteursString = new StringBuilder();
+        for (Acteur acteur : acteursEcurie) {
+            acteursString.append(acteur.getNom()).append(" ").append(acteur.getPrenom()).append(" (").append(acteur.getPoste()).append(")\n");
+        }
+
+        Label labelActeurs = new Label("Acteurs:\n" + acteursString.toString());
+        labelActeurs.setAlignment(Pos.CENTER);
+        labelActeurs.setPadding(new Insets(5));
+
+        // Créer une chaîne de caractères pour les voitures
+        StringBuilder voituresString = new StringBuilder();
+        for (Voiture voiture : voituresEcurie) {
+            voituresString.append(voiture.getNom()).append(" (Numéro: ").append(voiture.getNumVoiture()).append(")\n");
+        }
+
+        Label labelVoitures = new Label("Voitures:\n" + voituresString.toString());
+        labelVoitures.setAlignment(Pos.CENTER);
+        labelVoitures.setPadding(new Insets(5));
+
+        // Ajout des labels au GridPane
+        ecurieElement.add(labelNomEcurie, 0, 0); // Colonne 0, Ligne 0
+        ecurieElement.add(labelActeurs, 1, 0); // Colonne 1, Ligne 0
+        ecurieElement.add(labelVoitures, 0, 1); // Colonne 0, Ligne 1 et Colonne 1, Ligne 1
+
+        // Ajouter le GridPane au conteneur principal (par exemple un VBox ou un ScrollPane)
+        vboxHistoriqueEcurie.getChildren().add(ecurieElement);
+
+        // Réinitialiser les champs de texte et les sélections après l'ajout de l'écurie
+        texteFieldNomEcurie.setText("");
+        acteursEcurie.clear(); // Réinitialiser la liste des acteurs pour la prochaine écurie
+        voituresEcurie.clear(); // Réinitialiser la liste des voitures pour la prochaine écurie
+
+        // Supprimer les affichages des acteurs et des voitures ajoutés
+        ListeActeurEcurie.getChildren().clear();
+        listeVoitureEcurie.getChildren().clear();
+    }
+
 
 
 
