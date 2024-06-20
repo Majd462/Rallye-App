@@ -20,6 +20,7 @@ public class VoitureTest {
         for (int i = 0; i < 10000; i++) {
             // On crée une boucle de 10 millions d'itérations qui crée un nouvel objet Voiture et s'assure que l'uid de la nouvelle voiture n'existe pas
             Voiture voiture = new Voiture("test",
+                    1,
                     EnumMotricite.AWD,
                     1500,
                     EnumRefroidissement.Air,
@@ -39,6 +40,7 @@ public class VoitureTest {
     public void testSetNom() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         // Création d'une nouvelle instance de Voiture
         Voiture voiture = new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
                 EnumRefroidissement.Air,

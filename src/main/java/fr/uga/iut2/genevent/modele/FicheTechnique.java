@@ -187,7 +187,7 @@ public class FicheTechnique {
      * @param poidsVide Le poids à vide de la voiture.
      */
     public boolean setPoidsVide(int poidsVide) throws PoidsVideException {
-        if (poidsVide>= POIDS_VIDE_MIN | poidsVide <= POIDS_VIDE_MAX) {
+        if (poidsVide>= POIDS_VIDE_MIN & poidsVide <= POIDS_VIDE_MAX) {
             this.poidsVide = poidsVide;
             return true;
         } else {
@@ -211,7 +211,7 @@ public class FicheTechnique {
          * @throws CylindreeErreurException Si la cylindrée est invalide.
          */
     public boolean setCylindree(float cylindree) throws CylindreeErreurException {
-        if (cylindree >= CYLINDREE_MIN | cylindree <= CYLINDREE_MAX) {
+        if (cylindree >= CYLINDREE_MIN & cylindree <= CYLINDREE_MAX) {
             this.cylindree = cylindree;
             return true;
         } else {
@@ -247,7 +247,7 @@ public class FicheTechnique {
             this.nbCylindre = nbCylindre;
             return true;
         } else {
-            throw new NbCylindreException(nbCylindre);
+            throw new NbCylindreException();
         }
     }
 
