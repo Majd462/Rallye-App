@@ -13,7 +13,7 @@
          </font>
       </Label>
       <ComboBox fx:id="comboboxSelectionnerVoiture" promptText="selectionner une voiture déjà creer" style="-fx-font-size: 18;" />
-      <Button fx:id="btnAjoutVoiture" mnemonicParsing="false" text="Ajouter">
+      <Button fx:id="btnAjoutVoiture" mnemonicParsing="false" text="Ajouter" onAction="#onAjoutVoiture">
          <font>
             <Font size="18.0" />
          </font>
