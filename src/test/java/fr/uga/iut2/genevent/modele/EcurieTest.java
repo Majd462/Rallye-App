@@ -19,6 +19,7 @@ public class EcurieTest {
             NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         // On crée une liste de uuids d'ecuries
         Set<UUID> uuids = new HashSet<>();
+        HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
         String nom = "Speciale 1";
         LocalTime heureDebut = LocalTime.of(10,12,50);
@@ -68,8 +69,6 @@ public class EcurieTest {
             // Si deux uuid d'ecuries sont identiques alors on renvois une erreur à notre test
             assertFalse("UUID non unique", uuids.contains(ecurie.getIdEcurie()));
             uuids.add(ecurie.getIdEcurie());
-
-
         }
     }
 
@@ -156,6 +155,25 @@ public class EcurieTest {
 
         assertTrue(ecurie.enleveVoiture(voiture));
         assertFalse(ecurie.getVoitures().contains(voiture));
+
+        // Test en essayant enlever voiture non présente dans écurie
+        assertFalse(ecurie.enleveVoiture(voiture));
+
+
+        ecurie.ajoutVoiture(new Voiture("test",
+                1,
+                EnumMotricite.AWD,
+                1500,
+                EnumRefroidissement.Air,
+                2.0f,
+                150,
+                4,
+                true,
+                300)
+        );
+
+
+
 
 
     }

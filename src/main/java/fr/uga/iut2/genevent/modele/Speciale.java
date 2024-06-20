@@ -22,7 +22,6 @@ public class Speciale {
     private EnumTypeSurface typeSurface;
     private HashSet<Ecurie> ecuries = new HashSet<>();
     private HashSet<Acteur> acteurs = new HashSet<>();
-
     private boolean isUpdating = false;
 
 
