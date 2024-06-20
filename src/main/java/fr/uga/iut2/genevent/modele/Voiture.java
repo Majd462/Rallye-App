@@ -3,8 +3,8 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 
-
 import java.util.HashSet;
+
 import java.util.UUID;
 
 
@@ -21,22 +21,54 @@ public class Voiture {
 
     private int numVoiture;
 
+    private HashSet<Acteur> acteurs =new HashSet<>();
     private boolean isUpdating = false; // Flag pour suivre les mises à jour
 
-    private HashSet<Acteur> acteurs;
 
     /**
      * Constructeur de la classe Voiture.
      * @param nom Le nom de la voiture.
      */
-    public Voiture(String nom,int numVoiture, EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
-                   float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple )
-            throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
+    public Voiture(String nom, int numVoiture, EnumMotricite motricite, int poidsVide, EnumRefroidissement refroidissement,
+                   float cylindree, int nbChevaux, int nbCylindre, boolean turbo, int couple ) throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         setIdVoiture();
         setNom(nom);
+        setNumVoiture(numVoiture);
         setFicheTechnique(motricite, poidsVide, refroidissement, cylindree, nbChevaux, nbCylindre, turbo, couple);
-        acteurs = new HashSet<>();
     }
+
+
+
+
+    /**
+     * Permet d'enregistrer une liste d'acteurs de la voiture (pilote et copilote)
+     * @param acteurs
+     */
+    public void setActeurs(HashSet<Acteur> acteurs) {
+        this.acteurs = acteurs;
+    }
+
+    /**
+     * Permet de retourner la liste des acteurs de la voiture (pilote et copilote)
+     * @return
+     */
+    public HashSet<Acteur> getActeurs() {
+        return acteurs;
+    }
+
+    /**
+     * Permet de renseigner le numéro de la voiture
+     * @param numVoiture
+     */
+    public void setNumVoiture(int numVoiture) {
+        this.numVoiture = numVoiture;
+    }
+
+    /**
+     * Permet d'obtenir le num de la voiture
+     * @return
+     */
+
 
     /**
      * Retourne l'identifiant de la voiture.
@@ -163,7 +195,4 @@ public class Voiture {
     }
 
 
-    public HashSet<Acteur> getActeurs() {
-        return new HashSet<>(acteurs);
-    }
 }

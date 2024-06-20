@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
+
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 import org.junit.Test;
@@ -19,7 +20,7 @@ public class SpecialeTest {
         Set<UUID> uuids = new HashSet<>();
 
             String nom = "Speciale 1";
-            LocalTime heureDebut = LocalTime.of(5,10,12);
+            LocalTime heureDebut = LocalTime.of(8, 30);
             int distance = 500;
             int denivele = 2000;
             String lieuDepart = "Paris";
@@ -43,7 +44,7 @@ public class SpecialeTest {
     @Test
     public void testActeurMethods() {
         String nom = "Speciale 1";
-        LocalTime heureDebut = LocalTime.of(5,10,12);
+        LocalTime heureDebut = LocalTime.of(8, 30);
         int distance = 500;
         int denivele = 2000;
         String lieuDepart = "Paris";
@@ -58,7 +59,7 @@ public class SpecialeTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
-                EnumPoste.Copilote,
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         );
 
@@ -74,7 +75,7 @@ public class SpecialeTest {
     @Test
     public void testEcurieMethods() throws AucunActeursDansEcurie, AucuneVoituresDansEcurie, NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         String nom = "Speciale 1";
-        LocalTime heureDebut = LocalTime.of(10,12,50);
+        LocalTime heureDebut = LocalTime.of(8, 30);
         int distance = 500;
         int denivele = 2000;
         String lieuDepart = "Paris";
@@ -118,7 +119,8 @@ public class SpecialeTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
-                EnumPoste.Copilote,
+                EnumPoste.Pilote,
+
                 LocalDate.of(1974, 2, 26)
         ));
 
