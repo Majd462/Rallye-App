@@ -19,8 +19,11 @@ public class Acteur {
     private long numTelephone;
     private String adresseMail;
     private Long numLicence; //dans le cas ou l'acteur est un pilote ou un copilote
+    private boolean isUpdating = false; // Flag pour suivre les mises à jour
+
 
     // Déclaration d'objet
+    private Voiture voiture;
     private LocalDate dateNaissance;
     private HashSet<Speciale> speciales = new HashSet<>();
     private Ecurie ecurie;
@@ -166,8 +169,13 @@ public class Acteur {
      *
      * @return L'écurie de l'acteur.
      */
+
     public Ecurie getEcurie() {
         return ecurie;
+    }
+
+    public Voiture getVoiture() {
+        return voiture;
     }
 
     /**
@@ -316,7 +324,7 @@ public class Acteur {
     public void passerDeSpecialesAEcurie(Ecurie nouvelleEcurie) {
         // S'assurer que l'acteur est actuellement associé à des Speciales
         if (this.speciales.isEmpty()) {
-            throw new IllegalStateException("L'acteur n'est associé à aucune Speciale.");
+            throw new IllegalArgumentException("L'acteur n'est associé à aucune Speciale.");
         }
 
         // Supprimer l'acteur de toutes les Speciales
@@ -327,6 +335,38 @@ public class Acteur {
 
         // Ajouter l'acteur à la nouvelle Ecurie
         this.setEcurie(nouvelleEcurie);
+    }
+
+    public boolean setVoiture(Voiture voiture) {
+        if ((voiture == null || voiture.getEcurie() != this.ecurie)) {
+            return false; // Les objets doivent appartenir à la même écurie
+        }
+        if ((this.poste != EnumPoste.Pilote) & (this.poste != EnumPoste.Copilote)) {
+            throw new IllegalArgumentException("Une voiture ne peut avoir que des pilotes ou copilotes");
+        }
+
+        // Vérifie si la voiture est déjà associée à cet acteur
+        if (this.voiture == voiture) {
+            return false; // La voiture est déjà celle de cet acteur
+        }
+
+        // Prévient les mises à jour circulaires
+        if (!isUpdating && voiture != null) {
+            isUpdating = true;
+
+            // Dissocie l'acteur de l'ancienne voiture
+            if (this.voiture != null) {
+                this.voiture.enleveActeur(this);
+            }
+
+            // Associe l'acteur à la nouvelle voiture
+            this.voiture = voiture;
+            voiture.addActeur(this);
+
+            isUpdating = false;
+        }
+
+        return true;
     }
 
 
