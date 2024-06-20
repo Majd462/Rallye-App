@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="15.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="15.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Label text="Séléctionner une écurie à ajouter">
          <font>
@@ -13,7 +13,7 @@
          </font>
       </Label>
       <ComboBox fx:id="comboboxSelectionnerEcurie" promptText="selectionner une écurie déjà creer" style="-fx-font-size: 18;" />
-      <Button fx:id="btnAjoutEcurieSpeciale" mnemonicParsing="false" text="Ajouter">
+      <Button fx:id="btnAjoutEcurieSpeciale" mnemonicParsing="false" onAction="#onAjoutEcurieSpeciale" text="Ajouter">
          <font>
             <Font size="18.0" />
          </font>
