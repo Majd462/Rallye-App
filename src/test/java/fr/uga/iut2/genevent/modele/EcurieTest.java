@@ -138,7 +138,7 @@ public class EcurieTest {
         assertTrue(ecurie.enleveVoiture(voiture));
         assertFalse(ecurie.getVoitures().contains(voiture));
 
-        // Test en essayant enlever voiture non présente dans écurié
+        // Test en essayant enlever voiture non présente dans écurie
         assertFalse(ecurie.enleveVoiture(voiture));
 
 

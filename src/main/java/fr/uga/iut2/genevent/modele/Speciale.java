@@ -19,6 +19,10 @@ public class Speciale {
     private int denivele;
     private String lieuDepart;
     private String lieuArrive;
+
+    private Rallye rallye;
+
+
     private EnumTypeSurface typeSurface;
     private HashSet<Ecurie> ecuries = new HashSet<>();
     private HashSet<Acteur> acteurs = new HashSet<>();
@@ -130,6 +134,10 @@ public class Speciale {
         return new HashSet<>(acteurs);
     }
 
+    public Rallye getRallye() {
+        return rallye;
+    }
+
     //SETTERS
 
     /**
@@ -200,6 +208,33 @@ public class Speciale {
      */
     public void setTypeSurface(EnumTypeSurface typeSurface) {
         this.typeSurface = typeSurface;
+    }
+
+    public boolean setRallye(Rallye rallye) {
+        if (this.rallye == rallye)  {
+            return false;
+        }
+
+        // Prevent circular updates
+        if (!isUpdating) {
+            isUpdating = true;
+
+            // Remove from current stable if exists
+            if (rallye != null) {
+                Rallye ancienRallye = rallye;
+                rallye = null;
+                ancienRallye.enleveSpeciale(this);
+            }
+
+            // Add to new stable if exists
+            this.rallye = rallye;
+            if (rallye != null) {
+                rallye.ajouteSpeciale(this);
+            }
+
+            isUpdating = false;
+        }
+        return true;
     }
 
     /**

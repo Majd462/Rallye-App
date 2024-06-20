@@ -21,6 +21,11 @@ public class Rallye implements Serializable {
     private LocalDate dateFin;
     private HashSet<Speciale> speciales = new HashSet<>();
 
+    private boolean isUpdating = false; // Flag pour suivre les mises à jour
+
+
+
+
     /**
      * Constructeur de la classe Rallye.
      * @param nom Le nom du rallye.
@@ -128,13 +133,32 @@ public class Rallye implements Serializable {
         }
     }
 
+
     /**
      * Ajoute une spéciale à la collection de spéciales du rallye.
      * @param speciale La spéciale à ajouter.
      * @return true si la spéciale a été ajoutée, false sinon.
      */
     public boolean ajouteSpeciale(Speciale speciale) {
-        return speciales.add(speciale);
+        if (speciales == null || speciales.contains(speciale)) {
+            return false;
+        }
+
+        // Prevent circular updates
+        if (!isUpdating) {
+            isUpdating = true;
+
+            // Vérifie si la voiture appartien à une autre écurie.
+            if (speciale.getRallye() != null) {
+                speciale.getRallye().enleveSpeciale(speciale);
+            }
+
+            speciales.add(speciale);
+            speciale.setRallye(this);
+
+            isUpdating = false;
+        }
+        return true;
     }
 
     /**
@@ -143,6 +167,23 @@ public class Rallye implements Serializable {
      * @return true si la spéciale a été supprimée, false sinon.
      */
     public boolean enleveSpeciale(Speciale speciale) {
-        return speciales.remove(speciale);
+        if (speciale == null || !speciales.contains(speciale)) {
+            return false;
+        }
+
+        // Prevent circular updates
+        if (!isUpdating) {
+            if (speciales.size() <= 1) {
+                throw new IllegalStateException("Rallye doit avoir au moins une speciale");
+            }
+
+            isUpdating = true;
+
+            speciales.remove(speciale);
+            speciale.setRallye(null);
+
+            isUpdating = false;
+        }
+        return true;
     }
 }
