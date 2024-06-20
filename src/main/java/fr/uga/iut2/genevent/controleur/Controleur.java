@@ -26,6 +26,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -200,6 +201,9 @@ public class Controleur implements Initializable {
 
     @FXML
     Label labelLicenceActeur;
+
+    @FXML
+    HBox hboxCreerButton;
 
 
 
@@ -576,96 +580,112 @@ public class Controleur implements Initializable {
     public void onCreerActeurButtonn() throws IOException {
 
 
-        if (textFieldNomActeur.getText() == null) {
-            
-        }
+        if (textFieldNomActeur.getText().isEmpty() | textFieldPrenomActeur.getText().isEmpty() | textFieldTelephoneActeur.getText().isEmpty()
+        | textFieldEmailActeur.getText().isEmpty() | textFieldNaissanceActeur.getText().isEmpty() | comboBoxPosteActeur.getValue() == null ||
+                (((comboBoxPosteActeur.getValue().equals(EnumPoste.Pilote.getText()) | comboBoxPosteActeur.getValue().equals(EnumPoste.Copilote.getText())) && textFieldNumLicenceActeur.getText().isEmpty()))) {
+            if (hboxCreerButton.getChildren().size() < 3) {
+                Label erreur = new Label("Erreur, un champ est vide !");
+                erreur.setStyle("-fx-text-fill: red;");
+                hboxCreerButton.getChildren().add(0,erreur);
+            }
 
-        String nom = capitalizeFirstLetter(textFieldNomActeur.getText());
-        String prenom = capitalizeFirstLetter(textFieldPrenomActeur.getText());
-        String numtelText = textFieldTelephoneActeur.getText();
-        long numetel = Integer.parseInt(numtelText);
-        String mail = textFieldEmailActeur.getText().toLowerCase();
-        LocalDate dateDeNaissance = parseDate(textFieldNaissanceActeur.getText());
-        String poste = comboBoxPosteActeur.getValue();
-        Long numLicence;
+        } else if (! isValidEmail(textFieldEmailActeur.getText())) {
+            Label erreur = new Label("Erreur,le mail doit contenir un @ !");
+            erreur.setStyle("-fx-text-fill: red;");
 
-        if (!textFieldNumLicenceActeur.isDisable()) {
-            numLicence = Long.valueOf(textFieldNumLicenceActeur.getText());
-        }else {
-            numLicence = null;
-        }
+            if (hboxCreerButton.getChildren().size() == 3) {
+                hboxCreerButton.getChildren().remove(0);
+            }
+            hboxCreerButton.getChildren().add(0,erreur);
+        } else {
+            String nom = capitalizeFirstLetter(textFieldNomActeur.getText());
+            String prenom = capitalizeFirstLetter(textFieldPrenomActeur.getText());
+            String numtelText = textFieldTelephoneActeur.getText();
+            long numetel = Integer.parseInt(numtelText);
+            String mail = textFieldEmailActeur.getText().toLowerCase();
+            LocalDate dateDeNaissance = parseDate(textFieldNaissanceActeur.getText());
+            String poste = comboBoxPosteActeur.getValue();
+            Long numLicence;
+
+            if (!textFieldNumLicenceActeur.isDisable()) {
+                numLicence = Long.valueOf(textFieldNumLicenceActeur.getText());
+            }else {
+                numLicence = null;
+            }
 
 
-        GridPane historiqueElement = new GridPane();
+            GridPane historiqueElement = new GridPane();
 
-        // Ajouter des contraintes de colonnes
-        ColumnConstraints col1 = new ColumnConstraints();
-        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
-        ColumnConstraints col2 = new ColumnConstraints();
-        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+            // Ajouter des contraintes de colonnes
+            ColumnConstraints col1 = new ColumnConstraints();
+            col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+            ColumnConstraints col2 = new ColumnConstraints();
+            col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
 
-        historiqueElement.getColumnConstraints().addAll(col1, col2);
+            historiqueElement.getColumnConstraints().addAll(col1, col2);
 
-        historiqueElement.setAlignment(Pos.TOP_CENTER);
-        historiqueElement.setStyle("-fx-border-color: black;");
-        historiqueElement.getStyleClass().add("historiqueElement");
-        historiqueElement.setPadding(new Insets(5));
+            historiqueElement.setAlignment(Pos.TOP_CENTER);
+            historiqueElement.setStyle("-fx-border-color: black;");
+            historiqueElement.getStyleClass().add("historiqueElement");
+            historiqueElement.setPadding(new Insets(5));
 
-        Label labelNom = new Label(nom);
-        labelNom.setAlignment(Pos.CENTER);
-        labelNom.setPadding(new Insets(5));
+            Label labelNom = new Label(nom);
+            labelNom.setAlignment(Pos.CENTER);
+            labelNom.setPadding(new Insets(5));
 
-        Label labelPrenom = new Label(prenom);
-        labelPrenom.setAlignment(Pos.CENTER);
-        labelPrenom.setPadding(new Insets(5));
+            Label labelPrenom = new Label(prenom);
+            labelPrenom.setAlignment(Pos.CENTER);
+            labelPrenom.setPadding(new Insets(5));
 
-        Label labelPoste = new Label(poste);
-        labelPoste.setAlignment(Pos.CENTER);
-        labelPoste.setPadding(new Insets(5));
+            Label labelPoste = new Label(poste);
+            labelPoste.setAlignment(Pos.CENTER);
+            labelPoste.setPadding(new Insets(5));
 
-        Label labelEmail = new Label(mail);
-        labelEmail.setAlignment(Pos.CENTER);
-        labelEmail.setPadding(new Insets(5));
+            Label labelEmail = new Label(mail);
+            labelEmail.setAlignment(Pos.CENTER);
+            labelEmail.setPadding(new Insets(5));
 
-        historiqueElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
-        historiqueElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
-        historiqueElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
-        historiqueElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            historiqueElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            historiqueElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            historiqueElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            historiqueElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
 
-        historiqueElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans
-                                                                                // la cellule
-        historiqueElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label
-                                                                                   // dans la cellule
-        historiqueElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans
-                                                                                  // la cellule
-        historiqueElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans
-                                                                                  // la cellule
+            historiqueElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans
+                                                                                    // la cellule
+            historiqueElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label
+                                                                                       // dans la cellule
+            historiqueElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans
+                                                                                      // la cellule
+            historiqueElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans
+                                                                                      // la cellule
 
-        historiqueElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
-        historiqueElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
-        historiqueElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
-        historiqueElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
+            historiqueElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+            historiqueElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
+            historiqueElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
+            historiqueElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
 
-        historiqueElement.setOnMouseClicked(event -> onClickHistoriqueActeurElement(event));
+            historiqueElement.setOnMouseClicked(event -> onClickHistoriqueActeurElement(event));
 
-        vboxHistoriqueActeur.getChildren().add(historiqueElement);
+            vboxHistoriqueActeur.getChildren().add(historiqueElement);
 
-        textFieldNumLicenceActeur.setText("");
-        textFieldPrenomActeur.setText("");
-        textFieldNomActeur.setText("");
-        textFieldTelephoneActeur.setText("");
-        textFieldEmailActeur.setText("");
-        textFieldNaissanceActeur.setText("");
-        comboBoxPosteActeur.setPromptText("Poste");
-        comboBoxPosteActeur.setValue(null);
+            textFieldNumLicenceActeur.setText("");
+            textFieldPrenomActeur.setText("");
+            textFieldNomActeur.setText("");
+            textFieldTelephoneActeur.setText("");
+            textFieldEmailActeur.setText("");
+            textFieldNaissanceActeur.setText("");
+            comboBoxPosteActeur.setPromptText("Poste");
+            comboBoxPosteActeur.setValue(null);
 
-        EnumPoste posteEnum = EnumPoste.fromText(poste);
+            EnumPoste posteEnum = EnumPoste.fromText(poste);
 
-        if (numLicence != null) {
-            
-            acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance, numLicence));
-        }else {
-            acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance));
+            if (numLicence != null) {
+
+                acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance, numLicence));
+            }else {
+                acteursCrees.add(new Acteur(nom, prenom, numetel, mail, posteEnum, dateDeNaissance));
+            }
+            hboxCreerButton.getChildren().remove(0);
         }
     }
 
@@ -755,7 +775,7 @@ public class Controleur implements Initializable {
         stage.close();
     }
 
-    public static boolean isValidEmail(String email){
+    private static boolean isValidEmail(String email){
             final String EMAIL_PATTERN = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
             final Pattern pattern = Pattern.compile(EMAIL_PATTERN);
 
@@ -969,7 +989,6 @@ public class Controleur implements Initializable {
                 for (javafx.scene.Node child : gridpaneSource.getChildren()) {
                     if (child instanceof Label) {
                         Label label = (Label) child;
-                        System.out.println(label.getText());
                         String text = label.getText();
                         if (isValidEmail(text)) {
                             mail = text;
@@ -1004,78 +1023,102 @@ public class Controleur implements Initializable {
                 });
             }
         }
+
+        if (hboxCreerButton.getChildren().size() == 3) {
+            hboxCreerButton.getChildren().remove(0);
+        }
     }
 
     public void onEnregistrerActeurButton(ActionEvent event, UUID idActeur) throws IOException {
-        for (int i = 0; i < acteursCrees.size(); i++) {
-            if (acteursCrees.get(i).getIdActeur().compareTo(idActeur) == 0) {
+        if (textFieldNomActeur.getText().isEmpty() | textFieldPrenomActeur.getText().isEmpty() | textFieldTelephoneActeur.getText().isEmpty()
+                | textFieldEmailActeur.getText().isEmpty() | textFieldNaissanceActeur.getText().isEmpty() | comboBoxPosteActeur.getValue() == null ||
+                (((comboBoxPosteActeur.getValue().equals(EnumPoste.Pilote.getText()) | comboBoxPosteActeur.getValue().equals(EnumPoste.Copilote.getText())) && textFieldNumLicenceActeur.getText().isEmpty()))) {
+            if (hboxCreerButton.getChildren().size() < 3) {
+                Label erreur = new Label("Erreur, un champ est vide !");
+                erreur.setStyle("-fx-text-fill: red;");
+                hboxCreerButton.getChildren().add(0,erreur);
+            }
+        }else if (! isValidEmail(textFieldEmailActeur.getText())) {
+            Label erreur = new Label("Erreur,le mail doit contenir un @ !");
+            erreur.setStyle("-fx-text-fill: red;");
+            if (hboxCreerButton.getChildren().size() == 3) {
+                hboxCreerButton.getChildren().remove(0);
+            }
+            hboxCreerButton.getChildren().add(0,erreur);
 
-                for (javafx.scene.Node node : vboxHistoriqueActeur.getChildren()) {
-                    if (node instanceof GridPane) {
-                        GridPane gridPane = (GridPane) node;
-                        boolean found = false;
-        
-                        // Vérifier si l'un des labels contient le texte recherché
-                        for (javafx.scene.Node child : gridPane.getChildren()) {
-                            if (child instanceof Label) {
-                                Label label = (Label) child;
-                                if (label.getText().equals(acteursCrees.get(i).getAdresseMail())) {
-                                    found = true;
-                                    break;
-                                }
-                            }
-                        }
-        
-                        // Si le texte est trouvé, modifier tous les labels de ce GridPane
-                        if (found) {
-                            ArrayList<String> labelAMettre = new ArrayList<>();
-                            labelAMettre.add(textFieldNomActeur.getText());
-                            labelAMettre.add(textFieldPrenomActeur.getText());
-                            labelAMettre.add(comboBoxPosteActeur.getValue());
-                            labelAMettre.add(textFieldEmailActeur.getText());
+        }else {
 
-                            int j = 0;
 
+            for (int i = 0; i < acteursCrees.size(); i++) {
+                if (acteursCrees.get(i).getIdActeur().compareTo(idActeur) == 0) {
+
+                    for (javafx.scene.Node node : vboxHistoriqueActeur.getChildren()) {
+                        if (node instanceof GridPane) {
+                            GridPane gridPane = (GridPane) node;
+                            boolean found = false;
+
+                            // Vérifier si l'un des labels contient le texte recherché
                             for (javafx.scene.Node child : gridPane.getChildren()) {
                                 if (child instanceof Label) {
                                     Label label = (Label) child;
-                                    label.setText(labelAMettre.get(j));
+                                    if (label.getText().equals(acteursCrees.get(i).getAdresseMail())) {
+                                        found = true;
+                                        break;
+                                    }
                                 }
-                                j++;
+                            }
+
+                            // Si le texte est trouvé, modifier tous les labels de ce GridPane
+                            if (found) {
+                                ArrayList<String> labelAMettre = new ArrayList<>();
+                                labelAMettre.add(textFieldNomActeur.getText());
+                                labelAMettre.add(textFieldPrenomActeur.getText());
+                                labelAMettre.add(comboBoxPosteActeur.getValue());
+                                labelAMettre.add(textFieldEmailActeur.getText());
+
+                                int j = 0;
+
+                                for (javafx.scene.Node child : gridPane.getChildren()) {
+                                    if (child instanceof Label) {
+                                        Label label = (Label) child;
+                                        label.setText(labelAMettre.get(j));
+                                    }
+                                    j++;
+                                }
                             }
                         }
                     }
-                }
 
-                acteursCrees.get(i).setNom(capitalizeFirstLetter(textFieldNomActeur.getText()));
-                acteursCrees.get(i).setPrenom(capitalizeFirstLetter(textFieldPrenomActeur.getText()));
-                acteursCrees.get(i).setNumTelephone(Integer.parseInt(textFieldTelephoneActeur.getText()));
-                acteursCrees.get(i).setAdresseMail(textFieldEmailActeur.getText().toLowerCase());
-                acteursCrees.get(i).setDateNaissance(parseDate(textFieldNaissanceActeur.getText()));
-                acteursCrees.get(i).setPoste(EnumPoste.fromText(comboBoxPosteActeur.getValue()));
+                    acteursCrees.get(i).setNom(capitalizeFirstLetter(textFieldNomActeur.getText()));
+                    acteursCrees.get(i).setPrenom(capitalizeFirstLetter(textFieldPrenomActeur.getText()));
+                    acteursCrees.get(i).setNumTelephone(Integer.parseInt(textFieldTelephoneActeur.getText()));
+                    acteursCrees.get(i).setAdresseMail(textFieldEmailActeur.getText().toLowerCase());
+                    acteursCrees.get(i).setDateNaissance(parseDate(textFieldNaissanceActeur.getText()));
+                    acteursCrees.get(i).setPoste(EnumPoste.fromText(comboBoxPosteActeur.getValue()));
 
-                
-                
 
-                if (EnumPoste.fromText(comboBoxPosteActeur.getValue()) == EnumPoste.Pilote
-                        | EnumPoste.fromText(comboBoxPosteActeur.getValue()) == EnumPoste.Copilote) {
-                    acteursCrees.get(i).setNumLicence(EnumPoste.fromText(comboBoxPosteActeur.getValue()),
-                            Long.valueOf(textFieldNumLicenceActeur.getText()));
+                    if (EnumPoste.fromText(comboBoxPosteActeur.getValue()) == EnumPoste.Pilote
+                            | EnumPoste.fromText(comboBoxPosteActeur.getValue()) == EnumPoste.Copilote) {
+                        acteursCrees.get(i).setNumLicence(EnumPoste.fromText(comboBoxPosteActeur.getValue()),
+                                Long.valueOf(textFieldNumLicenceActeur.getText()));
+                    }
                 }
             }
+            if (hboxCreerButton.getChildren().size() == 3) {
+                hboxCreerButton.getChildren().remove(0);
+            }
+            btnEnregistrerActeur.setDisable(true);
+            btnCreerActeur.setDisable(false);
+
+            textFieldNumLicenceActeur.setText("");
+            textFieldPrenomActeur.setText("");
+            textFieldNomActeur.setText("");
+            textFieldTelephoneActeur.setText("");
+            textFieldEmailActeur.setText("");
+            textFieldNaissanceActeur.setText("");
+            comboBoxPosteActeur.setPromptText("Poste");
+            comboBoxPosteActeur.setValue(null);
         }
-
-        btnEnregistrerActeur.setDisable(true);
-        btnCreerActeur.setDisable(false);
-
-        textFieldNumLicenceActeur.setText("");
-        textFieldPrenomActeur.setText("");
-        textFieldNomActeur.setText("");
-        textFieldTelephoneActeur.setText("");
-        textFieldEmailActeur.setText("");
-        textFieldNaissanceActeur.setText("");
-        comboBoxPosteActeur.setPromptText("Poste");
-        comboBoxPosteActeur.setValue(null);
     }
 
     public void saisirUtilisateur() {
