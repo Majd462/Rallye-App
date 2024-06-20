@@ -520,7 +520,7 @@ public class Controleur implements Initializable {
     @FXML
     public void onAddActeurEcurieButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutActeurEcurie.fxml", Fr.CHOIX_ACTEUR.getText());
-        peuplerComboboxAvecActeurs(comboBoxSelectionActeurEcurie, acteursCrees);
+        peuplerComboboxAvecActeursEcurie(comboBoxSelectionActeurEcurie, acteursCrees);
     }
 
     @FXML
@@ -538,7 +538,7 @@ public class Controleur implements Initializable {
     @FXML
     public void onAddActeurSpecialeButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutActeurSpeciale.fxml", "Choix d'un acteur");
-        peuplerComboboxAvecActeurs(comboboxSelectionnerActeurSpeciale, acteursCrees);
+        peuplerComboboxAvecActeursSpeciale(comboboxSelectionnerActeurSpeciale, acteursCrees);
     }
 
     @FXML
@@ -961,10 +961,21 @@ public class Controleur implements Initializable {
         fenetre.show();
     }
 
-    private void peuplerComboboxAvecActeurs(ComboBox<String> comboBox, List<Acteur> acteurs) {
+    private void peuplerComboboxAvecActeursEcurie(ComboBox<String> comboBox, List<Acteur> acteurs) {
         comboBox.getItems().clear();
         for (Acteur acteur : acteurs) {
-            comboBox.getItems().add(acteur.getNom() + " " + acteur.getPrenom() + " " + acteur.getPoste().getText() + " id : " + acteur.getIdActeur());
+            if (acteur.getPoste() == EnumPoste.Personnel_Soignant || acteur.getPoste() == EnumPoste.Mecanicien) {
+                comboBox.getItems().add(acteur.getNom() + " " + acteur.getPrenom() + " " + acteur.getPoste().getText() + " id : " + acteur.getIdActeur());
+            }
+        }
+    }
+
+    private void peuplerComboboxAvecActeursSpeciale(ComboBox<String> comboBox, List<Acteur> acteurs) {
+        comboBox.getItems().clear();
+        for (Acteur acteur : acteurs) {
+            if (acteur.getPoste() == EnumPoste.Securite || acteur.getPoste() == EnumPoste.Commissaire_de_Course) {
+                comboBox.getItems().add(acteur.getNom() + " " + acteur.getPrenom() + " " + acteur.getPoste().getText() + " id : " + acteur.getIdActeur());
+            }
         }
     }
 
