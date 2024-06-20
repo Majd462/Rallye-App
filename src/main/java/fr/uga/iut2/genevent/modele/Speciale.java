@@ -52,11 +52,13 @@ public class Speciale {
         setLieuDepart(lieuDepart);
         setLieuArrive(lieuArrive);
         setTypeSurface(typeSurface);
+        //Ajout ecuries
         this.ecuries = new HashSet<>();
-        this.acteurs = new HashSet<>();
         for (Ecurie ecurie : ecuries) {
             addEcurie(ecurie);
         }
+        //Ajout acteurs
+        this.acteurs = new HashSet<>();
         for (Acteur acteur : acteurs) {
             addActeur(acteur);
         }

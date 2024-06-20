@@ -1,9 +1,15 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
+import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
+import fr.uga.iut2.genevent.modele.Exception.*;
+import org.apache.commons.beanutils.LazyDynaClass;
 import org.junit.Test;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -183,5 +189,65 @@ public class ActeurTest {
         // Test avec une date de naissance null
         utilisateur.setDateNaissance(null);
         assertNull(utilisateur.getDateNaissance());
+    }
+
+    @Test
+    public void testEcurieSpeciale() throws NbChevauxErreurException, NbCylindreException, PoidsVideException, CylindreeErreurException, CoupleErreurException, AucunActeursDansEcurie, AucuneVoituresDansEcurie {
+        HashSet<Speciale> speciales = new HashSet<>();
+        String nom = "Speciale 1";
+        LocalTime heureDebut = LocalTime.of(8, 30);
+        int distance = 500;
+        int denivele = 2000;
+        String lieuDepart = "Paris";
+        String lieuArrive = "Lyon";
+        HashSet<Ecurie> ecuries = new HashSet<>();
+        HashSet<Voiture> voitures = new HashSet<>();
+        HashSet<Acteur> acteurs = new HashSet<>();
+        EnumTypeSurface typeSurface = EnumTypeSurface.Asphalte;
+
+
+
+        Acteur utilisateur = new Acteur(
+                "Loeb",
+                "Sebastien",
+                123456789,
+                "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
+                LocalDate.of(1974, 2, 26)
+        );
+
+        Acteur utilisateur1 = new Acteur(
+                "Loeb",
+                "Paul",
+                123456789,
+                "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
+                LocalDate.of(1974, 2, 26)
+        );
+
+        acteurs.add(utilisateur);
+
+        voitures.add(new Voiture("test",
+                1,
+                EnumMotricite.AWD,
+                1500,
+                EnumRefroidissement.Air,
+                2.0f,
+                150,
+                4,
+                true,
+                300
+        ));
+
+        Ecurie ecurie = new Ecurie(
+                "test",
+                voitures,
+                acteurs
+        );
+
+
+        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
+
+
     }
 }

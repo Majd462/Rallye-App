@@ -243,7 +243,18 @@ public class Acteur {
 
 
     public boolean setEcurie(Ecurie ecurie) {
+
+        if (this.ecurie != null) {
+            Ecurie ancienneEcurie = this.ecurie;
+            this.ecurie = null;  // Retirer cet acteur de l'ancienne écurie
+            ancienneEcurie.enleveActeur(this);
+        }
+
         this.ecurie = ecurie;
+
+        if (ecurie != null && !ecurie.getActeurs().contains(this)) {
+            ecurie.addActeur(this);  // Établir la relation bidirectionnelle
+        }
         return true;
     }
 
@@ -276,9 +287,7 @@ public class Acteur {
      * @param speciale La spéciale à ajouter.
      */
     public boolean addSpeciale(Speciale speciale) {
-        if (this.ecurie != null) {
-            throw new IllegalArgumentException("Un Acteur ne peut pas appartenir à une Ecurie et à des Speciales en même temps.");
-        }
+
         if (!speciales.contains(speciale)) {
             speciales.add(speciale);
             if (!speciale.getActeurs().contains(this)) {
@@ -303,39 +312,6 @@ public class Acteur {
     }
 
 
-
-    public void passerDeEcurieAPlusieursSpeciales(HashSet<Speciale> nouvellesSpeciales) {
-        // S'assurer que l'acteur est actuellement dans une écurie
-        if (this.ecurie == null) {
-            throw new IllegalStateException("L'acteur n'appartient à aucune écurie.");
-        }
-
-        // Supprimer l'acteur de l'écurie
-        Ecurie ancienneEcurie = this.ecurie;
-        this.ecurie = null;
-        ancienneEcurie.enleveActeur(this);
-
-        // Ajouter l'acteur à chacune des nouvelles Speciales
-        for (Speciale speciale : nouvellesSpeciales) {
-            this.addSpeciale(speciale);
-        }
-    }
-
-    public void passerDeSpecialesAEcurie(Ecurie nouvelleEcurie) {
-        // S'assurer que l'acteur est actuellement associé à des Speciales
-        if (this.speciales.isEmpty()) {
-            throw new IllegalArgumentException("L'acteur n'est associé à aucune Speciale.");
-        }
-
-        // Supprimer l'acteur de toutes les Speciales
-        HashSet<Speciale> specialesASupprimer = new HashSet<>(this.speciales);
-        for (Speciale speciale : specialesASupprimer) {
-            this.enleveSpeciale(speciale);
-        }
-
-        // Ajouter l'acteur à la nouvelle Ecurie
-        this.setEcurie(nouvelleEcurie);
-    }
 
     public boolean setVoiture(Voiture voiture) {
         if ((voiture == null || voiture.getEcurie() != this.ecurie)) {

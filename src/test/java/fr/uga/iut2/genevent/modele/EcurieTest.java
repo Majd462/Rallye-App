@@ -199,14 +199,18 @@ public class EcurieTest {
                 LocalDate.of(1974, 2, 26)
         ));
 
-        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
-
-
         Ecurie ecurie = new Ecurie(
                 "test",
                 voitures,
                 acteurs
         );
+
+        ecuries.add(ecurie);
+
+        speciales.add(new Speciale(nom, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs));
+
+
+
 
         Acteur acteur = new Acteur(
                 "Loeb",
@@ -224,6 +228,7 @@ public class EcurieTest {
         // Test enleveActeur
         assertTrue(ecurie.enleveActeur(acteur));
         assertFalse(ecurie.getActeurs().contains(acteur));
+
     }
 
     @Test
