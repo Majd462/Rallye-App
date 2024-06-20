@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
+import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import org.junit.Test;
 
@@ -19,8 +20,10 @@ public class VoitureTest {
         for (int i = 0; i < 10000; i++) {
             // On crée une boucle de 10 millions d'itérations qui crée un nouvel objet Voiture et s'assure que l'uid de la nouvelle voiture n'existe pas
             Voiture voiture = new Voiture("test",
+                    1,
                     EnumMotricite.AWD,
                     1500,
+                    EnumRefroidissement.Air,
                     2.0f,
                     150,
                     4,
@@ -37,8 +40,10 @@ public class VoitureTest {
     public void testSetNom() throws NbChevauxErreurException, NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException {
         // Création d'une nouvelle instance de Voiture
         Voiture voiture = new Voiture("test",
+                1,
                 EnumMotricite.AWD,
                 1500,
+                EnumRefroidissement.Air,
                 2.0f,
                 150,
                 4,

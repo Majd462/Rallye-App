@@ -71,17 +71,21 @@ public class FicheTechniqueTest {
                 300
         );
 
-        // Test avec un poids positif
-        fiche.setPoidsVide(100);
-        assertEquals(100, fiche.getPoidsVide());
+        // Test avec une valeur valide
+        fiche.setPoidsVide(1000);
+        assertEquals(1000, fiche.getPoidsVide());
 
-        // Test avec un poids null
-        fiche.setPoidsVide(0);
-        assertEquals(0, fiche.getPoidsVide());
+        // Test avec une valeur inférieure à la limite
+        Exception exception = assertThrows(PoidsVideException.class, () -> {
+            fiche.setPoidsVide(200);
+        });
 
-        // Test avec un poids négatif
-        fiche.setPoidsVide(-100);
-        assertEquals(0, fiche.getPoidsVide());
+        // Test avec une valeur supérieure à la limite
+        exception = assertThrows(PoidsVideException.class, () -> {
+            fiche.setPoidsVide(6000);
+        });
+
+
     }
 
     @Test

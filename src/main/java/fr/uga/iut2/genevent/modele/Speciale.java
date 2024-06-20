@@ -22,8 +22,8 @@ public class Speciale {
     private String lieuDepart;
     private String lieuArrive;
     private EnumTypeSurface typeSurface;
-    private HashSet<Ecurie> ecuries;
-    private HashSet<Acteur> acteurs;
+    private HashSet<Ecurie> ecuries = new HashSet<>();
+    private HashSet<Acteur> acteurs = new HashSet<>();
 
     /**
      * Constructeur de la classe Speciale.
