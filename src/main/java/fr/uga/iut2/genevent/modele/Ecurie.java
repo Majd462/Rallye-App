@@ -3,11 +3,12 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.AucunActeursDansEcurie;
 import fr.uga.iut2.genevent.modele.Exception.AucuneVoituresDansEcurie;
 
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.UUID;
 
-public class Ecurie {
+public class Ecurie implements Serializable {
 
     private UUID idEcurie;
 
@@ -56,13 +57,7 @@ public class Ecurie {
     }
 
 
-    public void addActeur(Acteur acteur) {
-        acteurs.add(acteur);
-    }
 
-    public void addVoiture(Voiture voiture) {
-        voitures.add(voiture);
-    }
 
     public HashSet<Speciale> getSpeciales() {
         return new HashSet<>(speciales);
@@ -77,8 +72,9 @@ public class Ecurie {
     }
 
 
-    void setIdEcurie() {
+    boolean setIdEcurie() {
         this.idEcurie = UUID.randomUUID();
+        return true;
     }
 
     public boolean setNom(String nom) {

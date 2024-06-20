@@ -4,12 +4,13 @@ import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Exception.*;
 
+import java.io.Serializable;
 import java.util.UUID;
 
 /**
  * Classe représentant une fiche technique de voiture.
  */
-public class FicheTechnique {
+public class FicheTechnique implements Serializable {
 
     private UUID idFicheTechnique;
     private EnumMotricite motricite;

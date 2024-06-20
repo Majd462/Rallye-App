@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.HashSet;
@@ -10,7 +11,7 @@ import java.util.UUID;
 /**
  * Classe représentant un acteur.
  */
-public class Acteur {
+public class Acteur implements Serializable {
 
     // Déclaration des variables primitives
     private UUID idActeur;
@@ -20,11 +21,10 @@ public class Acteur {
     private String adresseMail;
     private Long numLicence; //dans le cas ou l'acteur est un pilote ou un copilote
     private boolean isUpdating = false; // Flag pour suivre les mises à jour
-
+    private LocalDate dateNaissance;
 
     // Déclaration d'objet
     private Voiture voiture;
-    private LocalDate dateNaissance;
     private HashSet<Speciale> speciales = new HashSet<>();
     private Ecurie ecurie;
     private EnumPoste poste;
@@ -253,7 +253,7 @@ public class Acteur {
         this.ecurie = ecurie;
 
         if (ecurie != null && !ecurie.getActeurs().contains(this)) {
-            ecurie.addActeur(this);  // Établir la relation bidirectionnelle
+            ecurie.ajoutActeur(this);  // Établir la relation bidirectionnelle
         }
         return true;
     }
@@ -273,12 +273,14 @@ public class Acteur {
      * @param numLicence
      * @param poste
      */
-    public void setNumLicence(EnumPoste poste, Long numLicence) {
+    public boolean setNumLicence(EnumPoste poste, Long numLicence) {
         if (poste == EnumPoste.Pilote | poste == EnumPoste.Copilote) {
             this.numLicence = numLicence;
         }else {
             this.numLicence = null;
+            return false;
         }
+        return true;
     }
 
     /**

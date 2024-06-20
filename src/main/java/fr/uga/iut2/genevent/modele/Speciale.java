@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
 
+import java.io.Serializable;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.UUID;
@@ -9,7 +10,7 @@ import java.util.UUID;
 /**
  * Classe représentant une spéciale dans une course.
  */
-public class Speciale {
+public class Speciale  implements Serializable {
 
     private UUID idSpeciale;
     private String nom;

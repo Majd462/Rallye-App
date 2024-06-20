@@ -3,6 +3,7 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 
+import java.io.Serializable;
 import java.util.HashSet;
 
 import java.util.UUID;
@@ -12,7 +13,7 @@ import java.util.UUID;
  * Classe Voiture représentant une voiture dans le modèle.
  * Chaque voiture a un identifiant unique, un nom, une fiche technique et peut appartenir à une écurie.
  */
-public class Voiture {
+public class Voiture  implements Serializable {
     private UUID idVoiture;
 
     private String nom;
@@ -43,29 +44,17 @@ public class Voiture {
 
 
 
-    /**
-     * Permet d'enregistrer une liste d'acteurs de la voiture (pilote et copilote)
-     * @param acteurs
-     */
-    public void setActeurs(HashSet<Acteur> acteurs) {
-        this.acteurs = acteurs;
-    }
+
 
     /**
      * Permet de retourner la liste des acteurs de la voiture (pilote et copilote)
      * @return
      */
     public HashSet<Acteur> getActeurs() {
-        return acteurs;
+        return new HashSet<>(acteurs);
     }
 
-    /**
-     * Permet de renseigner le numéro de la voiture
-     * @param numVoiture
-     */
-    public void setNumVoiture(int numVoiture) {
-        this.numVoiture = numVoiture;
-    }
+
 
     /**
      * Permet d'obtenir le num de la voiture
@@ -120,8 +109,18 @@ public class Voiture {
     /**
      * Définit l'identifiant de la voiture.
      */
-    public void setIdVoiture() {
+    private boolean setIdVoiture() {
         this.idVoiture = UUID.randomUUID();
+        return true;
+    }
+
+    /**
+     * Permet de renseigner le numéro de la voiture
+     * @param numVoiture
+     */
+    public boolean setNumVoiture(int numVoiture) {
+        this.numVoiture = numVoiture;
+        return true;
     }
 
 
@@ -144,18 +143,18 @@ public class Voiture {
             return false;
         }
 
-        // Prevent circular updates
+        // Empeche bouclie infinie
         if (!isUpdating) {
             isUpdating = true;
 
-            // Remove from current stable if exists
+            // Enleve de ecurie actuelle si existe
             if (ecurie != null) {
                 Ecurie ancienneEcurie = ecurie;
                 ecurie = null;
                 ancienneEcurie.enleveVoiture(this);
             }
 
-            // Add to new stable if exists
+            // Ajoute a nouvelle ecurie si existe
             ecurie = nouvelleEcurie;
             if (ecurie != null) {
                 ecurie.ajoutVoiture(this);
