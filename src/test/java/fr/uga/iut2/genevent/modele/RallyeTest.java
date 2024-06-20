@@ -123,9 +123,11 @@ public class RallyeTest {
         HashSet<Acteur> acteurs = new HashSet<>();
 
         Speciale speciale = new Speciale(nomSpeciale, heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs);
+        Speciale speciale1 = new Speciale(nomSpeciale+"1", heureDebut, distance, denivele, lieuDepart, lieuArrive, typeSurface, ecuries, acteurs);
 
 
         rallye.ajouteSpeciale(speciale);
+        rallye.ajouteSpeciale(speciale1);
 
         // Action
         boolean result = rallye.enleveSpeciale(speciale);
@@ -133,5 +135,10 @@ public class RallyeTest {
         // Vérification
         assertTrue("La méthode doit renvoyer true lorsqu'une speciale valide est fournie", result);
         assertFalse("La speciale doit être correctement supprimée", rallye.getSpeciales().contains(speciale));
+
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
+            rallye.enleveSpeciale(speciale1);
+        });
+
     }
 }
