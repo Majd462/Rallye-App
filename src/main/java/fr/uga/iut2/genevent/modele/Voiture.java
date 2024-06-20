@@ -136,28 +136,29 @@ public class Voiture {
         }
     }
 
-    public boolean setEcurie(Ecurie newEcurie)  {
-        if (this.ecurie == newEcurie) {
-            return false; // Pas de changement si la nouvelle écurie est la même que l'ancienne
+    public boolean setEcurie(Ecurie nouvelleEcurie) {
+        if (ecurie == nouvelleEcurie)  {
+            return false;
         }
 
-        // Marque cette voiture comme étant en cours de mise à jour
-        this.isUpdating = true;
-        try {
-            Ecurie oldEcurie = this.ecurie;
-            this.ecurie = newEcurie;
+        // Prevent circular updates
+        if (!isUpdating) {
+            isUpdating = true;
 
-            // Mettre à jour l'ancienne écurie, si elle existe, pour retirer cette voiture
-            if (oldEcurie != null) {
-                oldEcurie.enleveVoiture(this);
+            // Remove from current stable if exists
+            if (ecurie != null) {
+                Ecurie ancienneEcurie = ecurie;
+                ecurie = null;
+                ancienneEcurie.enleveVoiture(this);
             }
 
-            // Mettre à jour la nouvelle écurie pour ajouter cette voiture
-            if (newEcurie != null) {
-                newEcurie.ajoutVoiture(this);
+            // Add to new stable if exists
+            ecurie = nouvelleEcurie;
+            if (ecurie != null) {
+                ecurie.ajoutVoiture(this);
             }
-        } finally {
-            this.isUpdating = false; // Terminer la mise à jour
+
+            isUpdating = false;
         }
         return true;
     }

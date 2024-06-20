@@ -223,5 +223,90 @@ public class EcurieTest {
         assertTrue(ecurie.enleveActeur(acteur));
         assertFalse(ecurie.getActeurs().contains(acteur));
     }
+
+    @Test
+    public void ajoutVoiture() throws NbChevauxErreurException, NbCylindreException, PoidsVideException, CylindreeErreurException, CoupleErreurException, AucunActeursDansEcurie, AucuneVoituresDansEcurie {
+        //Initialisation des objets et des dépendences
+        HashSet<Voiture> voitures = new HashSet<>();
+        HashSet<Acteur> acteurs = new HashSet<>();
+
+
+        Voiture voiture1 = new Voiture("test",
+                1,
+                EnumMotricite.AWD,
+                1500,
+                EnumRefroidissement.Air,
+                2.0f,
+                150,
+                4,
+                true,
+                300
+        );
+
+        Voiture voiture2 = new Voiture("test",
+                2,
+                EnumMotricite.AWD,
+                1500,
+                EnumRefroidissement.Air,
+                2.0f,
+                150,
+                4,
+                true,
+                300
+        );
+
+
+        voitures.add(voiture1);
+
+        acteurs.add(new Acteur(
+                "Loeb",
+                "Sebastien",
+                799999999,
+                "seb.loeb@gmail.com",
+                EnumPoste.Copilote,
+                LocalDate.of(1974, 2, 26)
+        ));
+
+
+        Ecurie ecurie1 = new Ecurie(
+                "test1",
+                voitures,
+                acteurs
+        );
+
+        //Test si voiture1 est contenu dans ecurie2
+        assertTrue(ecurie1.getVoitures().contains(voiture1));
+        assertEquals(ecurie1, voiture1.getEcurie());
+
+        ecurie1.ajoutVoiture(voiture2);
+
+        //Test quand passage à une autre écurié.
+        Ecurie ecurie2 = new Ecurie("test2", voitures, acteurs);
+
+        assertTrue(ecurie2.getVoitures().contains(voiture1));
+
+        assertFalse(ecurie2.getVoitures().contains(voiture2));
+
+        assertFalse(ecurie1.getVoitures().contains(voiture1));
+
+
+        Exception exception = assertThrows(IllegalStateException.class, () -> {
+            new Ecurie(
+                    "test2",
+                    voitures,
+                    acteurs
+            );
+        });
+
+
+
+
+
+
+
+
+
+
+    }
 }
 
