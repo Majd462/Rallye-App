@@ -14,14 +14,17 @@ import java.util.UUID;
  */
 public class Voiture {
     private UUID idVoiture;
+
     private String nom;
 
     private FicheTechnique ficheTechnique;
+
     private Ecurie ecurie;
 
     private int numVoiture;
 
     private HashSet<Acteur> acteurs =new HashSet<>();
+
     private boolean isUpdating = false; // Flag pour suivre les mises à jour
 
 
@@ -182,16 +185,41 @@ public class Voiture {
      * @param acteur
      */
 
-    public void addActeur(Acteur acteur) {
-        this.acteurs.add(acteur);
+    public boolean addActeur(Acteur acteur) {
+        if (acteur.getEcurie() != this.ecurie ) {
+            return false; // Les objets doivent appartenir à la même écurie
+        }
+        if ((acteur.getPoste() != EnumPoste.Pilote) & (acteur.getPoste() != EnumPoste.Copilote)) {
+            throw new IllegalArgumentException("Une voiture ne peut avoir que des pilotes ou copilotes");
+        }
+
+        if (acteurs.contains(acteur)) {
+            return false; // L'acteur est déjà dans la liste
+        }
+
+        acteurs.add(acteur);
+        acteur.setVoiture(this);
+        return true;
     }
+
 
     /**
      * Permet de supprimer un acteur de la liste d'acteurs
      * @param acteur
      */
-    public void removeActeur(Acteur acteur) {
-        this.acteurs.remove(acteur);
+    public boolean enleveActeur(Acteur acteur) {
+        if (!acteurs.contains(acteur)) {
+            return false; // L'acteur n'est pas dans la liste
+        }
+
+        // Vérifie qu'il reste au moins un acteur
+        if (acteurs.size() <= 1) {
+            throw new IllegalStateException("Voiture doit avoir au moins un acteur");
+        }
+
+        acteurs.remove(acteur);
+        acteur.setVoiture(null); // Dissocie l'acteur de cette voiture
+        return true;
     }
 
 

@@ -103,6 +103,7 @@ public class Ecurie {
             }
 
             voitures.add(voiture);
+            if (voiture.setEcurie(this))
             voiture.setEcurie(this);
 
             isUpdating = false;
