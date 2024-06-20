@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
 
 <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.Controleur">
   <tabs>
@@ -753,7 +764,9 @@
                                    <Font size="18.0" />
                                 </font>
                              </Button>
+
                              <Button fx:id="btnCreerVoiture" mnemonicParsing="false" onAction="#onCreerVoitureButton" text="Créer">
+
                                 <font>
                                    <Font size="18.0" />
                                 </font>
@@ -797,7 +810,7 @@
                           <columnConstraints>
                               <ColumnConstraints hgrow="SOMETIMES" maxWidth="120.0" minWidth="10.0" />
                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                             <ColumnConstraints hgrow="SOMETIMES" />
                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" />
                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                           </columnConstraints>
@@ -842,7 +855,7 @@
                                  <font>
                                     <Font size="18.0" />
                                  </font></Label>
-                              <Label text="DDN : " GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                              <Label text="Date de Naissance : " GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                                  <font>
                                     <Font size="18.0" />
                                  </font></Label>
@@ -872,7 +885,7 @@
                        </GridPane>
                        <HBox alignment="BOTTOM_RIGHT" maxHeight="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
                           <children>
-                             <Button fx:id="btnEnregistrerActeur" mnemonicParsing="false" text="Enregistrer">
+                             <Button fx:id="btnEnregistrerActeur" disable="true" mnemonicParsing="false" text="Enregistrer">
                                 <font>
                                    <Font size="18.0" />
                                 </font>
