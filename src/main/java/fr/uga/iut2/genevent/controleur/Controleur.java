@@ -352,7 +352,86 @@ public class Controleur implements Initializable {
 
         fenetre.setScene(scene);
         fenetre.show();
+
+        // Initialiser la combobox avec les acteurs appropriés
+        for (int i = 0; i < acteursCrees.size(); i++) {
+            comboBoxSelectionActeurEcurie.getItems().addAll(acteursCrees.get(i).getNom() + " " + acteursCrees.get(i).getPrenom() + " id : " + acteursCrees.get(i).getIdActeur());
+        }
     }
+
+
+    @FXML
+    public void onAjoutActeurEcurie() {
+        String valeurCombobox = comboBoxSelectionActeurEcurie.getValue();
+        UUID idActeur = extractUUID(valeurCombobox);
+
+        GridPane acteurElement = new GridPane();
+
+        // Ajouter des contraintes de colonnes
+        ColumnConstraints col1 = new ColumnConstraints();
+        col1.setPercentWidth(50); // Première colonne avec 50% de la largeur disponible
+        ColumnConstraints col2 = new ColumnConstraints();
+        col2.setPercentWidth(50); // Deuxième colonne avec 50% de la largeur disponible
+
+        acteurElement.getColumnConstraints().addAll(col1, col2);
+
+        acteurElement.setAlignment(Pos.TOP_CENTER);
+        acteurElement.setStyle("-fx-border-color: black;");
+        acteurElement.getStyleClass().add("historiqueElement");
+        acteurElement.setPadding(new Insets(5));
+
+        Acteur acteurAAjouter = null;
+
+        for (Acteur acteur : acteursCrees) {
+            if (acteur.getIdActeur().compareTo(idActeur) == 0) {
+                acteurAAjouter = acteur;
+                break;
+            }
+        }
+
+        if (acteurAAjouter != null) {
+            acteursCrees.add(acteurAAjouter); // Ajouter l'acteur à la liste des acteurs de l'écurie
+
+            Label labelNom = new Label(acteurAAjouter.getNom());
+            labelNom.setAlignment(Pos.CENTER);
+            labelNom.setPadding(new Insets(5));
+
+            Label labelPrenom = new Label(acteurAAjouter.getPrenom());
+            labelPrenom.setAlignment(Pos.CENTER);
+            labelPrenom.setPadding(new Insets(5));
+
+            Label labelPoste = new Label("Membre");
+            labelPoste.setAlignment(Pos.CENTER);
+            labelPoste.setPadding(new Insets(5));
+
+            Label labelEmail = new Label(acteurAAjouter.getAdresseMail());
+            labelEmail.setAlignment(Pos.CENTER);
+            labelEmail.setPadding(new Insets(5));
+
+            acteurElement.setHalignment(labelNom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelPrenom, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelPoste, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+            acteurElement.setHalignment(labelEmail, HPos.CENTER); // Centrer horizontalement le Label dans la cellule
+
+            acteurElement.setValignment(labelNom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelPrenom, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelPoste, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+            acteurElement.setValignment(labelEmail, javafx.geometry.VPos.CENTER); // Centrer verticalement le Label dans la cellule
+
+            acteurElement.add(labelNom, 0, 0); // Colonne 0, Ligne 0
+            acteurElement.add(labelPrenom, 0, 1); // Colonne 0, Ligne 1
+            acteurElement.add(labelPoste, 1, 0); // Colonne 1, Ligne 0
+            acteurElement.add(labelEmail, 1, 1); // Colonne 1, Ligne 1
+
+            ListeActeurEcurie.getChildren().add(acteurElement);
+        }
+
+        Stage stage = (Stage) btnAjoutActeurEcurie.getScene().getWindow();
+        stage.close();
+    }
+
+
+
 
     @FXML
     public void onFicheTechniqueButton() throws IOException {
