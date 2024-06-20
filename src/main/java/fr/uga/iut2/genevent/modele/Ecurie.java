@@ -13,11 +13,14 @@ public class Ecurie {
 
     private String nom;
 
-    private HashSet<Speciale> speciales;
+    private HashSet<Speciale> speciales = new HashSet<>();
 
-    private HashSet<Acteur> acteurs;
+    private HashSet<Acteur> acteurs = new HashSet<>();
 
     private HashSet<Voiture> voitures = new HashSet<>();
+
+    // Flag pour suivre les mises à jour
+    private boolean isUpdating = false;
 
     public Ecurie(String nom, HashSet<Voiture> voitures, HashSet<Acteur> acteurs) throws AucuneVoituresDansEcurie, AucunActeursDansEcurie {
         setNom(nom);
@@ -36,7 +39,6 @@ public class Ecurie {
             throw new AucunActeursDansEcurie();
         }
 
-        this.acteurs = new HashSet<>(acteurs);
         for (Acteur acteur : acteurs) {
             ajoutActeur(acteur);
         }
@@ -80,39 +82,45 @@ public class Ecurie {
 
 
     public boolean ajoutVoiture(Voiture voiture)  {
-        if (voiture == null) {
-            throw new IllegalArgumentException("La voiture ne peut pas être null.");
+        if (voitures == null || acteurs.contains(voiture)) {
+            return false;
         }
 
-        if (!voitures.contains(voiture)) {
-            // Si la voiture est déjà dans une autre écurie
-            if (voiture.getEcurie() != null && voiture.getEcurie() != this) {
-                // Enlève la voiture de son ancienne écurie
+        // Prevent circular updates
+        if (!isUpdating) {
+            isUpdating = true;
+
+            // Vérifie si la voiture appartien à une autre écurie.
+            if (voiture.getEcurie() != null) {
                 voiture.getEcurie().enleveVoiture(voiture);
             }
 
-            // Ajoute la voiture à cette écurie
             voitures.add(voiture);
+            voiture.setEcurie(this);
 
-            // Met à jour l'écurie de la voiture
-            if (voiture.getEcurie() != this) {
-                voiture.setEcurie(this);
-            }
+            isUpdating = false;
         }
-        return (voitures.contains(voiture) && (voiture.getEcurie() == this));
+        return true;
     }
 
     public boolean enleveVoiture(Voiture voiture)  {
-        if (voitures.size() > 1 && voitures.remove(voiture)) {
-            // Désassocie la voiture de cette écurie
-            if (voiture.getEcurie() == this) {
-                voiture.setEcurie(null);
-            }
-        } else if (voitures.size() == 1) {
-            throw new IllegalStateException("L'écurie doit contenir au moins une voiture.");
+        if (voiture == null || !voitures.contains(voiture)) {
+            return false;
         }
 
+        // Prevent circular updates
+        if (!isUpdating) {
+            if (voitures.size() <= 1) {
+                throw new IllegalStateException("Ecurie doit avoir au moins un voiture");
+            }
 
+            isUpdating = true;
+
+            voitures.remove(voiture);
+            voiture.setEcurie(null);
+
+            isUpdating = false;
+        }
         return true;
     }
 
