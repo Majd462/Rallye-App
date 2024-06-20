@@ -244,7 +244,12 @@ public class Speciale {
      * @return true si l'acteur a été ajouté, false sinon.
      */
     public boolean addActeur(Acteur acteur) {
-        return acteurs.add(acteur);
+        if (!acteurs.contains(acteur)) {
+            acteurs.add(acteur);
+            acteur.addSpeciale(this);
+            return true;// Établir la relation bidirectionnelle
+        }
+        return false;
     }
 
     /**
@@ -279,7 +284,10 @@ public class Speciale {
      * @return true si l'acteur a été supprimé, false sinon.
      */
     public boolean enleveActeur (Acteur acteur){
-        return acteurs.remove(acteur);
+        if (acteurs.remove(acteur)) {
+            return acteur.enleveSpeciale(this);  // Rompre la relation bidirectionnelle
+        }
+        return false;
     }
 
     /**

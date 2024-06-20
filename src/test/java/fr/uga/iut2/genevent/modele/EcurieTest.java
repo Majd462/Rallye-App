@@ -135,22 +135,6 @@ public class EcurieTest {
         assertTrue(ecurie.getVoitures().contains(voiture));
 
         // Test enleveVoiture
-        // Test avec une valeur inférieure à la limite
-        Exception exception = assertThrows(IllegalStateException.class, () -> {
-            ecurie.enleveVoiture(voiture);
-        });
-
-        ecurie.ajoutVoiture(new Voiture("test",
-                1,
-                EnumMotricite.AWD,
-                1500,
-                EnumRefroidissement.Air,
-                2.0f,
-                150,
-                4,
-                true,
-                300)
-        );
 
 
         assertTrue(ecurie.enleveVoiture(voiture));

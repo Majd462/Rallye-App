@@ -133,13 +133,18 @@ public class Ecurie {
 
 
     public boolean ajoutActeur(Acteur acteur) {
-        acteur.setEcurie(this);
-        return acteurs.add(acteur);
+        if (!acteurs.contains(acteur)) {
+            acteurs.add(acteur);
+            return acteur.setEcurie(this);  // Établir la relation bidirectionnelle
+        }
+        return false;
     }
 
     public boolean enleveActeur(Acteur acteur) {
-        acteur.setEcurie(null);
-        return acteurs.remove(acteur);
+        if (acteurs.remove(acteur)) {
+            return acteur.setEcurie(null);  // Rompre la relation bidirectionnelle
+        }
+        return false;
     }
 
     public boolean ajoutSpeciale(Speciale speciale) {

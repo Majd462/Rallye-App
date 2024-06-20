@@ -22,7 +22,7 @@ public class Acteur {
 
     // Déclaration d'objet
     private LocalDate dateNaissance;
-    private HashSet<Speciale> speciales;
+    private HashSet<Speciale> speciales = new HashSet<>();
     private Ecurie ecurie;
     private EnumPoste poste;
 
@@ -234,8 +234,9 @@ public class Acteur {
     }
 
 
-    public void setEcurie(Ecurie ecurie) {
+    public boolean setEcurie(Ecurie ecurie) {
         this.ecurie = ecurie;
+        return true;
     }
 
     /**
@@ -266,8 +267,17 @@ public class Acteur {
      *
      * @param speciale La spéciale à ajouter.
      */
-    public void addSpeciale(Speciale speciale) {
-        this.speciales.add(speciale);
+    public boolean addSpeciale(Speciale speciale) {
+        if (this.ecurie != null) {
+            throw new IllegalArgumentException("Un Acteur ne peut pas appartenir à une Ecurie et à des Speciales en même temps.");
+        }
+        if (!speciales.contains(speciale)) {
+            speciales.add(speciale);
+            if (!speciale.getActeurs().contains(this)) {
+                return speciale.addActeur(this);  // Établir la relation bidirectionnelle
+            }
+        }
+        return false;
     }
 
     /**
@@ -275,7 +285,49 @@ public class Acteur {
      *
      * @param speciale La spéciale à enlever.
      */
-    public void enleveSpeciale(Speciale speciale) {
-        this.speciales.remove(speciale);
+    public boolean enleveSpeciale(Speciale speciale) {
+        if (speciales.remove(speciale)) {
+            if (speciale.getActeurs().contains(this)) {
+                return speciale.enleveActeur(this);  // Rompre la relation bidirectionnelle
+            }
+        }
+        return true;
     }
+
+
+
+    public void passerDeEcurieAPlusieursSpeciales(HashSet<Speciale> nouvellesSpeciales) {
+        // S'assurer que l'acteur est actuellement dans une écurie
+        if (this.ecurie == null) {
+            throw new IllegalStateException("L'acteur n'appartient à aucune écurie.");
+        }
+
+        // Supprimer l'acteur de l'écurie
+        Ecurie ancienneEcurie = this.ecurie;
+        this.ecurie = null;
+        ancienneEcurie.enleveActeur(this);
+
+        // Ajouter l'acteur à chacune des nouvelles Speciales
+        for (Speciale speciale : nouvellesSpeciales) {
+            this.addSpeciale(speciale);
+        }
+    }
+
+    public void passerDeSpecialesAEcurie(Ecurie nouvelleEcurie) {
+        // S'assurer que l'acteur est actuellement associé à des Speciales
+        if (this.speciales.isEmpty()) {
+            throw new IllegalStateException("L'acteur n'est associé à aucune Speciale.");
+        }
+
+        // Supprimer l'acteur de toutes les Speciales
+        HashSet<Speciale> specialesASupprimer = new HashSet<>(this.speciales);
+        for (Speciale speciale : specialesASupprimer) {
+            this.enleveSpeciale(speciale);
+        }
+
+        // Ajouter l'acteur à la nouvelle Ecurie
+        this.setEcurie(nouvelleEcurie);
+    }
+
+
 }
