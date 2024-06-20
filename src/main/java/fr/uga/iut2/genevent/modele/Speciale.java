@@ -2,8 +2,6 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
 
-import java.sql.Time;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.UUID;
@@ -51,6 +49,8 @@ public class Speciale {
         setLieuDepart(lieuDepart);
         setLieuArrive(lieuArrive);
         setTypeSurface(typeSurface);
+        this.ecuries = new HashSet<>();
+        this.acteurs = new HashSet<>();
         for (Ecurie ecurie : ecuries) {
             addEcurie(ecurie);
         }
@@ -244,7 +244,7 @@ public class Speciale {
      * @param acteur L'acteur à supprimer.
      * @return true si l'acteur a été supprimé, false sinon.
      */
-    public boolean enleveActeur(Acteur acteur) {
+    public boolean enleveActeur (Acteur acteur){
         return acteurs.remove(acteur);
     }
 
@@ -254,7 +254,7 @@ public class Speciale {
      * @param ecurie L'écurie à supprimer.
      * @return true si l'écurie a été supprimée, false sinon.
      */
-    public boolean enleveEcurie(Ecurie ecurie) {
+    public boolean enleveEcurie (Ecurie ecurie){
         if (ecurie == null || !ecuries.contains(ecurie)) {
             return false;
         }

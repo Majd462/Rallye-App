@@ -6,6 +6,7 @@ import org.junit.Test;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -18,7 +19,6 @@ public class EcurieTest {
             NbCylindreException, CylindreeErreurException, CoupleErreurException, PoidsVideException, AucuneSpecialesDansEcurie {
         // On crée une liste de uuids d'ecuries
         Set<UUID> uuids = new HashSet<>();
-        HashSet<Voiture> voitures = new HashSet<>();
         HashSet<Acteur> acteurs = new HashSet<>();
         String nom = "Speciale 1";
         LocalTime heureDebut = LocalTime.of(10,12,50);
@@ -31,24 +31,14 @@ public class EcurieTest {
         HashSet<Speciale> speciales = new HashSet<>();
 
 
-        voitures.add(new Voiture("test",
-                1,
-                EnumMotricite.AWD,
-                1500,
-                EnumRefroidissement.Air,
-                2.0f,
-                150,
-                4,
-                true,
-                300
-        ));
+
 
         acteurs.add(new Acteur(
                 "Loeb",
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
-                EnumPoste.Copilote,
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 
@@ -57,9 +47,20 @@ public class EcurieTest {
 
         for (int i = 0; i < 10000; i++) {
             // On crée une boucle de 10 millions d'itérations qui crée un nouvel objet Ecurie et s'assure que l'uid de l'ecurie n'existe pas
+
             Ecurie ecurie = new Ecurie(
                     "test",
-                    voitures,
+                    new HashSet<>(Arrays.asList(new Voiture("test",
+                            1,
+                            EnumMotricite.AWD,
+                            1500,
+                            EnumRefroidissement.Air,
+                            2.0f,
+                            150,
+                            4,
+                            true,
+                            300
+                    ))),
                     acteurs
                     );
             ecurie.setIdEcurie();
@@ -67,6 +68,8 @@ public class EcurieTest {
             // Si deux uuid d'ecuries sont identiques alors on renvois une erreur à notre test
             assertFalse("UUID non unique", uuids.contains(ecurie.getIdEcurie()));
             uuids.add(ecurie.getIdEcurie());
+
+
         }
     }
 
@@ -102,7 +105,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
-                EnumPoste.Copilote,
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 
@@ -135,6 +138,27 @@ public class EcurieTest {
         // Test enleveVoiture
         assertTrue(ecurie.enleveVoiture(voiture));
         assertFalse(ecurie.getVoitures().contains(voiture));
+
+        // Test en essayant enlever voiture non présente dans écurié
+        assertFalse(ecurie.enleveVoiture(voiture));
+
+
+        ecurie.ajoutVoiture(new Voiture("test",
+                1,
+                EnumMotricite.AWD,
+                1500,
+                EnumRefroidissement.Air,
+                2.0f,
+                150,
+                4,
+                true,
+                300)
+        );
+
+
+
+
+
     }
 
     @Test
@@ -170,7 +194,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
-                EnumPoste.Copilote,
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         ));
 
@@ -188,7 +212,7 @@ public class EcurieTest {
                 "Sebastien",
                 799999999,
                 "seb.loeb@gmail.com",
-                EnumPoste.Copilote,
+                EnumPoste.Pilote,
                 LocalDate.of(1974, 2, 26)
         );
 
