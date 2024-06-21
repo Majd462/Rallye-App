@@ -107,6 +107,10 @@ public class Controleur implements Initializable {
     @FXML private ComboBox<String> comboboxSelectionnerEcurie;
     @FXML private Button btnAjoutEcurieSpeciale;
 
+    //déclarations boutons de changement de pages
+
+    @FXML Tab tab1, tab2, tab3, tab4, tab5;
+
 
     ArrayList<Acteur> acteursCrees = new ArrayList<>();
     ArrayList<Voiture> voituresCrees = new ArrayList<>();
@@ -1007,5 +1011,55 @@ public class Controleur implements Initializable {
                 comboBox.getItems().add(acteur.getNom() + " " + acteur.getPrenom() + " id : " + acteur.getIdActeur());
             }
         }
+    }
+
+    @FXML
+    public void tab1Pressed() {
+        //setBackDefault();
+        tab1.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab4.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+    }
+
+    @FXML
+    public void tab2Pressed() {
+        //setBackDefault();
+        tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab2.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab4.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+    }
+
+    @FXML
+    public void tab3Pressed() {
+        //setBackDefault();
+        tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab3.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab4.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+    }
+
+    @FXML
+    public void tab4Pressed() {
+        //setBackDefault();
+        tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab4.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+    }
+
+    @FXML
+    public void tab5Pressed() {
+        //setBackDefault();
+        tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab4.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
+        tab5.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
     }
 }

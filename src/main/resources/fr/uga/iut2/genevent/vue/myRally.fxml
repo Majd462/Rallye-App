@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.Controleur">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.Controleur">
   <tabs>
-    <Tab style="-fx-font-size: 20; -fx-padding: 10px 15px;" styleClass="" text="Rallye">
+    <Tab fx:id="tab1" onSelectionChanged="#tab1Pressed" style="-fx-font-size: 20; -fx-padding: 10px 15px;" styleClass="" text="Rallye">
          <content>
             <GridPane hgap="10.0" prefHeight="1000.0">
                <columnConstraints>
@@ -103,7 +93,7 @@
             </GridPane>
          </content>
     </Tab>
-    <Tab style="-fx-font-size: 18px; -fx-padding: 10px 15px;" styleClass="" text="Spéciale">
+    <Tab fx:id="tab2" onSelectionChanged="#tab2Pressed" style="-fx-font-size: 18px; -fx-padding: 10px 15px;" styleClass="" text="Spéciale">
          <content>
             <GridPane hgap="10.0" prefHeight="1000.0">
                <columnConstraints>
@@ -159,11 +149,11 @@
                               </VBox>
                               <VBox alignment="CENTER" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1">
                                  <children>
-                                    <TextField fx:id="textFieldNomSpeciale" promptText="nom de la spéciale">
+                                    <TextField fx:id="textFieldNomSpeciale" promptText="nom de la spéciale" styleClass="TextField">
                                        <font>
                                           <Font size="18.0" />
                                        </font></TextField>
-                                    <TextField fx:id="textFieldHeureSpeciale" promptText="format 12:12">
+                                    <TextField fx:id="textFieldHeureSpeciale" promptText="format 12:12" styleClass="TextField">
                                        <font>
                                           <Font size="18.0" />
                                        </font></TextField>
@@ -187,12 +177,12 @@
                                  <children>
                                     <VBox alignment="CENTER_LEFT" prefWidth="100.0" spacing="10.0">
                                        <children>
-                                          <TextField fx:id="textFieldDistanceSpeciale">
+                                          <TextField fx:id="textFieldDistanceSpeciale" styleClass="TextField">
                                              <font>
                                                 <Font size="18.0" />
                                              </font>
                                           </TextField>
-                                          <TextField fx:id="textFieldDeniveleSpeciale">
+                                          <TextField fx:id="textFieldDeniveleSpeciale" styleClass="TextField">
                                              <font>
                                                 <Font size="18.0" />
                                              </font>
@@ -231,11 +221,11 @@
                               </VBox>
                               <VBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                  <children>
-                                    <TextField fx:id="textFieldLieuDepartSpeciale" promptText="ville ou lieu dit">
+                                    <TextField fx:id="textFieldLieuDepartSpeciale" promptText="ville ou lieu dit" styleClass="TextField">
                                        <font>
                                           <Font size="18.0" />
                                        </font></TextField>
-                                    <TextField fx:id="textFieldLieuArriveSpeciale" promptText="ville ou lieu dit">
+                                    <TextField fx:id="textFieldLieuArriveSpeciale" promptText="ville ou lieu dit" styleClass="TextField">
                                        <font>
                                           <Font size="18.0" />
                                        </font></TextField>
@@ -246,7 +236,7 @@
                                     <Font size="18.0" />
                                  </font>
                               </Button>
-                              <ComboBox fx:id="comboBoxSurface" promptText="Type de Surface" style="-fx-font-size: 18;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <ComboBox fx:id="comboBoxSurface" promptText="Type de Surface" style="-fx-font-size: 18;" styleClass="ComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                               <Button fx:id="btnAjouterActeurSpeciale" mnemonicParsing="false" onAction="#onAddActeurSpecialeButton" text="+ ajouter un acteur" GridPane.columnIndex="2">
                                  <font>
                                     <Font size="18.0" />
@@ -301,7 +291,7 @@
             </GridPane>
          </content>
     </Tab>
-      <Tab style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="" text="Ecurie">
+      <Tab fx:id="tab3" onSelectionChanged="#tab3Pressed" style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="" text="Ecurie">
         <content>
            <GridPane hgap="10.0" prefHeight="1000.0">
               <columnConstraints>
@@ -343,7 +333,7 @@
                                           <Font size="18.0" />
                                        </font>
                                     </Label>
-                                    <TextField fx:id="texteFieldNomEcurie" promptText="Nom de l'écurie">
+                                    <TextField fx:id="texteFieldNomEcurie" promptText="Nom de l'écurie" styleClass="TextField">
                                        <font>
                                           <Font size="18.0" />
                                        </font>
@@ -396,7 +386,7 @@
            </GridPane>
         </content>
       </Tab>
-      <Tab style="-fx-font-size: 20; -fx-padding: 10 15;" text="Voiture">
+      <Tab fx:id="tab4" onSelectionChanged="#tab4Pressed" style="-fx-font-size: 20; -fx-padding: 10 15;" text="Voiture">
         <content>
            <GridPane hgap="10.0" prefHeight="1000.0">
               <columnConstraints>
@@ -445,7 +435,7 @@
                                   <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
                                 </rowConstraints>
                                  <children>
-                                    <TextField fx:id="textFieldNumVoiture" GridPane.columnIndex="1">
+                                    <TextField fx:id="textFieldNumVoiture" styleClass="TextField" GridPane.columnIndex="1">
                                        <font>
                                           <Font size="18.0" />
                                        </font>
@@ -455,7 +445,7 @@
                                           <Font size="18.0" />
                                        </font>
                                     </Label>
-                                    <TextField fx:id="textFieldNomVoiture" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <TextField fx:id="textFieldNomVoiture" styleClass="TextField" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                        <font>
                                           <Font size="18.0" />
                                        </font>
@@ -513,7 +503,7 @@
            </GridPane>
         </content>
       </Tab>
-      <Tab style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="" text="Acteur">
+      <Tab fx:id="tab5" onSelectionChanged="#tab5Pressed" style="-fx-font-size: 20; -fx-padding: 10 15;" styleClass="" text="Acteur">
         <content>
            <GridPane hgap="10.0" prefHeight="1000.0">
               <columnConstraints>
@@ -566,15 +556,15 @@
                                  <font>
                                     <Font size="18.0" />
                                  </font></Label>
-                              <TextField fx:id="textFieldNumLicenceActeur" disable="true" GridPane.columnIndex="1">
+                              <TextField fx:id="textFieldNumLicenceActeur" disable="true" styleClass="TextField" GridPane.columnIndex="1">
                                  <font>
                                     <Font size="18.0" />
                                  </font></TextField>
-                              <TextField fx:id="textFieldNomActeur" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                              <TextField fx:id="textFieldNomActeur" styleClass="TextField" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                  <font>
                                     <Font size="18.0" />
                                  </font></TextField>
-                              <TextField fx:id="textFieldPrenomActeur" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                              <TextField fx:id="textFieldPrenomActeur" styleClass="TextField" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                  <font>
                                     <Font size="18.0" />
                                  </font></TextField>
@@ -590,15 +580,15 @@
                                  <font>
                                     <Font size="18.0" />
                                  </font></Label>
-                              <TextField fx:id="textFieldTelephoneActeur" GridPane.columnIndex="4">
+                              <TextField fx:id="textFieldTelephoneActeur" styleClass="TextField" GridPane.columnIndex="4">
                                  <font>
                                     <Font size="18.0" />
                                  </font></TextField>
-                              <TextField fx:id="textFieldEmailActeur" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                              <TextField fx:id="textFieldEmailActeur" styleClass="TextField" GridPane.columnIndex="4" GridPane.rowIndex="1">
                                  <font>
                                     <Font size="18.0" />
                                  </font></TextField>
-                              <TextField fx:id="textFieldNaissanceActeur" promptText="JJ/MM/AAAA" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                              <TextField fx:id="textFieldNaissanceActeur" promptText="JJ/MM/AAAA" styleClass="TextField" GridPane.columnIndex="4" GridPane.rowIndex="2">
                                  <font>
                                     <Font size="18.0" />
                                  </font></TextField>
@@ -609,7 +599,7 @@
                                           <Font size="18.0" />
                                        </font>
                                     </Label>
-                                    <ComboBox fx:id="comboBoxPosteActeur" onAction="#verifPosteActeur" prefWidth="250.0" style="-fx-font-size: 18;" />
+                                    <ComboBox fx:id="comboBoxPosteActeur" onAction="#verifPosteActeur" prefWidth="250.0" style="-fx-font-size: 18;" styleClass="ComboBox" />
                                  </children>
                               </HBox>
                            </children>
