@@ -14,9 +14,9 @@ import java.util.logging.Logger;
 public class Acteur {
 
     private static Logger logger = Logger.getLogger(Acteur.class.getName());
+    // Déclaration des variables primitives
 
     // Déclaration d'objet
-
     private UUID idActeur; //Identifiant unique de l'acteur
     private String nom; //Nom de l'acteur
     private String prenom; //Prénom de l'acteur
@@ -335,41 +335,6 @@ public class Acteur {
     }
 
 
-
-
-    public void passerDeEcurieAPlusieursSpeciales(HashSet<Speciale> nouvellesSpeciales) {
-        // S'assurer que l'acteur est actuellement dans une écurie
-        if (this.ecurie == null) {
-            throw new IllegalStateException("L'acteur n'appartient à aucune écurie.");
-        }
-    }
-
-    /**
-     * Redéifinit la voiture liée à cet acteur .
-     * @param voiture La voiture à relier.
-     * @return true si et seulement si la redéfinition de cet attribut est réussie
-     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
-     */
-    public boolean setVoiture(Voiture voiture) {
-        if ((voiture == null || voiture.getEcurie() != this.ecurie)) {
-            return false; // Les objets doivent appartenir à la même écurie
-        }
-        if ((this.poste != EnumPoste.Pilote) & (this.poste != EnumPoste.Copilote)) {
-            throw new IllegalArgumentException("Une voiture ne peut avoir que des pilotes ou copilotes");
-        }
-
-        // Supprimer l'acteur de l'écurie
-        Ecurie ancienneEcurie = this.ecurie;
-        this.ecurie = null;
-        ancienneEcurie.enleveActeur(this);
-
-        // Ajouter l'acteur à chacune des nouvelles Speciales
-        for (Speciale speciale : speciales) {
-            this.addSpeciale(speciale);
-        }
-        return false;
-    }
-
     public void passerDeSpecialesAEcurie(Ecurie nouvelleEcurie) {
         // S'assurer que l'acteur est actuellement associé à des Speciales
         if (this.speciales.isEmpty()) {
@@ -385,6 +350,4 @@ public class Acteur {
         // Ajouter l'acteur à la nouvelle Ecurie
         this.setEcurie(nouvelleEcurie);
     }
-
-
 }

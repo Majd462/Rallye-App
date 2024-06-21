@@ -196,7 +196,6 @@ public class Voiture {
         }
 
         acteurs.add(acteur);
-        acteur.setVoiture(this);
         return true;
     }
 
@@ -216,7 +215,6 @@ public class Voiture {
         }
 
         acteurs.remove(acteur);
-        acteur.setVoiture(null); // Dissocie l'acteur de cette voiture
         return true;
     }
 
