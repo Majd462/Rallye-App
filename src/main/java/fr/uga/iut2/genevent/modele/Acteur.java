@@ -3,7 +3,7 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 
 import java.time.LocalDate;
-import java.time.Period;
+
 import java.util.HashSet;
 import java.util.UUID;
 import java.util.logging.Logger;
@@ -14,15 +14,22 @@ import java.util.logging.Logger;
 public class Acteur {
 
     private static Logger logger = Logger.getLogger(Acteur.class.getName());
-    // Déclaration des variables primitives
-    private UUID idActeur;
-    private String nom;
-    private String prenom;
-    private long numTelephone;
-    private String adresseMail;
-    private Long numLicence; //dans le cas ou l'acteur est un pilote ou un copilote
 
     // Déclaration d'objet
+
+    private UUID idActeur; //Identifiant unique de l'acteur
+    private String nom; //Nom de l'acteur
+    private String prenom; //Prénom de l'acteur
+    private long numTelephone; //Numéro de téléphone de l'acteur
+    private String adresseMail; // Adresse mail de l'acteur
+
+
+    private Long numLicence; //Dans le cas ou l'acteur est un pilote ou un copilote
+    private boolean isUpdating = false; // Flag pour suivre les mises à jour
+
+
+    // Déclaration d'objet
+    private Voiture voiture;
     private LocalDate dateNaissance;
     private HashSet<Speciale> speciales = new HashSet<>();
     private Ecurie ecurie;
@@ -51,7 +58,7 @@ public class Acteur {
     }
 
     /**
-     * Constructeur pour la classe Acteur (dans le cas ou c'est un pilote/copilote).
+     * Constructeur pour la classe Acteur.
      *
      * @param nom Le nom de l'acteur.
      * @param prenom Le prénom de l'acteur.
@@ -97,14 +104,6 @@ public class Acteur {
         return prenom;
     }
 
-    /**
-     * Récupère l'âge de l'acteur.
-     *
-     * @return L'âge de l'acteur.
-     */
-    public int getAge() {
-        return Period.between(dateNaissance,LocalDate.now()).getYears();
-    }
 
     /**
      * Récupère le numéro de téléphone de l'acteur.
@@ -175,6 +174,15 @@ public class Acteur {
     }
 
     /**
+     * Récupère la voiture de l'acteur.
+     *
+     * @return la voiture de l'acteur.
+     */
+    public Voiture getVoiture() {
+        return voiture;
+    }
+
+    /**
      * Définit l'identifiant de l'acteur.
      */
     void setIdActeur() {
@@ -186,13 +194,15 @@ public class Acteur {
      *
      * @param nom Le nouveau nom de l'acteur.
      * @throws IllegalArgumentException Si le nom est vide ou null.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setNom(String nom) {
+    public boolean setNom(String nom) {
         if (nom == null || nom.isEmpty()) {
             logger.warning("Erreur de saisie du nom");
             throw new IllegalArgumentException("Le nom ne peut pas être vide ou null");
         }
         this.nom = nom.substring(0, 1).toUpperCase() + nom.substring(1).toLowerCase();
+        return true;
     }
 
     /**
@@ -200,47 +210,60 @@ public class Acteur {
      *
      * @param prenom Le nouveau prénom de l'acteur.
      * @throws IllegalArgumentException Si le prénom est vide ou null.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setPrenom(String prenom) {
+    public boolean setPrenom(String prenom) {
         if (prenom == null || prenom.isEmpty()) {
             logger.warning("Erreur de saisie du prenom");
             throw new IllegalArgumentException("Le prénom ne peut pas être vide ou null");
         }
         this.prenom = prenom.substring(0, 1).toUpperCase() + prenom.substring(1).toLowerCase();
+        return true;
     }
 
     /**
      * Définit le numéro de téléphone de l'acteur.
      *
      * @param numTelephone Le nouveau numéro de téléphone de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setNumTelephone(long numTelephone) {
+    public boolean setNumTelephone(long numTelephone) {
         this.numTelephone = numTelephone;
+        return true;
     }
 
     /**
      * Définit l'adresse mail de l'acteur.
      *
      * @param adresseMail La nouvelle adresse mail de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setAdresseMail(String adresseMail) {
+    public boolean setAdresseMail(String adresseMail) {
         if (adresseMail == null || !adresseMail.contains("@")) {
             logger.warning("Erreur de saisie du mail");
             throw new IllegalArgumentException("L'adresse mail doit contenir un '@'");
         }
         this.adresseMail = adresseMail;
+        return true;
     }
 
     /**
      * Définit la date de naissance de l'acteur.
      *
      * @param dateNaissance La nouvelle date de naissance de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setDateNaissance(LocalDate dateNaissance) {
+    public boolean setDateNaissance(LocalDate dateNaissance) {
         this.dateNaissance = dateNaissance;
+        return true;
     }
 
 
+    /**
+     * Définit l'écurie de cet acteur.
+     * @param ecurie La nouvelle écurie de cet acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
+     */
     public boolean setEcurie(Ecurie ecurie) {
         this.ecurie = ecurie;
         return true;
@@ -250,38 +273,46 @@ public class Acteur {
      * Définit le poste de l'acteur.
      *
      * @param poste Le nouveau poste de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setPoste(EnumPoste poste) {
+    public boolean setPoste(EnumPoste poste) {
         this.poste = poste;
+        return true;
     }
 
     /**
-     * Définit le numéro de licence du pilote ou copilote, met null si se n'est ni un pilote ou un copilote etant donné qu'il n'ont pas de licence
+     * Définit le numéro de licence du pilote ou copilote, définit null si se n'est ni un
+     * pilote ou un copilote etant donné qu'il n'ont pas de licence
      *
      * @param numLicence
      * @param poste
+     * @return true si et seulement si la redéfinition de cet attribut est réussie, false sinon.
      */
-    public void setNumLicence(EnumPoste poste, Long numLicence) {
+    public boolean setNumLicence(EnumPoste poste, Long numLicence) {
         if (poste == EnumPoste.Pilote | poste == EnumPoste.Copilote) {
             this.numLicence = numLicence;
+            return true;
         }else {
             this.numLicence = null;
         }
+        return false;
     }
 
     /**
      * Ajoute une spéciale à l'acteur.
      *
      * @param speciale La spéciale à ajouter.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie
+     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
      */
     public boolean addSpeciale(Speciale speciale) {
         if (this.ecurie != null) {
             throw new IllegalArgumentException("Un Acteur ne peut pas appartenir à une Ecurie et à des Speciales en même temps.");
         }
         if (!speciales.contains(speciale)) {
-            speciales.add(speciale);
+            boolean res = speciales.add(speciale);
             if (!speciale.getActeurs().contains(this)) {
-                return speciale.addActeur(this);  // Établir la relation bidirectionnelle
+                return (speciale.addActeur(this));  // Établir la relation bidirectionnelle
             }
         }
         return false;
@@ -291,6 +322,8 @@ public class Acteur {
      * Enlève une spéciale de l'acteur.
      *
      * @param speciale La spéciale à enlever.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie
+     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
      */
     public boolean enleveSpeciale(Speciale speciale) {
         if (speciales.remove(speciale)) {
@@ -298,8 +331,9 @@ public class Acteur {
                 return speciale.enleveActeur(this);  // Rompre la relation bidirectionnelle
             }
         }
-        return true;
+        return false;
     }
+
 
 
 
@@ -308,6 +342,21 @@ public class Acteur {
         if (this.ecurie == null) {
             throw new IllegalStateException("L'acteur n'appartient à aucune écurie.");
         }
+    }
+
+    /**
+     * Redéifinit la voiture liée à cet acteur .
+     * @param voiture La voiture à relier.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie
+     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
+     */
+    public boolean setVoiture(Voiture voiture) {
+        if ((voiture == null || voiture.getEcurie() != this.ecurie)) {
+            return false; // Les objets doivent appartenir à la même écurie
+        }
+        if ((this.poste != EnumPoste.Pilote) & (this.poste != EnumPoste.Copilote)) {
+            throw new IllegalArgumentException("Une voiture ne peut avoir que des pilotes ou copilotes");
+        }
 
         // Supprimer l'acteur de l'écurie
         Ecurie ancienneEcurie = this.ecurie;
@@ -315,9 +364,10 @@ public class Acteur {
         ancienneEcurie.enleveActeur(this);
 
         // Ajouter l'acteur à chacune des nouvelles Speciales
-        for (Speciale speciale : nouvellesSpeciales) {
+        for (Speciale speciale : speciales) {
             this.addSpeciale(speciale);
         }
+        return false;
     }
 
     public void passerDeSpecialesAEcurie(Ecurie nouvelleEcurie) {

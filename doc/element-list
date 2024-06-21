@@ -1,0 +1,9 @@
+module:genevent
+fr.uga.iut2.genevent
+fr.uga.iut2.genevent.controleur
+fr.uga.iut2.genevent.modele
+fr.uga.iut2.genevent.modele.Enum
+fr.uga.iut2.genevent.modele.Exception
+fr.uga.iut2.genevent.util
+fr.uga.iut2.genevent.util.languages
+fr.uga.iut2.genevent.vue
