@@ -111,12 +111,6 @@ public class Rallye implements Serializable {
         return dateFin;
     }
 
-    /**
-     * @return La durée du rallye en jours.
-     */
-    public int getDuree() {
-        return ((int) ChronoUnit.DAYS.between(dateDebut, dateFin));
-    }
 
     /**
      * Définit la date de fin du rallye.
@@ -148,7 +142,7 @@ public class Rallye implements Serializable {
         if (!isUpdating) {
             isUpdating = true;
 
-            // Vérifie si la voiture appartien à une autre écurie.
+            // Vérifie si la spéciale appartient à une autre rallye.
             if (speciale.getRallye() != null) {
                 speciale.getRallye().enleveSpeciale(speciale);
             }
@@ -171,7 +165,7 @@ public class Rallye implements Serializable {
             return false;
         }
 
-        // Prevent circular updates
+        // Empeche les boucles infinies
         if (!isUpdating) {
             if (speciales.size() <= 1) {
                 throw new IllegalStateException("Rallye doit avoir au moins une speciale");

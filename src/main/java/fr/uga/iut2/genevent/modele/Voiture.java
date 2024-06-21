@@ -110,10 +110,6 @@ public class Voiture {
 
 
 
-    public boolean isUpdating() {
-        return isUpdating;
-    }
-
     //SETTERS
 
 
@@ -194,7 +190,7 @@ public class Voiture {
         }
 
         if (acteurs.contains(acteur)) {
-            return false; // L'acteur est déjà dans la liste
+            return false; // L'acteur est déjà associée
         }
 
         acteurs.add(acteur);
@@ -209,7 +205,7 @@ public class Voiture {
      */
     public boolean enleveActeur(Acteur acteur) {
         if (!acteurs.contains(acteur)) {
-            return false; // L'acteur n'est pas dans la liste
+            return false; // L'acteur n'est pas associée.
         }
 
         // Vérifie qu'il reste au moins un acteur

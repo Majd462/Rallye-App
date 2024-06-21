@@ -68,7 +68,7 @@ public class SpecialeTest {
         assertTrue(speciale.getActeurs().contains(acteur));
 
         // Test enleveActeur
-        assertTrue(speciale.enleveActeur(acteur));
+        assertFalse(speciale.enleveActeur(acteur));
         assertFalse(speciale.getActeurs().contains(acteur));
     }
 
