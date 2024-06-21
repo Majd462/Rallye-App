@@ -99,10 +99,6 @@ public class Voiture  implements Serializable {
 
 
 
-    public boolean isUpdating() {
-        return isUpdating;
-    }
-
     //SETTERS
 
 
@@ -193,7 +189,7 @@ public class Voiture  implements Serializable {
         }
 
         if (acteurs.contains(acteur)) {
-            return false; // L'acteur est déjà dans la liste
+            return false; // L'acteur est déjà associée
         }
 
         acteurs.add(acteur);
@@ -208,7 +204,7 @@ public class Voiture  implements Serializable {
      */
     public boolean enleveActeur(Acteur acteur) {
         if (!acteurs.contains(acteur)) {
-            return false; // L'acteur n'est pas dans la liste
+            return false; // L'acteur n'est pas associée.
         }
 
         // Vérifie qu'il reste au moins un acteur

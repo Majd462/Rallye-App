@@ -23,27 +23,52 @@ public class FicheTechnique implements Serializable {
     private boolean turbo;
     private int couple;
 
+    /**
+     * Valeur de cylindrée minimale.
+     */
 
     public static final float CYLINDREE_MIN = 1.0f;
-
+    /**
+     * Valeur de cylindrée maximale.
+     */
     public static final float CYLINDREE_MAX = 8.0f;
 
+    /**
+     * Valeur de poids à vide minimale.
+     */
     public static final float POIDS_VIDE_MIN = 300;
 
+    /**
+     * Valeur de poids à vide maximale.
+     */
     public static final float POIDS_VIDE_MAX = 5000;
 
-
-
+    /**
+     * Valeur de nombre de chevaux minimale.
+     */
     public static final float NB_CHEVAUX_MIN = 50;
+
+    /**
+     * Valeur de nombre de chevaux maximale.
+     */
 
     public static final float NB_CHEVAUX_MAX = 1999;
 
+    /**
+     * Valeur de nombre de cylindres minimale.
+     */
     public static final float NB_CYLINDRE_MIN = 3;
 
+    /**
+     * Valeur de nombre de couple minimale.
+     */
     public static final float NB_CYLINDRE_MAX = 12;
 
     public static final float COUPLE_MIN = 200;
 
+    /**
+     * Valeur de nombre de couple maximale.
+     */
     public static final float COUPLE_MAX = 1000;
 
 

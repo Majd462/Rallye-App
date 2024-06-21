@@ -218,18 +218,16 @@ public class Speciale  implements Serializable {
             return false;
         }
 
-        // Prevent circular updates
+        // Empeche les boucles infinies
         if (!isUpdating) {
             isUpdating = true;
 
-            // Remove from current stable if exists
             if (rallye != null) {
                 Rallye ancienRallye = rallye;
                 rallye = null;
                 ancienRallye.enleveSpeciale(this);
             }
 
-            // Add to new stable if exists
             this.rallye = rallye;
             if (rallye != null) {
                 rallye.ajouteSpeciale(this);

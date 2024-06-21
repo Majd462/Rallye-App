@@ -2,29 +2,31 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 
-import java.io.Serializable;
 import java.time.LocalDate;
-import java.time.Period;
+
 import java.util.HashSet;
 import java.util.UUID;
 
 /**
  * Classe représentant un acteur.
  */
-public class Acteur implements Serializable {
+public class Acteur {
 
     // Déclaration des variables primitives
-    private UUID idActeur;
-    private String nom;
-    private String prenom;
-    private long numTelephone;
-    private String adresseMail;
-    private Long numLicence; //dans le cas ou l'acteur est un pilote ou un copilote
+    private UUID idActeur; //Identifiant unique de l'acteur
+    private String nom; //Nom de l'acteur
+    private String prenom; //Prénom de l'acteur
+    private long numTelephone; //Numéro de téléphone de l'acteur
+    private String adresseMail; // Adresse mail de l'acteur
+
+
+    private Long numLicence; //Dans le cas ou l'acteur est un pilote ou un copilote
     private boolean isUpdating = false; // Flag pour suivre les mises à jour
-    private LocalDate dateNaissance;
+
 
     // Déclaration d'objet
     private Voiture voiture;
+    private LocalDate dateNaissance;
     private HashSet<Speciale> speciales = new HashSet<>();
     private Ecurie ecurie;
     private EnumPoste poste;
@@ -51,7 +53,7 @@ public class Acteur implements Serializable {
     }
 
     /**
-     * Constructeur pour la classe Acteur (dans le cas ou c'est un pilote/copilote).
+     * Constructeur pour la classe Acteur.
      *
      * @param nom Le nom de l'acteur.
      * @param prenom Le prénom de l'acteur.
@@ -96,14 +98,6 @@ public class Acteur implements Serializable {
         return prenom;
     }
 
-    /**
-     * Récupère l'âge de l'acteur.
-     *
-     * @return L'âge de l'acteur.
-     */
-    public int getAge() {
-        return Period.between(dateNaissance,LocalDate.now()).getYears();
-    }
 
     /**
      * Récupère le numéro de téléphone de l'acteur.
@@ -174,6 +168,11 @@ public class Acteur implements Serializable {
         return ecurie;
     }
 
+    /**
+     * Récupère la voiture de l'acteur.
+     *
+     * @return la voiture de l'acteur.
+     */
     public Voiture getVoiture() {
         return voiture;
     }
@@ -190,12 +189,14 @@ public class Acteur implements Serializable {
      *
      * @param nom Le nouveau nom de l'acteur.
      * @throws IllegalArgumentException Si le nom est vide ou null.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setNom(String nom) {
+    public boolean setNom(String nom) {
         if (nom == null || nom.isEmpty()) {
             throw new IllegalArgumentException("Le nom ne peut pas être vide ou null");
         }
         this.nom = nom.substring(0, 1).toUpperCase() + nom.substring(1).toLowerCase();
+        return true;
     }
 
     /**
@@ -203,58 +204,60 @@ public class Acteur implements Serializable {
      *
      * @param prenom Le nouveau prénom de l'acteur.
      * @throws IllegalArgumentException Si le prénom est vide ou null.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setPrenom(String prenom) {
+    public boolean setPrenom(String prenom) {
         if (prenom == null || prenom.isEmpty()) {
             throw new IllegalArgumentException("Le prénom ne peut pas être vide ou null");
         }
         this.prenom = prenom.substring(0, 1).toUpperCase() + prenom.substring(1).toLowerCase();
+        return true;
     }
 
     /**
      * Définit le numéro de téléphone de l'acteur.
      *
      * @param numTelephone Le nouveau numéro de téléphone de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setNumTelephone(long numTelephone) {
+    public boolean setNumTelephone(long numTelephone) {
         this.numTelephone = numTelephone;
+        return true;
     }
 
     /**
      * Définit l'adresse mail de l'acteur.
      *
      * @param adresseMail La nouvelle adresse mail de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setAdresseMail(String adresseMail) {
+    public boolean setAdresseMail(String adresseMail) {
         if (adresseMail == null || !adresseMail.contains("@")) {
             throw new IllegalArgumentException("L'adresse mail doit contenir un '@'");
         }
         this.adresseMail = adresseMail;
+        return true;
     }
 
     /**
      * Définit la date de naissance de l'acteur.
      *
      * @param dateNaissance La nouvelle date de naissance de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setDateNaissance(LocalDate dateNaissance) {
+    public boolean setDateNaissance(LocalDate dateNaissance) {
         this.dateNaissance = dateNaissance;
+        return true;
     }
 
 
+    /**
+     * Définit l'écurie de cet acteur.
+     * @param ecurie La nouvelle écurie de cet acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
+     */
     public boolean setEcurie(Ecurie ecurie) {
-
-        if (this.ecurie != null) {
-            Ecurie ancienneEcurie = this.ecurie;
-            this.ecurie = null;  // Retirer cet acteur de l'ancienne écurie
-            ancienneEcurie.enleveActeur(this);
-        }
-
         this.ecurie = ecurie;
-
-        if (ecurie != null && !ecurie.getActeurs().contains(this)) {
-            ecurie.ajoutActeur(this);  // Établir la relation bidirectionnelle
-        }
         return true;
     }
 
@@ -262,38 +265,46 @@ public class Acteur implements Serializable {
      * Définit le poste de l'acteur.
      *
      * @param poste Le nouveau poste de l'acteur.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie.
      */
-    public void setPoste(EnumPoste poste) {
+    public boolean setPoste(EnumPoste poste) {
         this.poste = poste;
+        return true;
     }
 
     /**
-     * Définit le numéro de licence du pilote ou copilote, met null si se n'est ni un pilote ou un copilote etant donné qu'il n'ont pas de licence
+     * Définit le numéro de licence du pilote ou copilote, définit null si se n'est ni un
+     * pilote ou un copilote etant donné qu'il n'ont pas de licence
      *
      * @param numLicence
      * @param poste
+     * @return true si et seulement si la redéfinition de cet attribut est réussie, false sinon.
      */
     public boolean setNumLicence(EnumPoste poste, Long numLicence) {
         if (poste == EnumPoste.Pilote | poste == EnumPoste.Copilote) {
             this.numLicence = numLicence;
+            return true;
         }else {
             this.numLicence = null;
             return false;
         }
-        return true;
     }
 
     /**
      * Ajoute une spéciale à l'acteur.
      *
      * @param speciale La spéciale à ajouter.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie
+     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
      */
     public boolean addSpeciale(Speciale speciale) {
-
+        if (this.ecurie != null) {
+            throw new IllegalArgumentException("Un Acteur ne peut pas appartenir à une Ecurie et à des Speciales en même temps.");
+        }
         if (!speciales.contains(speciale)) {
-            speciales.add(speciale);
+            boolean res = speciales.add(speciale);
             if (!speciale.getActeurs().contains(this)) {
-                return speciale.addActeur(this);  // Établir la relation bidirectionnelle
+                return (speciale.addActeur(this));  // Établir la relation bidirectionnelle
             }
         }
         return false;
@@ -303,6 +314,8 @@ public class Acteur implements Serializable {
      * Enlève une spéciale de l'acteur.
      *
      * @param speciale La spéciale à enlever.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie
+     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
      */
     public boolean enleveSpeciale(Speciale speciale) {
         if (speciales.remove(speciale)) {
@@ -310,11 +323,15 @@ public class Acteur implements Serializable {
                 return speciale.enleveActeur(this);  // Rompre la relation bidirectionnelle
             }
         }
-        return true;
+        return false;
     }
 
-
-
+    /**
+     * Redéifinit la voiture liée à cet acteur .
+     * @param voiture La voiture à relier.
+     * @return true si et seulement si la redéfinition de cet attribut est réussie
+     * ainsi que celle de l'attribut correspondant est réussie,  false sinon.
+     */
     public boolean setVoiture(Voiture voiture) {
         if ((voiture == null || voiture.getEcurie() != this.ecurie)) {
             return false; // Les objets doivent appartenir à la même écurie
