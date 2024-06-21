@@ -3,29 +3,27 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.*;
 import fr.uga.iut2.genevent.modele.Enum.*;
 
-import java.io.Serializable;
 import java.util.HashSet;
 
 import java.util.UUID;
+import java.util.logging.Logger;
 
 
 /**
  * Classe Voiture représentant une voiture dans le modèle.
  * Chaque voiture a un identifiant unique, un nom, une fiche technique et peut appartenir à une écurie.
  */
-public class Voiture  implements Serializable {
+public class Voiture {
+    private static Logger logger = Logger.getLogger(Voiture.class.getName());
     private UUID idVoiture;
-
     private String nom;
 
     private FicheTechnique ficheTechnique;
-
     private Ecurie ecurie;
 
     private int numVoiture;
 
     private HashSet<Acteur> acteurs =new HashSet<>();
-
     private boolean isUpdating = false; // Flag pour suivre les mises à jour
 
 
@@ -39,22 +37,35 @@ public class Voiture  implements Serializable {
         setNom(nom);
         setNumVoiture(numVoiture);
         setFicheTechnique(motricite, poidsVide, refroidissement, cylindree, nbChevaux, nbCylindre, turbo, couple);
+        logger.info("Une voiture a été crée");
     }
 
 
 
 
-
+    /**
+     * Permet d'enregistrer une liste d'acteurs de la voiture (pilote et copilote)
+     * @param acteurs
+     */
+    public void setActeurs(HashSet<Acteur> acteurs) {
+        this.acteurs = acteurs;
+    }
 
     /**
      * Permet de retourner la liste des acteurs de la voiture (pilote et copilote)
      * @return
      */
     public HashSet<Acteur> getActeurs() {
-        return new HashSet<>(acteurs);
+        return acteurs;
     }
 
-
+    /**
+     * Permet de renseigner le numéro de la voiture
+     * @param numVoiture
+     */
+    public void setNumVoiture(int numVoiture) {
+        this.numVoiture = numVoiture;
+    }
 
     /**
      * Permet d'obtenir le num de la voiture
@@ -109,18 +120,8 @@ public class Voiture  implements Serializable {
     /**
      * Définit l'identifiant de la voiture.
      */
-    private boolean setIdVoiture() {
+    public void setIdVoiture() {
         this.idVoiture = UUID.randomUUID();
-        return true;
-    }
-
-    /**
-     * Permet de renseigner le numéro de la voiture
-     * @param numVoiture
-     */
-    public boolean setNumVoiture(int numVoiture) {
-        this.numVoiture = numVoiture;
-        return true;
     }
 
 
@@ -143,18 +144,18 @@ public class Voiture  implements Serializable {
             return false;
         }
 
-        // Empeche bouclie infinie
+        // Prevent circular updates
         if (!isUpdating) {
             isUpdating = true;
 
-            // Enleve de ecurie actuelle si existe
+            // Remove from current stable if exists
             if (ecurie != null) {
                 Ecurie ancienneEcurie = ecurie;
                 ecurie = null;
                 ancienneEcurie.enleveVoiture(this);
             }
 
-            // Ajoute a nouvelle ecurie si existe
+            // Add to new stable if exists
             ecurie = nouvelleEcurie;
             if (ecurie != null) {
                 ecurie.ajoutVoiture(this);
@@ -175,7 +176,7 @@ public class Voiture  implements Serializable {
 
         ficheTechnique = new FicheTechnique(motricite, poidsVide,refroidissement, cylindree,
                 nbChevaux, nbCylindre, turbo, couple);
-
+        logger.info("Une fiche technique a été associer a une voiture");
 
     }
 
@@ -184,41 +185,16 @@ public class Voiture  implements Serializable {
      * @param acteur
      */
 
-    public boolean addActeur(Acteur acteur) {
-        if (acteur.getEcurie() != this.ecurie ) {
-            return false; // Les objets doivent appartenir à la même écurie
-        }
-        if ((acteur.getPoste() != EnumPoste.Pilote) & (acteur.getPoste() != EnumPoste.Copilote)) {
-            throw new IllegalArgumentException("Une voiture ne peut avoir que des pilotes ou copilotes");
-        }
-
-        if (acteurs.contains(acteur)) {
-            return false; // L'acteur est déjà dans la liste
-        }
-
-        acteurs.add(acteur);
-        acteur.setVoiture(this);
-        return true;
+    public void addActeur(Acteur acteur) {
+        this.acteurs.add(acteur);
     }
-
 
     /**
      * Permet de supprimer un acteur de la liste d'acteurs
      * @param acteur
      */
-    public boolean enleveActeur(Acteur acteur) {
-        if (!acteurs.contains(acteur)) {
-            return false; // L'acteur n'est pas dans la liste
-        }
-
-        // Vérifie qu'il reste au moins un acteur
-        if (acteurs.size() <= 1) {
-            throw new IllegalStateException("Voiture doit avoir au moins un acteur");
-        }
-
-        acteurs.remove(acteur);
-        acteur.setVoiture(null); // Dissocie l'acteur de cette voiture
-        return true;
+    public void removeActeur(Acteur acteur) {
+        this.acteurs.remove(acteur);
     }
 
 

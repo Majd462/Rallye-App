@@ -2,16 +2,16 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumTypeSurface;
 
-import java.io.Serializable;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  * Classe représentant une spéciale dans une course.
  */
-public class Speciale  implements Serializable {
-
+public class Speciale {
+    private static Logger logger = Logger.getLogger(Speciale.class.getName());
     private UUID idSpeciale;
     private String nom;
 
@@ -53,16 +53,15 @@ public class Speciale  implements Serializable {
         setLieuDepart(lieuDepart);
         setLieuArrive(lieuArrive);
         setTypeSurface(typeSurface);
-        //Ajout ecuries
         this.ecuries = new HashSet<>();
+        this.acteurs = new HashSet<>();
         for (Ecurie ecurie : ecuries) {
             addEcurie(ecurie);
         }
-        //Ajout acteurs
-        this.acteurs = new HashSet<>();
         for (Acteur acteur : acteurs) {
             addActeur(acteur);
         }
+        logger.info("Une spéciale a été crée");
     }
 
     //GETTERS

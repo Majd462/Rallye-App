@@ -4,14 +4,14 @@ import fr.uga.iut2.genevent.modele.Enum.EnumMotricite;
 import fr.uga.iut2.genevent.modele.Enum.EnumRefroidissement;
 import fr.uga.iut2.genevent.modele.Exception.*;
 
-import java.io.Serializable;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  * Classe représentant une fiche technique de voiture.
  */
-public class FicheTechnique implements Serializable {
-
+public class FicheTechnique {
+    private static Logger logger = Logger.getLogger(Ecurie.class.getName());
     private UUID idFicheTechnique;
     private EnumMotricite motricite;
     private int poidsVide;
@@ -77,6 +77,7 @@ public class FicheTechnique implements Serializable {
         setNbCylindre(nbCylindre);
         setTurbo(turbo);
         setCouple(couple);
+        logger.info("Une fiche technique a été crée");
     }
 
     /**
@@ -192,6 +193,7 @@ public class FicheTechnique implements Serializable {
             this.poidsVide = poidsVide;
             return true;
         } else {
+            logger.warning("Une erreur lors de la saisie du poids à vide");
             throw new PoidsVideException();
         }
     }
@@ -216,6 +218,7 @@ public class FicheTechnique implements Serializable {
             this.cylindree = cylindree;
             return true;
         } else {
+            logger.warning("Une erreur lors de la saisie de la cylindrée");
             throw new CylindreeErreurException();
         }
     }
@@ -232,6 +235,7 @@ public class FicheTechnique implements Serializable {
             this.nbChevaux = nbChevaux;
             return true;
         } else {
+            logger.warning("Une erreur lors de la saisie du nombre de chevaux");
             throw new NbChevauxErreurException();
         }
     }
@@ -248,6 +252,7 @@ public class FicheTechnique implements Serializable {
             this.nbCylindre = nbCylindre;
             return true;
         } else {
+            logger.warning("Une erreur lors de la saisie du nombre de cylindre");
             throw new NbCylindreException();
         }
     }
@@ -273,6 +278,7 @@ public class FicheTechnique implements Serializable {
         if (couple <= COUPLE_MAX & couple >= COUPLE_MIN) {
             return getCouple() == couple;
         } else {
+            logger.warning("Une erreur lors de la saisie du couple");
             throw new CoupleErreurException();
         }
     }

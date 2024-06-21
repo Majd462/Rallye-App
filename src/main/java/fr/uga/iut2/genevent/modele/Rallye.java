@@ -9,12 +9,13 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  * Classe représentant un Rallye.
  */
 public class Rallye implements Serializable {
-
+    private static Logger logger = Logger.getLogger(Rallye.class.getName());
     private UUID idRallye;
     private String nom;
     private LocalDate dateDebut;
@@ -43,6 +44,7 @@ public class Rallye implements Serializable {
         setDateDebut(dateDebut);
         setDateFin(dateFin);
         this.speciales.addAll(speciales);
+        logger.info("Un rallye a été crée");
     }
 
     /**

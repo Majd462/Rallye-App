@@ -2,17 +2,18 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.modele.Enum.EnumPoste;
 
-import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.HashSet;
 import java.util.UUID;
+import java.util.logging.Logger;
 
 /**
  * Classe représentant un acteur.
  */
-public class Acteur implements Serializable {
+public class Acteur {
 
+    private static Logger logger = Logger.getLogger(Acteur.class.getName());
     // Déclaration des variables primitives
     private UUID idActeur;
     private String nom;
@@ -20,11 +21,9 @@ public class Acteur implements Serializable {
     private long numTelephone;
     private String adresseMail;
     private Long numLicence; //dans le cas ou l'acteur est un pilote ou un copilote
-    private boolean isUpdating = false; // Flag pour suivre les mises à jour
-    private LocalDate dateNaissance;
 
     // Déclaration d'objet
-    private Voiture voiture;
+    private LocalDate dateNaissance;
     private HashSet<Speciale> speciales = new HashSet<>();
     private Ecurie ecurie;
     private EnumPoste poste;
@@ -48,6 +47,7 @@ public class Acteur implements Serializable {
         setAdresseMail(adresseMail);
         setDateNaissance(dateNaissance);
         setNumLicence(poste, numLicence);
+        logger.info("un pilote/copilote est crée");
     }
 
     /**
@@ -67,6 +67,7 @@ public class Acteur implements Serializable {
         setPoste(poste);
         setAdresseMail(adresseMail);
         setDateNaissance(dateNaissance);
+        logger.info("un acteur est crée (autre que pilote/copilote)");
     }
 
     /**
@@ -169,13 +170,8 @@ public class Acteur implements Serializable {
      *
      * @return L'écurie de l'acteur.
      */
-
     public Ecurie getEcurie() {
         return ecurie;
-    }
-
-    public Voiture getVoiture() {
-        return voiture;
     }
 
     /**
@@ -193,6 +189,7 @@ public class Acteur implements Serializable {
      */
     public void setNom(String nom) {
         if (nom == null || nom.isEmpty()) {
+            logger.warning("Erreur de saisie du nom");
             throw new IllegalArgumentException("Le nom ne peut pas être vide ou null");
         }
         this.nom = nom.substring(0, 1).toUpperCase() + nom.substring(1).toLowerCase();
@@ -206,6 +203,7 @@ public class Acteur implements Serializable {
      */
     public void setPrenom(String prenom) {
         if (prenom == null || prenom.isEmpty()) {
+            logger.warning("Erreur de saisie du prenom");
             throw new IllegalArgumentException("Le prénom ne peut pas être vide ou null");
         }
         this.prenom = prenom.substring(0, 1).toUpperCase() + prenom.substring(1).toLowerCase();
@@ -227,6 +225,7 @@ public class Acteur implements Serializable {
      */
     public void setAdresseMail(String adresseMail) {
         if (adresseMail == null || !adresseMail.contains("@")) {
+            logger.warning("Erreur de saisie du mail");
             throw new IllegalArgumentException("L'adresse mail doit contenir un '@'");
         }
         this.adresseMail = adresseMail;
@@ -243,18 +242,7 @@ public class Acteur implements Serializable {
 
 
     public boolean setEcurie(Ecurie ecurie) {
-
-        if (this.ecurie != null) {
-            Ecurie ancienneEcurie = this.ecurie;
-            this.ecurie = null;  // Retirer cet acteur de l'ancienne écurie
-            ancienneEcurie.enleveActeur(this);
-        }
-
         this.ecurie = ecurie;
-
-        if (ecurie != null && !ecurie.getActeurs().contains(this)) {
-            ecurie.ajoutActeur(this);  // Établir la relation bidirectionnelle
-        }
         return true;
     }
 
@@ -273,14 +261,12 @@ public class Acteur implements Serializable {
      * @param numLicence
      * @param poste
      */
-    public boolean setNumLicence(EnumPoste poste, Long numLicence) {
+    public void setNumLicence(EnumPoste poste, Long numLicence) {
         if (poste == EnumPoste.Pilote | poste == EnumPoste.Copilote) {
             this.numLicence = numLicence;
         }else {
             this.numLicence = null;
-            return false;
         }
-        return true;
     }
 
     /**
@@ -289,7 +275,9 @@ public class Acteur implements Serializable {
      * @param speciale La spéciale à ajouter.
      */
     public boolean addSpeciale(Speciale speciale) {
-
+        if (this.ecurie != null) {
+            throw new IllegalArgumentException("Un Acteur ne peut pas appartenir à une Ecurie et à des Speciales en même temps.");
+        }
         if (!speciales.contains(speciale)) {
             speciales.add(speciale);
             if (!speciale.getActeurs().contains(this)) {
@@ -315,36 +303,37 @@ public class Acteur implements Serializable {
 
 
 
-    public boolean setVoiture(Voiture voiture) {
-        if ((voiture == null || voiture.getEcurie() != this.ecurie)) {
-            return false; // Les objets doivent appartenir à la même écurie
-        }
-        if ((this.poste != EnumPoste.Pilote) & (this.poste != EnumPoste.Copilote)) {
-            throw new IllegalArgumentException("Une voiture ne peut avoir que des pilotes ou copilotes");
+    public void passerDeEcurieAPlusieursSpeciales(HashSet<Speciale> nouvellesSpeciales) {
+        // S'assurer que l'acteur est actuellement dans une écurie
+        if (this.ecurie == null) {
+            throw new IllegalStateException("L'acteur n'appartient à aucune écurie.");
         }
 
-        // Vérifie si la voiture est déjà associée à cet acteur
-        if (this.voiture == voiture) {
-            return false; // La voiture est déjà celle de cet acteur
+        // Supprimer l'acteur de l'écurie
+        Ecurie ancienneEcurie = this.ecurie;
+        this.ecurie = null;
+        ancienneEcurie.enleveActeur(this);
+
+        // Ajouter l'acteur à chacune des nouvelles Speciales
+        for (Speciale speciale : nouvellesSpeciales) {
+            this.addSpeciale(speciale);
+        }
+    }
+
+    public void passerDeSpecialesAEcurie(Ecurie nouvelleEcurie) {
+        // S'assurer que l'acteur est actuellement associé à des Speciales
+        if (this.speciales.isEmpty()) {
+            throw new IllegalStateException("L'acteur n'est associé à aucune Speciale.");
         }
 
-        // Prévient les mises à jour circulaires
-        if (!isUpdating && voiture != null) {
-            isUpdating = true;
-
-            // Dissocie l'acteur de l'ancienne voiture
-            if (this.voiture != null) {
-                this.voiture.enleveActeur(this);
-            }
-
-            // Associe l'acteur à la nouvelle voiture
-            this.voiture = voiture;
-            voiture.addActeur(this);
-
-            isUpdating = false;
+        // Supprimer l'acteur de toutes les Speciales
+        HashSet<Speciale> specialesASupprimer = new HashSet<>(this.speciales);
+        for (Speciale speciale : specialesASupprimer) {
+            this.enleveSpeciale(speciale);
         }
 
-        return true;
+        // Ajouter l'acteur à la nouvelle Ecurie
+        this.setEcurie(nouvelleEcurie);
     }
 
 

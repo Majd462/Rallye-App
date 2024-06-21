@@ -3,13 +3,13 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.modele.Exception.AucunActeursDansEcurie;
 import fr.uga.iut2.genevent.modele.Exception.AucuneVoituresDansEcurie;
 
-import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.logging.Logger;
 
-public class Ecurie implements Serializable {
-
+public class Ecurie {
+    private static Logger logger = Logger.getLogger(Ecurie.class.getName());
     private UUID idEcurie;
 
     private String nom;
@@ -29,6 +29,7 @@ public class Ecurie implements Serializable {
 
         //Gestion voitures
         if (voitures.isEmpty()) {
+            logger.warning("Erreur pas de voiture ajouté");
             throw new AucuneVoituresDansEcurie();
         }
         for (Voiture voiture : voitures) {
@@ -37,6 +38,7 @@ public class Ecurie implements Serializable {
         }
         //Gestion acteurs
         if (acteurs.isEmpty()) {
+            logger.warning("Erreur pas d'acteur ajouté");
             throw new AucunActeursDansEcurie();
         }
 
@@ -44,8 +46,7 @@ public class Ecurie implements Serializable {
             ajoutActeur(acteur);
         }
         setIdEcurie();
-
-
+        logger.info("Une écurie a été crée");
     }
 
     public UUID getIdEcurie() {
@@ -57,7 +58,13 @@ public class Ecurie implements Serializable {
     }
 
 
+    public void addActeur(Acteur acteur) {
+        acteurs.add(acteur);
+    }
 
+    public void addVoiture(Voiture voiture) {
+        voitures.add(voiture);
+    }
 
     public HashSet<Speciale> getSpeciales() {
         return new HashSet<>(speciales);
@@ -72,9 +79,8 @@ public class Ecurie implements Serializable {
     }
 
 
-    boolean setIdEcurie() {
+    void setIdEcurie() {
         this.idEcurie = UUID.randomUUID();
-        return true;
     }
 
     public boolean setNom(String nom) {
@@ -86,6 +92,7 @@ public class Ecurie implements Serializable {
 
     public boolean ajoutVoiture(Voiture voiture)  {
         if (voitures == null || acteurs.contains(voiture)) {
+            logger.warning("Erreur, la voiture est null");
             return false;
         }
 
@@ -99,7 +106,6 @@ public class Ecurie implements Serializable {
             }
 
             voitures.add(voiture);
-            if (voiture.setEcurie(this))
             voiture.setEcurie(this);
 
             isUpdating = false;
@@ -109,6 +115,7 @@ public class Ecurie implements Serializable {
 
     public boolean enleveVoiture(Voiture voiture)  {
         if (voiture == null || !voitures.contains(voiture)) {
+            logger.warning("Erreur la voiture est null");
             return false;
         }
 

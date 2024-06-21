@@ -129,6 +129,11 @@ public class Controleur implements Initializable {
 
 
     // TOUTES LES METHODES QUI PERMETTENT LA CREATION DUN OBJET
+    /**
+     * Gère la création d'un nouveau rallye. Valide les champs de saisie et met à jour l'historique des rallyes.
+     *
+     * @throws ChronoErrorRallye si une erreur spécifique à la création du rallye se produit.
+     */
     @FXML
     public void onCreerRallyeButton() throws ChronoErrorRallye {
         if (!validateTextFields(Arrays.asList(textFieldNomRallye, textFieldDateDebutRallye, textFieldDateFinRallye), hboxCreerButton, "Erreur, un champ est vide !")) {
@@ -177,6 +182,11 @@ public class Controleur implements Initializable {
         listeSpecialeRallye.getChildren().clear();
     }
 
+    /**
+     * Gère la création d'une nouvelle spéciale. Valide les champs de saisie et met à jour l'historique des spéciales.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit.
+     */
     @FXML
     public void onCreerSpecialeButton() throws IOException {
         List<TextField> textFields = Arrays.asList(textFieldNomSpeciale, textFieldHeureSpeciale, textFieldDistanceSpeciale, textFieldDeniveleSpeciale, textFieldLieuDepartSpeciale, textFieldLieuArriveSpeciale);
@@ -221,6 +231,13 @@ public class Controleur implements Initializable {
         listeActeurSpeciale.getChildren().clear();
     }
 
+    /**
+     * Gère la création d'une nouvelle écurie. Valide les champs de saisie et met à jour l'historique des écuries.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit.
+     * @throws AucunActeursDansEcurie si aucune acteur n'est présent dans l'écurie.
+     * @throws AucuneVoituresDansEcurie si aucune voiture n'est présente dans l'écurie.
+     */
     @FXML
     public void onCreerEcurieButton() throws IOException, AucunActeursDansEcurie, AucuneVoituresDansEcurie {
         if (!validateTextFields(Arrays.asList(texteFieldNomEcurie), hboxCreerButton, "Erreur, un champ est vide !")) {
@@ -247,6 +264,16 @@ public class Controleur implements Initializable {
         listeVoitureEcurie.getChildren().clear();
     }
 
+    /**
+     * Gère la création d'une nouvelle voiture. Valide les champs de saisie et met à jour l'historique des voitures.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit.
+     * @throws NbChevauxErreurException si une erreur de nombre de chevaux se produit.
+     * @throws NbCylindreException si une erreur de nombre de cylindres se produit.
+     * @throws PoidsVideException si une erreur de poids à vide se produit.
+     * @throws CylindreeErreurException si une erreur de cylindrée se produit.
+     * @throws CoupleErreurException si une erreur de couple se produit.
+     */
     @FXML
     public void onCreerVoitureButton() throws IOException, NbChevauxErreurException, NbCylindreException, PoidsVideException, CylindreeErreurException, CoupleErreurException {
         if (!validateTextFields(Arrays.asList(textFieldNumVoiture, textFieldNomVoiture), hboxCreerButton, "Erreur, un champ est vide !") || ficheTechnique == null) {
@@ -296,6 +323,11 @@ public class Controleur implements Initializable {
         vboxListePiloteVoiture.getChildren().clear();
     }
 
+    /**
+     * Gère la création d'un nouvel acteur. Valide les champs de saisie et met à jour l'historique des acteurs.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit.
+     */
     @FXML
     public void onCreerActeurButtonn() throws IOException {
         List<TextField> textFields = Arrays.asList(textFieldNomActeur, textFieldPrenomActeur, textFieldTelephoneActeur, textFieldEmailActeur, textFieldNaissanceActeur);
@@ -355,6 +387,10 @@ public class Controleur implements Initializable {
     }
 
     // TOUTES LES METHODES QUI PERMETTENT UN AJOUT
+    /**
+     * Gère l'ajout d'une spéciale à un rallye. Extrait l'UUID de la spéciale sélectionnée, la trouve dans la liste des spéciales créées,
+     * puis l'ajoute à la liste des spéciales du rallye et met à jour l'interface utilisateur.
+     */
     public void onAjoutSpecialeRallye() {
         String valeurCombobox = comboboxSelectionnerSpeciale.getValue();
         if (valeurCombobox == null) {
@@ -391,6 +427,10 @@ public class Controleur implements Initializable {
         stage.close();
     }
 
+    /**
+     * Gère l'ajout d'une écurie à une spéciale. Extrait l'UUID de l'écurie sélectionnée, la trouve dans la liste des écuries créées,
+     * puis l'ajoute à la liste des écuries de la spéciale et met à jour l'interface utilisateur.
+     */
     public void onAjoutEcurieSpeciale() {
         String valeurCombobox = comboboxSelectionnerEcurie.getValue();
         UUID idEcurie = extractUUID(valeurCombobox);
@@ -415,6 +455,10 @@ public class Controleur implements Initializable {
         stage.close();
     }
 
+    /**
+     * Gère l'ajout d'un acteur à une spéciale. Extrait l'UUID de l'acteur sélectionné, le trouve dans la liste des acteurs créés,
+     * puis l'ajoute à la liste des acteurs de la spéciale et met à jour l'interface utilisateur.
+     */
     public void onAjoutActeurSpeciale() {
         String valeurCombobox = comboboxSelectionnerActeurSpeciale.getValue();
         UUID idActeur = extractUUID(valeurCombobox);
@@ -439,6 +483,10 @@ public class Controleur implements Initializable {
         stage.close();
     }
 
+    /**
+     * Gère l'ajout d'une voiture à une écurie. Extrait l'UUID de la voiture sélectionnée, la trouve dans la liste des voitures créées,
+     * puis l'ajoute à la liste des voitures de l'écurie et met à jour l'interface utilisateur.
+     */
     @FXML
     public void onAjoutVoiture() {
         String valeurCombobox = comboboxSelectionnerVoiture.getValue();
@@ -470,6 +518,10 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Gère l'ajout d'un acteur à une écurie. Extrait l'UUID de l'acteur sélectionné, le trouve dans la liste des acteurs créés,
+     * puis l'ajoute à la liste des acteurs de l'écurie et met à jour l'interface utilisateur.
+     */
     @FXML
     public void onAjoutActeurEcurie() {
         String valeurCombobox = comboBoxSelectionActeurEcurie.getValue();
@@ -495,6 +547,12 @@ public class Controleur implements Initializable {
         stage.close();
     }
 
+    /**
+     * Gère l'ajout d'un acteur à une voiture. Extrait l'UUID de l'acteur sélectionné, le trouve dans la liste des acteurs créés,
+     * puis l'ajoute à la liste des acteurs de la voiture et met à jour l'interface utilisateur.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit.
+     */
     @FXML
     public void onAjoutActeurVoiture() throws IOException {
         String valeurCombobox = comboboxSelectionnerActeurVoiture.getValue();
@@ -520,43 +578,79 @@ public class Controleur implements Initializable {
         stage.close();
     }
 
+
     // TOUT LES ON ADD
+    /**
+     * Affiche la fenêtre pour ajouter un acteur à une écurie et peuple la combobox avec les acteurs disponibles.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onAddActeurEcurieButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutActeurEcurie.fxml", Fr.CHOIX_ACTEUR.getText());
         peuplerComboboxAvecActeursEcurie(comboBoxSelectionActeurEcurie, acteursCrees);
     }
 
+    /**
+     * Affiche la fenêtre pour ajouter une spéciale et peuple la combobox avec les spéciales disponibles.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onAddSpecialeButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutSpeciale.fxml", Fr.CHOIX_SPECIALE.getText());
         peuplerComboboxAvecSpeciales(comboboxSelectionnerSpeciale, specialesCrees);
     }
 
+    /**
+     * Affiche la fenêtre pour ajouter une écurie à une spéciale et peuple la combobox avec les écuries disponibles.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onAddEcurieSpecialeButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutEcurieSpeciale.fxml", "Choix d'une écurie");
         peuplerComboboxAvecEcuries(comboboxSelectionnerEcurie, ecuriesCrees);
     }
 
+    /**
+     * Affiche la fenêtre pour ajouter un acteur à une spéciale et peuple la combobox avec les acteurs disponibles.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onAddActeurSpecialeButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutActeurSpeciale.fxml", "Choix d'un acteur");
         peuplerComboboxAvecActeursSpeciale(comboboxSelectionnerActeurSpeciale, acteursCrees);
     }
 
+    /**
+     * Affiche la fenêtre pour ajouter une voiture à une écurie et peuple la combobox avec les voitures disponibles.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onAddVoitureEcurieButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutVoitureEcurie.fxml", "Choix d'une Voiture pour l'écurie");
         peuplerComboboxAvecVoitures(comboboxSelectionnerVoiture, voituresCrees);
     }
 
+    /**
+     * Affiche la fenêtre pour ajouter un acteur à une voiture et peuple la combobox avec les pilotes et copilotes disponibles.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onAddPiloteVoitureButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ajoutActeurVoiture.fxml", "Choix d'un acteur");
         peuplerComboboxAvecPilotesEtCopilotes(comboboxSelectionnerActeurVoiture, acteursCrees);
     }
 
+    /**
+     * Affiche la fenêtre pour créer une fiche technique de voiture et peuple les combobox avec les valeurs appropriées.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit lors de l'ouverture de la fenêtre.
+     */
     @FXML
     public void onFicheTechniqueButton() throws IOException {
         afficherNouvelleFenetre("/fr/uga/iut2/genevent/vue/ficheTechniqueVoiture.fxml", "Fiche technique");
@@ -571,19 +665,39 @@ public class Controleur implements Initializable {
         );
     }
 
-    // PARTIE FICHE TECHNIQUE
+    /**
+     * Ferme la fenêtre de création de fiche technique sans sauvegarder les modifications.
+     *
+     * @param event l'événement déclenché par l'appui sur le bouton Annuler.
+     */
     @FXML
     public void setBtnAnnulerFicheTechnique(ActionEvent event) {
         Stage stage = (Stage) btnAnnulerFicheTechnique.getScene().getWindow();
         stage.close();
     }
 
+    /**
+     * Valide une adresse e-mail en utilisant une expression régulière.
+     *
+     * @param email l'adresse e-mail à valider.
+     * @return true si l'adresse e-mail est valide, false sinon.
+     */
     private static boolean isValidEmail(String email) {
         final String EMAIL_PATTERN = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
         final Pattern pattern = Pattern.compile(EMAIL_PATTERN);
         return email != null && pattern.matcher(email).matches();
     }
 
+    /**
+     * Crée une fiche technique pour une voiture à partir des valeurs saisies dans les champs de texte et met à jour l'interface utilisateur.
+     *
+     * @param event l'événement déclenché par l'appui sur le bouton Enregistrer.
+     * @throws NbChevauxErreurException si le nombre de chevaux est incorrect.
+     * @throws NbCylindreException si le nombre de cylindres est incorrect.
+     * @throws PoidsVideException si le poids à vide est incorrect.
+     * @throws CylindreeErreurException si la cylindrée est incorrecte.
+     * @throws CoupleErreurException si le couple est incorrect.
+     */
     @FXML
     public void creerFicheTechnique(ActionEvent event) throws NbChevauxErreurException, NbCylindreException, PoidsVideException, CylindreeErreurException, CoupleErreurException {
         try {
@@ -613,6 +727,19 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Crée un tableau de bord pour afficher les informations de la fiche technique.
+     *
+     * @param poidsVideVoiture le poids à vide de la voiture.
+     * @param nbChevaux le nombre de chevaux de la voiture.
+     * @param couple le couple de la voiture.
+     * @param nombreCylindre le nombre de cylindres de la voiture.
+     * @param cylindree la cylindrée de la voiture.
+     * @param turbo true si la voiture est équipée d'un turbo, false sinon.
+     * @param motricite la motricité de la voiture.
+     * @param refroidissement le système de refroidissement de la voiture.
+     * @return un GridPane contenant les informations de la fiche technique.
+     */
     private GridPane createFicheTechniqueGrid(int poidsVideVoiture, int nbChevaux, int couple, int nombreCylindre, float cylindree, boolean turbo, EnumMotricite motricite, EnumRefroidissement refroidissement) {
         GridPane grid = new GridPane();
         grid.getColumnConstraints().addAll(createColumnConstraints(50), createColumnConstraints(50));
@@ -632,12 +759,26 @@ public class Controleur implements Initializable {
         return grid;
     }
 
+    /**
+     * Crée les contraintes de colonne pour un tableau de bord.
+     *
+     * @param percentWidth le pourcentage de la largeur de la colonne.
+     * @return un objet ColumnConstraints avec la largeur spécifiée.
+     */
     private ColumnConstraints createColumnConstraints(double percentWidth) {
         ColumnConstraints col = new ColumnConstraints();
         col.setPercentWidth(percentWidth);
         return col;
     }
 
+    /**
+     * Ajoute une étiquette à un tableau de bord à une position spécifiée.
+     *
+     * @param grid le tableau de bord où ajouter l'étiquette.
+     * @param text le texte de l'étiquette.
+     * @param col la colonne où ajouter l'étiquette.
+     * @param row la rangée où ajouter l'étiquette.
+     */
     private void addLabelToGrid(GridPane grid, String text, int col, int row) {
         Label label = new Label(text);
         label.setAlignment(Pos.CENTER);
@@ -645,6 +786,11 @@ public class Controleur implements Initializable {
         grid.add(label, col, row);
     }
 
+    /**
+     * Gère le clic sur un élément de l'historique des acteurs, remplit les champs avec les informations de l'acteur sélectionné et permet la modification.
+     *
+     * @param event l'événement de clic sur un élément de l'historique.
+     */
     @FXML
     public void onClickHistoriqueActeurElement(MouseEvent event) {
         GridPane gridpaneSource = (GridPane) event.getSource();
@@ -689,6 +835,13 @@ public class Controleur implements Initializable {
         }
     }
 
+
+    /**
+     * Extrait l'adresse e-mail d'un GridPane donné.
+     *
+     * @param gridPane le GridPane à analyser
+     * @return l'adresse e-mail trouvée, ou une chaîne vide si aucune adresse valide n'est trouvée
+     */
     private String extractEmailFromGridPane(GridPane gridPane) {
         for (javafx.scene.Node child : gridPane.getChildren()) {
             if (child instanceof Label) {
@@ -701,6 +854,13 @@ public class Controleur implements Initializable {
         return "";
     }
 
+    /**
+     * Gère l'événement du bouton "Enregistrer Acteur".
+     *
+     * @param event l'événement de l'action
+     * @param idActeur l'ID de l'acteur à enregistrer
+     * @throws IOException si une erreur d'entrée/sortie se produit
+     */
     public void onEnregistrerActeurButton(ActionEvent event, UUID idActeur) throws IOException {
         if (areActeurFieldsEmpty() || isLicenceFieldInvalid()) {
             showError("Erreur, un champ est vide !");
@@ -726,6 +886,11 @@ public class Controleur implements Initializable {
         clearActeurFields();
     }
 
+    /**
+     * Vérifie si des champs de l'acteur sont vides.
+     *
+     * @return true si au moins un champ est vide, false sinon
+     */
     private boolean areActeurFieldsEmpty() {
         return textFieldNomActeur.getText().isEmpty() ||
                 textFieldPrenomActeur.getText().isEmpty() ||
@@ -735,12 +900,22 @@ public class Controleur implements Initializable {
                 comboBoxPosteActeur.getValue() == null;
     }
 
+    /**
+     * Vérifie si le champ de la licence est invalide.
+     *
+     * @return true si le champ de la licence est invalide, false sinon
+     */
     private boolean isLicenceFieldInvalid() {
         return (comboBoxPosteActeur.getValue().equals(EnumPoste.Pilote.getText()) ||
                 comboBoxPosteActeur.getValue().equals(EnumPoste.Copilote.getText())) &&
                 textFieldNumLicenceActeur.getText().isEmpty();
     }
 
+    /**
+     * Affiche un message d'erreur.
+     *
+     * @param message le message d'erreur à afficher
+     */
     private void showError(String message) {
         Label erreur = new Label(message);
         erreur.setStyle("-fx-text-fill: red;");
@@ -750,6 +925,11 @@ public class Controleur implements Initializable {
         hboxCreerButton.getChildren().add(0, erreur);
     }
 
+    /**
+     * Met à jour les détails d'un acteur.
+     *
+     * @param acteur l'acteur à mettre à jour
+     */
     private void updateActeurDetails(Acteur acteur) {
         acteur.setNom(capitalizeFirstLetter(textFieldNomActeur.getText()));
         acteur.setPrenom(capitalizeFirstLetter(textFieldPrenomActeur.getText()));
@@ -766,6 +946,11 @@ public class Controleur implements Initializable {
         updateHistoriqueActeurGrid(acteur);
     }
 
+    /**
+     * Met à jour la grille historique de l'acteur.
+     *
+     * @param acteur l'acteur dont l'historique doit être mis à jour
+     */
     private void updateHistoriqueActeurGrid(Acteur acteur) {
         for (javafx.scene.Node node : vboxHistoriqueActeur.getChildren()) {
             if (node instanceof GridPane) {
@@ -777,6 +962,12 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Met à jour les labels dans un GridPane donné avec les détails d'un acteur.
+     *
+     * @param gridPane le GridPane à mettre à jour
+     * @param acteur l'acteur dont les détails doivent être affichés
+     */
     private void updateGridPaneLabels(GridPane gridPane, Acteur acteur) {
         ArrayList<String> labelValues = new ArrayList<>(Arrays.asList(
                 acteur.getNom(),
@@ -793,6 +984,9 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Efface les champs de saisie des acteurs.
+     */
     private void clearActeurFields() {
         textFieldNumLicenceActeur.clear();
         textFieldPrenomActeur.clear();
@@ -804,6 +998,7 @@ public class Controleur implements Initializable {
         comboBoxPosteActeur.setValue(null);
     }
 
+
     public void saisirUtilisateur() {
     }
     public void creerUtilisateur(IHM.InfosUtilisateur data) {
@@ -813,12 +1008,21 @@ public class Controleur implements Initializable {
     public void creerEvenement(IHM.InfosNouvelEvenement infos) {
     }
 
+    /**
+     * Initialise le contrôleur après que son élément racine ait été complètement traité.
+     *
+     * @param arg0 l'URL utilisée pour résoudre le chemin relatif des objets racine
+     * @param arg1 la ressource utilisée pour localiser l'objet racine
+     */
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {
         initializeComboBoxSurface();
         initializeComboBoxPosteActeur();
     }
 
+    /**
+     * Initialise les éléments de la ComboBox pour les surfaces.
+     */
     private void initializeComboBoxSurface() {
         comboBoxSurface.getItems().setAll(
                 EnumTypeSurface.Asphalte.getText(),
@@ -830,6 +1034,9 @@ public class Controleur implements Initializable {
         );
     }
 
+    /**
+     * Initialise les éléments de la ComboBox pour les postes des acteurs.
+     */
     private void initializeComboBoxPosteActeur() {
         comboBoxPosteActeur.getItems().setAll(
                 EnumPoste.Pilote.getText(),
@@ -841,15 +1048,26 @@ public class Controleur implements Initializable {
         );
     }
 
+    /**
+     * Parse une date au format "dd/MM/yyyy".
+     *
+     * @param dateText la date en chaîne de caractères
+     * @return la date sous forme de LocalDate, ou null si le format est invalide
+     */
     private LocalDate parseDate(String dateText) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         try {
             return LocalDate.parse(dateText, formatter);
         } catch (DateTimeParseException e) {
-            return null; // Return null if the date format is invalid
+            return null; // Retourne null si le format de la date est invalide
         }
     }
 
+    /**
+     * Vérifie si le poste sélectionné pour l'acteur est Pilote ou Copilote et active/désactive les champs de licence en conséquence.
+     *
+     * @throws IOException si une erreur d'entrée/sortie se produit
+     */
     @FXML
     public void verifPosteActeur() throws IOException {
         boolean isPiloteOrCopilote = comboBoxPosteActeur.getValue() != null &&
@@ -859,6 +1077,12 @@ public class Controleur implements Initializable {
         labelLicenceActeur.setDisable(!isPiloteOrCopilote);
     }
 
+    /**
+     * Met en majuscule la première lettre d'une chaîne de caractères.
+     *
+     * @param input la chaîne de caractères à transformer
+     * @return la chaîne de caractères avec la première lettre en majuscule
+     */
     private static String capitalizeFirstLetter(String input) {
         if (input == null || input.isEmpty()) {
             return input;
@@ -866,19 +1090,28 @@ public class Controleur implements Initializable {
         return input.substring(0, 1).toUpperCase() + input.substring(1).toLowerCase();
     }
 
+    /**
+     * Extrait un UUID d'une chaîne de caractères.
+     *
+     * @param input la chaîne de caractères contenant l'UUID
+     * @return l'UUID extrait, ou null si aucun UUID n'est trouvé
+     */
     private static UUID extractUUID(String input) {
-        // Définir le motif regex pour rechercher "id : " suivi d'un UUID
         Pattern pattern = Pattern.compile("\\b(id\\s*:\\s*)([a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12})\\b", Pattern.CASE_INSENSITIVE);
         Matcher matcher = pattern.matcher(input);
-
-        // Rechercher le motif dans la chaîne d'entrée
         if (matcher.find()) {
-            // Récupérer le groupe capturé (UUID)
-            return UUID.fromString(matcher.group(2)); // Le groupe 2 correspond à l'UUID capturé
+            return UUID.fromString(matcher.group(2));
         }
-        return null; // Retourner null si aucun UUID n'est trouvé
+        return null;
     }
 
+    /**
+     * Ajoute des éléments spéciaux à un GridPane.
+     *
+     * @param gridPane le GridPane à modifier
+     * @param labels la liste des labels à ajouter
+     * @param columnConstraints la liste des contraintes de colonnes
+     */
     private void ajouterElementSpeciale(GridPane gridPane, List<Label> labels, List<ColumnConstraints> columnConstraints) {
         gridPane.getColumnConstraints().addAll(columnConstraints);
         gridPane.setAlignment(Pos.TOP_CENTER);
@@ -887,8 +1120,8 @@ public class Controleur implements Initializable {
         gridPane.setPadding(new Insets(5));
         for (int i = 0; i < labels.size(); i++) {
             Label label = labels.get(i);
-            int col = i % 2; // Alternates columns between 0 and 1
-            int row = i / 2; // Advances to next row after every 2 labels
+            int col = i % 2; // Alterne les colonnes entre 0 et 1
+            int row = i / 2; // Passe à la ligne suivante après chaque 2 labels
             label.setAlignment(Pos.CENTER);
             label.setPadding(new Insets(5));
             gridPane.setHalignment(label, HPos.CENTER);
@@ -897,6 +1130,11 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Crée une liste de contraintes de colonnes.
+     *
+     * @return la liste des contraintes de colonnes
+     */
     private List<ColumnConstraints> createColumnConstraints() {
         return Arrays.asList(
                 new ColumnConstraints() {{ setPercentWidth(50); }},
@@ -904,6 +1142,15 @@ public class Controleur implements Initializable {
         );
     }
 
+    /**
+     * Trouve une entité par son ID.
+     *
+     * @param entities la liste des entités
+     * @param id l'ID de l'entité recherchée
+     * @param idExtractor une fonction pour extraire l'ID d'une entité
+     * @param <T> le type d'entité
+     * @return l'entité trouvée, ou null si aucune entité ne correspond à l'ID
+     */
     private <T> T findEntityById(List<T> entities, UUID id, Function<T, UUID> idExtractor) {
         return entities.stream()
                 .filter(entity -> idExtractor.apply(entity).equals(id))
@@ -911,6 +1158,14 @@ public class Controleur implements Initializable {
                 .orElse(null);
     }
 
+    /**
+     * Crée un GridPane avec des labels et des largeurs de colonnes spécifiées.
+     *
+     * @param labels la liste des labels à ajouter
+     * @param col1PercentWidth la largeur de la première colonne en pourcentage
+     * @param col2PercentWidth la largeur de la deuxième colonne en pourcentage
+     * @return le GridPane créé
+     */
     private GridPane createGridPane(List<Label> labels, double col1PercentWidth, double col2PercentWidth) {
         GridPane gridPane = new GridPane();
 
@@ -937,6 +1192,14 @@ public class Controleur implements Initializable {
         return gridPane;
     }
 
+    /**
+     * Valide les champs de texte et affiche un message d'erreur si nécessaire.
+     *
+     * @param textFields la liste des champs de texte à valider
+     * @param hbox la boîte contenant les éléments de l'interface
+     * @param errorMessage le message d'erreur à afficher si un champ est vide
+     * @return true si tous les champs sont valides, false sinon
+     */
     private boolean validateTextFields(List<TextField> textFields, HBox hbox, String errorMessage) {
         boolean allFieldsValid = true;
         for (TextField textField : textFields) {
@@ -955,6 +1218,13 @@ public class Controleur implements Initializable {
         return allFieldsValid;
     }
 
+    /**
+     * Affiche une nouvelle fenêtre en chargeant un fichier FXML.
+     *
+     * @param cheminFXML le chemin du fichier FXML
+     * @param titre le titre de la nouvelle fenêtre
+     * @throws IOException si une erreur d'entrée/sortie se produit
+     */
     private void afficherNouvelleFenetre(String cheminFXML, String titre) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(cheminFXML));
         fxmlLoader.setController(this);
@@ -965,6 +1235,12 @@ public class Controleur implements Initializable {
         fenetre.show();
     }
 
+    /**
+     * Peuple une ComboBox avec des acteurs ayant un certain poste.
+     *
+     * @param comboBox la ComboBox à peupler
+     * @param acteurs la liste des acteurs à ajouter
+     */
     private void peuplerComboboxAvecActeursEcurie(ComboBox<String> comboBox, List<Acteur> acteurs) {
         comboBox.getItems().clear();
         for (Acteur acteur : acteurs) {
@@ -974,6 +1250,12 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Peuple une ComboBox avec des acteurs ayant un poste spécial.
+     *
+     * @param comboBox la ComboBox à peupler
+     * @param acteurs la liste des acteurs à ajouter
+     */
     private void peuplerComboboxAvecActeursSpeciale(ComboBox<String> comboBox, List<Acteur> acteurs) {
         comboBox.getItems().clear();
         for (Acteur acteur : acteurs) {
@@ -983,6 +1265,12 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Peuple une ComboBox avec des spéciales.
+     *
+     * @param comboBox la ComboBox à peupler
+     * @param speciales la liste des spéciales à ajouter
+     */
     private void peuplerComboboxAvecSpeciales(ComboBox<String> comboBox, List<Speciale> speciales) {
         comboBox.getItems().clear();
         for (Speciale speciale : speciales) {
@@ -990,6 +1278,12 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Peuple une ComboBox avec des écuries.
+     *
+     * @param comboBox la ComboBox à peupler
+     * @param ecuries la liste des écuries à ajouter
+     */
     private void peuplerComboboxAvecEcuries(ComboBox<String> comboBox, List<Ecurie> ecuries) {
         comboBox.getItems().clear();
         for (Ecurie ecurie : ecuries) {
@@ -997,6 +1291,12 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Peuple une ComboBox avec des voitures.
+     *
+     * @param comboBox la ComboBox à peupler
+     * @param voitures la liste des voitures à ajouter
+     */
     private void peuplerComboboxAvecVoitures(ComboBox<String> comboBox, List<Voiture> voitures) {
         comboBox.getItems().clear();
         for (Voiture voiture : voitures) {
@@ -1004,6 +1304,12 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Peuple une ComboBox avec des pilotes et copilotes.
+     *
+     * @param comboBox la ComboBox à peupler
+     * @param acteurs la liste des acteurs à ajouter
+     */
     private void peuplerComboboxAvecPilotesEtCopilotes(ComboBox<String> comboBox, List<Acteur> acteurs) {
         comboBox.getItems().clear();
         for (Acteur acteur : acteurs) {
@@ -1013,9 +1319,11 @@ public class Controleur implements Initializable {
         }
     }
 
+    /**
+     * Gère l'événement de clic sur l'onglet 1. Met à jour les styles des onglets pour indiquer que l'onglet 1 est sélectionné.
+     */
     @FXML
     public void tab1Pressed() {
-        //setBackDefault();
         tab1.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
@@ -1023,9 +1331,11 @@ public class Controleur implements Initializable {
         tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
     }
 
+    /**
+     * Gère l'événement de clic sur l'onglet 2. Met à jour les styles des onglets pour indiquer que l'onglet 2 est sélectionné.
+     */
     @FXML
     public void tab2Pressed() {
-        //setBackDefault();
         tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab2.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
@@ -1033,9 +1343,11 @@ public class Controleur implements Initializable {
         tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
     }
 
+    /**
+     * Gère l'événement de clic sur l'onglet 3. Met à jour les styles des onglets pour indiquer que l'onglet 3 est sélectionné.
+     */
     @FXML
     public void tab3Pressed() {
-        //setBackDefault();
         tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab3.setStyle("-fx-background-color: #ffffff; -fx-font-size: 20; -fx-padding: 10px 15px;");
@@ -1043,9 +1355,11 @@ public class Controleur implements Initializable {
         tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
     }
 
+    /**
+     * Gère l'événement de clic sur l'onglet 4. Met à jour les styles des onglets pour indiquer que l'onglet 4 est sélectionné.
+     */
     @FXML
     public void tab4Pressed() {
-        //setBackDefault();
         tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
@@ -1053,9 +1367,11 @@ public class Controleur implements Initializable {
         tab5.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
     }
 
+    /**
+     * Gère l'événement de clic sur l'onglet 5. Met à jour les styles des onglets pour indiquer que l'onglet 5 est sélectionné.
+     */
     @FXML
     public void tab5Pressed() {
-        //setBackDefault();
         tab1.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab2.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
         tab3.setStyle("-fx-background-color: #f58e06; -fx-font-size: 20; -fx-padding: 10px 15px;");
